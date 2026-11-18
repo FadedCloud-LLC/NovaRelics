@@ -7,7 +7,6 @@ import dev.aponder.novarelics.ability.AbilityContext;
 import dev.aponder.novarelics.util.MiniMsg;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Player;
-import org.bukkit.event.entity.PlayerDeathEvent;
 
 import java.util.Random;
 
@@ -21,7 +20,11 @@ public class PreventDeathAbility extends Ability {
 
     @Override
     public boolean execute(AbilityConfig config, AbilityContext context) {
-        PlayerDeathEvent event = context.getEvent(PlayerDeathEvent.class);
+        // NR-003: death is prevented when lethal damage arrives (TriggerManager#dispatchLethalDamage),
+        // by cancelling the EntityDamageEvent. That works on Spigot and Paper; cancelling
+        // PlayerDeathEvent is Paper-only. On the PlayerDeathEvent itself this ability does nothing.
+        org.bukkit.event.entity.EntityDamageEvent event =
+                context.getEvent(org.bukkit.event.entity.EntityDamageEvent.class);
         if (event == null) return false;
 
         double chance = config.getDouble("chance", 100.0);
@@ -30,9 +33,9 @@ public class PreventDeathAbility extends Ability {
         double healTo = config.getDouble("heal-to", 4.0);
         Player player = context.getPlayer();
 
-        // Cancel death and heal
+        // Cancel the lethal hit and heal
         event.setCancelled(true);
-        double maxHealth = player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue();
+        double maxHealth = dev.aponder.novarelics.util.Compat.maxHealth(player);
         player.setHealth(Math.min(healTo, maxHealth));
 
         MiniMsg.send(player, MiniMsg.parse(

@@ -102,11 +102,20 @@ public class RelicListGui implements InventoryHolder, Listener {
         }
     }
 
+    /** NR-032: items dragged into the GUI would be wiped on the next refresh. */
+    @EventHandler
+    public void onDrag(org.bukkit.event.inventory.InventoryDragEvent event) {
+        if (!event.getInventory().equals(inventory)) return;
+        int top = inventory.getSize();
+        if (event.getRawSlots().stream().anyMatch(slot -> slot < top)) event.setCancelled(true);
+    }
+
     @EventHandler
     public void onClose(InventoryCloseEvent event) {
         if (event.getInventory().equals(inventory)) {
             InventoryClickEvent.getHandlerList().unregister(this);
             InventoryCloseEvent.getHandlerList().unregister(this);
+            org.bukkit.event.inventory.InventoryDragEvent.getHandlerList().unregister(this);
         }
     }
 

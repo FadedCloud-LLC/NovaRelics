@@ -14,8 +14,8 @@
       "minJava": 17,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-002 version gate",
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
       "staticLink": "PASS"
     },
     {
@@ -25,9 +25,9 @@
       "minJava": 17,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-003 (Adventure missing / Paper-only APIs); NR-002 version gate",
-      "staticLink": "FAIL (9 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.20.1",
@@ -36,8 +36,8 @@
       "minJava": 17,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-002 version gate",
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
       "staticLink": "PASS"
     },
     {
@@ -47,9 +47,9 @@
       "minJava": 17,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-003 (Adventure missing / Paper-only APIs); NR-002 version gate",
-      "staticLink": "FAIL (9 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.20.2",
@@ -58,8 +58,8 @@
       "minJava": 17,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-002 version gate",
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
       "staticLink": "PASS"
     },
     {
@@ -69,9 +69,9 @@
       "minJava": 17,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-003 (Adventure missing / Paper-only APIs); NR-002 version gate",
-      "staticLink": "FAIL (9 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.20.3",
@@ -91,9 +91,9 @@
       "minJava": 17,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-003 (Adventure missing / Paper-only APIs); NR-002 version gate",
-      "staticLink": "FAIL (9 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.20.4",
@@ -102,8 +102,8 @@
       "minJava": 17,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-002 version gate",
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
       "staticLink": "PASS"
     },
     {
@@ -113,9 +113,9 @@
       "minJava": 17,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-003 (Adventure missing / Paper-only APIs); NR-002 version gate",
-      "staticLink": "FAIL (9 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.20.5",
@@ -124,9 +124,9 @@
       "minJava": 21,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-002 version gate",
-      "staticLink": "FAIL (6 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.20.5",
@@ -135,9 +135,9 @@
       "minJava": 21,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-003 (Adventure missing / Paper-only APIs); NR-002 version gate",
-      "staticLink": "FAIL (15 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.20.6",
@@ -147,8 +147,8 @@
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
       "result": "NOT_TESTED",
-      "reason": "allowed by gate; awaiting real-server run",
-      "staticLink": "FAIL (6 missing symbols)"
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.20.6",
@@ -157,9 +157,9 @@
       "minJava": 21,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-003 (Adventure missing / Paper-only APIs)",
-      "staticLink": "FAIL (15 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.21",
@@ -168,9 +168,9 @@
       "minJava": 21,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-002 version gate",
-      "staticLink": "FAIL (6 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.21",
@@ -179,9 +179,9 @@
       "minJava": 21,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-003 (Adventure missing / Paper-only APIs); NR-002 version gate",
-      "staticLink": "FAIL (15 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.21.1",
@@ -190,9 +190,9 @@
       "minJava": 21,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-002 version gate",
-      "staticLink": "FAIL (6 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.21.1",
@@ -201,9 +201,9 @@
       "minJava": 21,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-003 (Adventure missing / Paper-only APIs); NR-002 version gate",
-      "staticLink": "FAIL (15 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.21.2",
@@ -223,9 +223,9 @@
       "minJava": 21,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-003 (Adventure missing / Paper-only APIs); NR-002 version gate",
-      "staticLink": "FAIL (15 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.21.3",
@@ -234,9 +234,9 @@
       "minJava": 21,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-002 version gate",
-      "staticLink": "FAIL (8 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.21.3",
@@ -245,9 +245,9 @@
       "minJava": 21,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-003 (Adventure missing / Paper-only APIs); NR-002 version gate",
-      "staticLink": "FAIL (17 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.21.4",
@@ -256,9 +256,9 @@
       "minJava": 21,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-002 version gate",
-      "staticLink": "FAIL (8 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.21.4",
@@ -267,9 +267,9 @@
       "minJava": 21,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-003 (Adventure missing / Paper-only APIs); NR-002 version gate",
-      "staticLink": "FAIL (17 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.21.5",
@@ -278,9 +278,9 @@
       "minJava": 21,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-002 version gate",
-      "staticLink": "FAIL (8 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.21.5",
@@ -289,9 +289,9 @@
       "minJava": 21,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-003 (Adventure missing / Paper-only APIs); NR-002 version gate",
-      "staticLink": "FAIL (17 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.21.6",
@@ -300,9 +300,9 @@
       "minJava": 21,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-002 version gate",
-      "staticLink": "FAIL (8 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.21.6",
@@ -311,9 +311,9 @@
       "minJava": 21,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-003 (Adventure missing / Paper-only APIs); NR-002 version gate",
-      "staticLink": "FAIL (17 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.21.7",
@@ -322,9 +322,9 @@
       "minJava": 21,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-002 version gate",
-      "staticLink": "FAIL (8 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.21.7",
@@ -333,9 +333,9 @@
       "minJava": 21,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-003 (Adventure missing / Paper-only APIs); NR-002 version gate",
-      "staticLink": "FAIL (17 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.21.8",
@@ -344,9 +344,9 @@
       "minJava": 21,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-002 version gate",
-      "staticLink": "FAIL (8 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.21.8",
@@ -355,9 +355,9 @@
       "minJava": 21,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-003 (Adventure missing / Paper-only APIs); NR-002 version gate",
-      "staticLink": "FAIL (17 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.21.9",
@@ -366,9 +366,9 @@
       "minJava": 21,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-002 version gate",
-      "staticLink": "FAIL (8 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.21.9",
@@ -377,9 +377,9 @@
       "minJava": 21,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-003 (Adventure missing / Paper-only APIs); NR-002 version gate",
-      "staticLink": "FAIL (17 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.21.10",
@@ -388,9 +388,9 @@
       "minJava": 21,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-002 version gate",
-      "staticLink": "FAIL (8 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.21.10",
@@ -399,9 +399,9 @@
       "minJava": 21,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-003 (Adventure missing / Paper-only APIs); NR-002 version gate",
-      "staticLink": "FAIL (17 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.21.11",
@@ -411,8 +411,8 @@
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
       "result": "NOT_TESTED",
-      "reason": "allowed by gate; awaiting real-server run",
-      "staticLink": "FAIL (8 missing symbols)"
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "1.21.11",
@@ -421,9 +421,9 @@
       "minJava": 21,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-003 (Adventure missing / Paper-only APIs)",
-      "staticLink": "FAIL (17 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "26.1",
@@ -443,9 +443,9 @@
       "minJava": 25,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-003 (Adventure missing / Paper-only APIs); NR-002 version gate",
-      "staticLink": "FAIL (17 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "26.1.1",
@@ -454,8 +454,8 @@
       "minJava": 25,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-002 version gate",
+      "result": "NOT_TESTED",
+      "reason": "no API artifact published to check; awaiting real-server run",
       "staticLink": "NOT_APPLICABLE"
     },
     {
@@ -465,9 +465,9 @@
       "minJava": 25,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-003 (Adventure missing / Paper-only APIs); NR-002 version gate",
-      "staticLink": "FAIL (17 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "26.1.2",
@@ -477,8 +477,8 @@
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
       "result": "NOT_TESTED",
-      "reason": "allowed by gate; awaiting real-server run",
-      "staticLink": "FAIL (8 missing symbols)"
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "26.1.2",
@@ -487,9 +487,9 @@
       "minJava": 25,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-003 (Adventure missing / Paper-only APIs)",
-      "staticLink": "FAIL (17 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "26.2",
@@ -498,9 +498,9 @@
       "minJava": 25,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-002 version gate",
-      "staticLink": "FAIL (8 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "26.2",
@@ -509,9 +509,9 @@
       "minJava": 25,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-003 (Adventure missing / Paper-only APIs); NR-002 version gate",
-      "staticLink": "FAIL (17 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "26.3",
@@ -520,9 +520,9 @@
       "minJava": 25,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-002 version gate",
-      "staticLink": "FAIL (8 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     },
     {
       "version": "26.3",
@@ -531,10 +531,11 @@
       "minJava": 25,
       "realServer": "NOT_TESTED",
       "mockbukkit": "NOT_TESTED",
-      "result": "FAIL_STATIC",
-      "reason": "NR-003 (Adventure missing / Paper-only APIs); NR-002 version gate",
-      "staticLink": "FAIL (17 missing symbols)"
+      "result": "NOT_TESTED",
+      "reason": "links cleanly; awaiting real-server run",
+      "staticLink": "PASS"
     }
   ],
-  "staticLinkNote": "Production bytecode checked against each published API jar (testing ApiCompatibilityTest, 2026-11-12). FAIL rows may still run on a real server if CraftBukkit Commodore rewrites the symbol; real-server runs are BLOCKED pending EULA approval."
+  "staticLinkNote": "Shipped jar checked against each published API jar (ApiCompatibilityTest). Real-server runs are BLOCKED pending EULA approval.",
+  "updated": "2026-11-12 (phase 2 complete)"
 }

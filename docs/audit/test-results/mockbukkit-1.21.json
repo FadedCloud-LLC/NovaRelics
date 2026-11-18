@@ -1,26 +1,32 @@
 {
  "generation": "1.21",
- "date": "2026-11-12",
- "phase": "1",
- "total": 218,
+ "date": "2026-11-18",
+ "phase": "4",
+ "total": 335,
  "summary": {
-  "behaviour:PASS": 170,
-  "regression:FAIL": 42,
-  "regression:PASS": 6
+  "behaviour:PASS": 335
  },
  "coveragePercent": {
-  "LINE": 61.7,
-  "BRANCH": 41.4,
-  "METHOD": 73.9,
-  "INSTRUCTION": 59.9
+  "LINE": 67.7,
+  "BRANCH": 49.1,
+  "METHOD": 77.2,
+  "INSTRUCTION": 67.3
  },
+ "note": "No regression-tagged tests remain: every finding testable in MockBukkit is fixed.",
  "cases": [
   {
    "cls": "AbilityTest",
+   "test": "actionBarWorksWithoutPaperApi",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AbilityTest",
    "test": "consumeRelicFailsWhenMissing",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "expected: <false> but was: <true>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "AbilityTest",
@@ -39,9 +45,9 @@
   {
    "cls": "AbilityTest",
    "test": "disableRevertsTemporaryFlight",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "survival player kept permanent flight after plugin disable ==> expected: <false> but was: <true>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "AbilityTest",
@@ -67,9 +73,9 @@
   {
    "cls": "AbilityTest",
    "test": "flightRestoresPreviousState",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "temporary flight must not revoke flight the player already had ==> expected: <true> but was: <false>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "AbilityTest",
@@ -95,9 +101,9 @@
   {
    "cls": "AbilityTest",
    "test": "knockbackZeroVector",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "velocity must be finite ==> expected: <true> but was: <false>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "AbilityTest",
@@ -109,6 +115,20 @@
   {
    "cls": "AbilityTest",
    "test": "messageAndBroadcast",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AbilityTest",
+   "test": "phantomStrikeTeleportsBehindTarget",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AbilityTest",
+   "test": "phantomStrikeWithoutTargetDoesNothing",
    "kind": "behaviour",
    "status": "PASS",
    "message": null
@@ -143,35 +163,343 @@
   },
   {
    "cls": "ApiCompatibilityTest",
-   "test": "allReferencedSymbolsExist(String)[1]",
-   "kind": "regression",
+   "test": "allReferencedSymbolsExistOnMockBukkitApi",
+   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
-   "test": "allReferencedSymbolsExist(String)[2]",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "API surface: spigot-api-1.20.1\nReferenced platform symbols: 1407\nProblems: 9\n\nMISSING CLASS     net.kyori.adventure.text.Component\n        used in dev.aponder.novarelics.util.MiniMsg#parse\nMISSING CLASS     net.kyori.adventure.text.format.TextColor\n        used in dev.aponder.novarelics.util.ColorUt"
+   "test": "allReferencedSymbolsExistOnPaper(String)[10]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
-   "test": "allReferencedSymbolsExist(String)[3]",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "API surface: spigot-api-1.21\nReferenced platform symbols: 1407\nProblems: 17\n\nCLASS/INTERFACE   org.bukkit.Sound#valueOf(Ljava/lang/String;)Lorg/bukkit/Sound; (compiled as class)\n        used in dev.aponder.novarelics.ability.impl.SoundAbility#execute\n        used in dev.aponder.novarelics.rarity.Rar"
+   "test": "allReferencedSymbolsExistOnPaper(String)[11]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
-   "test": "allReferencedSymbolsExistOnMockBukkitApi",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "API surface: classpath-paper-api-1.21\nReferenced platform symbols: 1407\nProblems: 8\n\nCLASS/INTERFACE   org.bukkit.Sound#valueOf(Ljava/lang/String;)Lorg/bukkit/Sound; (compiled as class)\n        used in dev.aponder.novarelics.ability.impl.SoundAbility#execute\n        used in dev.aponder.novarelics.ra"
+   "test": "allReferencedSymbolsExistOnPaper(String)[12]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnPaper(String)[13]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnPaper(String)[14]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnPaper(String)[15]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnPaper(String)[16]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnPaper(String)[17]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnPaper(String)[18]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnPaper(String)[19]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnPaper(String)[1]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnPaper(String)[20]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnPaper(String)[2]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnPaper(String)[3]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnPaper(String)[4]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnPaper(String)[5]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnPaper(String)[6]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnPaper(String)[7]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnPaper(String)[8]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnPaper(String)[9]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnSpigot(String)[10]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnSpigot(String)[11]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnSpigot(String)[12]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnSpigot(String)[13]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnSpigot(String)[14]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnSpigot(String)[15]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnSpigot(String)[16]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnSpigot(String)[17]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnSpigot(String)[18]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnSpigot(String)[19]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnSpigot(String)[1]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnSpigot(String)[20]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnSpigot(String)[21]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnSpigot(String)[22]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnSpigot(String)[23]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnSpigot(String)[24]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnSpigot(String)[2]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnSpigot(String)[3]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnSpigot(String)[4]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnSpigot(String)[5]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnSpigot(String)[6]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnSpigot(String)[7]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnSpigot(String)[8]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ApiCompatibilityTest",
+   "test": "allReferencedSymbolsExistOnSpigot(String)[9]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "scannerFindsPlatformReferences",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraScheduleTest",
+   "test": "nonMultipleIntervalsStillAverageOut",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraScheduleTest",
+   "test": "smallerThanIntervalRendersEveryPass",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraScheduleTest",
+   "test": "updateTicksAreServerTicks",
    "kind": "behaviour",
    "status": "PASS",
    "message": null
@@ -256,9 +584,9 @@
   {
    "cls": "CommandTest",
    "test": "giveOverflowIsNotLost",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "relics given to a full inventory must be dropped at the player's feet ==> expected: <2> but was: <0>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "CommandTest",
@@ -403,9 +731,9 @@
   {
    "cls": "CommandTest",
    "test": "takeRemovesOne",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "expected: <4> but was: <0>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "CommandTest",
@@ -417,6 +745,286 @@
   {
    "cls": "CommandTest",
    "test": "unknownSubcommandAndNoArgs",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "ampersandCodes(String, String)[1]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "ampersandCodes(String, String)[2]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "ampersandCodes(String, String)[3]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "cureKnowsRenamedEffects",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "hexIsExplicit",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "identicalSkullsAreSimilar",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "invalidTextureStillGivesAHead",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "maxHealthIsReadWithoutRenamedConstant",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "particleAliasesWorkBothWays(String)[10]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "particleAliasesWorkBothWays(String)[11]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "particleAliasesWorkBothWays(String)[1]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "particleAliasesWorkBothWays(String)[2]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "particleAliasesWorkBothWays(String)[3]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "particleAliasesWorkBothWays(String)[4]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "particleAliasesWorkBothWays(String)[5]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "particleAliasesWorkBothWays(String)[6]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "particleAliasesWorkBothWays(String)[7]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "particleAliasesWorkBothWays(String)[8]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "particleAliasesWorkBothWays(String)[9]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "particlesNeedingDataDoNotThrow",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "plainAmpersandUntouched",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "potionEffectsResolveFromLegacyModernAndKeyNames(String, String)[10]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "potionEffectsResolveFromLegacyModernAndKeyNames(String, String)[11]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "potionEffectsResolveFromLegacyModernAndKeyNames(String, String)[12]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "potionEffectsResolveFromLegacyModernAndKeyNames(String, String)[1]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "potionEffectsResolveFromLegacyModernAndKeyNames(String, String)[2]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "potionEffectsResolveFromLegacyModernAndKeyNames(String, String)[3]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "potionEffectsResolveFromLegacyModernAndKeyNames(String, String)[4]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "potionEffectsResolveFromLegacyModernAndKeyNames(String, String)[5]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "potionEffectsResolveFromLegacyModernAndKeyNames(String, String)[6]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "potionEffectsResolveFromLegacyModernAndKeyNames(String, String)[7]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "potionEffectsResolveFromLegacyModernAndKeyNames(String, String)[8]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "potionEffectsResolveFromLegacyModernAndKeyNames(String, String)[9]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "skullProfileApplied(String)[1]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "skullProfileApplied(String)[2]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "skullProfileApplied(String)[3]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "soundResolvesByNameOrNull",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "unknownPotionEffectIsNull(String)[1]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "unknownPotionEffectIsNull(String)[2]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "unknownPotionEffectIsNull(String)[3]",
    "kind": "behaviour",
    "status": "PASS",
    "message": null
@@ -473,9 +1081,9 @@
   {
    "cls": "ConfigurationTest",
    "test": "firstRunInstallsAllBundledRelics",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "installed: harvest_charm.yml, mending_wool.yml, ore_charm.yml, teleport_crystal.yml, vampire_fang.yml ==> expected: <15> but was: <5>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "ConfigurationTest",
@@ -669,16 +1277,16 @@
   {
    "cls": "CooldownTest",
    "test": "cooldownNoticeIsThrottled",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "cooldown notice sent 10 times in one second ==> expected: <true> but was: <false>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "CooldownTest",
    "test": "cooldownReductionInMemoryMode",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "expected <= 30 s after a 50 % reduction, was 59 ==> expected: <true> but was: <false>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "CooldownTest",
@@ -823,9 +1431,9 @@
   {
    "cls": "GuiTest",
    "test": "dragIntoGuiIsCancelled",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "items dragged into the GUI would be deleted on the next refresh ==> expected: <true> but was: <false>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "GuiTest",
@@ -858,9 +1466,9 @@
   {
    "cls": "ItemTest",
    "test": "ampersandCodesTranslated",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "expected: <\u00a7aGreen> but was: <&aGreen>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "ItemTest",
@@ -1026,16 +1634,100 @@
   {
    "cls": "PlatformIsolationTest",
    "test": "coreDoesNotDependOnPaperPackages",
-   "kind": "regression",
+   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "PlatformIsolationTest",
    "test": "coreDoesNotDependOnUnrelocatedAdventure",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "Architecture Violation [Priority: MEDIUM] - Rule 'no classes that reside in a package 'dev.aponder.novarelics..' and reside outside of package 'dev.aponder.novarelics.platform.paper..' should depend on classes that reside in a package 'net.kyori..'' was violated (33 times):\nField <dev.aponder.novare"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "PreventDeathTest",
+   "test": "alreadyCancelledDamageIsIgnored",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "PreventDeathTest",
+   "test": "failedChanceRollDoesNotSave",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "PreventDeathTest",
+   "test": "lethalHitIsPrevented",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "PreventDeathTest",
+   "test": "nonLethalHitIsIgnored",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "PreventDeathTest",
+   "test": "onlyOncePerCooldown",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "PreventDeathTest",
+   "test": "relicPermissionIsRespected",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "PreventDeathTest",
+   "test": "totemOfUndyingTakesPrecedence",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "RecipeAndRepairTest",
+   "test": "allowedItemsRestrictsRepair",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "RecipeAndRepairTest",
+   "test": "recipesDisabledInConfig",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "RecipeAndRepairTest",
+   "test": "recipesRegister",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "RecipeAndRepairTest",
+   "test": "recipesSurviveSaveAndDuplicate",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "RecipeAndRepairTest",
+   "test": "reloadReplacesRecipesWithoutDuplicates",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "RelicPersistenceTest",
@@ -1157,11 +1849,109 @@
    "message": null
   },
   {
+   "cls": "SafetyTest",
+   "test": "anvilCostIsAtLeastOne",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "SafetyTest",
+   "test": "hazardousGroundIsRejected",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "SafetyTest",
+   "test": "netherColumnWithoutFloorIsRejected",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "SafetyTest",
+   "test": "netherSafeYIsBelowRoof",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "SafetyTest",
+   "test": "phantomStrikeDoesNotPhaseIntoWalls",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ShippedJarTest",
+   "test": "jarIsSmall",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ShippedJarTest",
+   "test": "onlyPluginAndRelocatedLibraries",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "SkullTextureUtilTest",
+   "test": "bareHashBecomesTextureUrl",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "SkullTextureUtilTest",
+   "test": "base64TexturesValueIsDecoded",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "SkullTextureUtilTest",
+   "test": "garbageGivesNull(String)[1]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "SkullTextureUtilTest",
+   "test": "garbageGivesNull(String)[2]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "SkullTextureUtilTest",
+   "test": "garbageGivesNull(String)[3]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "SkullTextureUtilTest",
+   "test": "garbageGivesNull(String)[4]",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "SkullTextureUtilTest",
+   "test": "urlPassesThrough",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
    "cls": "StorageTest",
    "test": "brokenStorageDisablesPlugin",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "plugin stayed enabled with unusable storage ==> Unexpected exception thrown: java.lang.NullPointerException: Cannot invoke \"com.zaxxer.hikari.HikariDataSource.getConnection()\" because \"this.dataSource\" is null"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "StorageTest",
@@ -1180,6 +1970,20 @@
   {
    "cls": "StorageTest",
    "test": "cooldownRowsUpsertAndClear",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "StorageTest",
+   "test": "databaseCooldownsNeverQueryOnMainThread",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "StorageTest",
+   "test": "expiredCooldownRowsArePurgedOnStart",
    "kind": "behaviour",
    "status": "PASS",
    "message": null
@@ -1207,6 +2011,13 @@
   },
   {
    "cls": "StorageTest",
+   "test": "playerDataSnapshotIsIndependent",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "StorageTest",
    "test": "usesSqliteByDefault",
    "kind": "behaviour",
    "status": "PASS",
@@ -1214,10 +2025,17 @@
   },
   {
    "cls": "TriggerTest",
+   "test": "armorClickWithoutRelicChangeFiresNothing",
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TriggerTest",
    "test": "armorEquipFromPlayerInventory",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "EQUIP should fire for armor slots ==> expected: <true> but was: <false>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "TriggerTest",
@@ -1278,9 +2096,9 @@
   {
    "cls": "TriggerTest",
    "test": "commandTriggerFiresOnce",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "each ability once ==> expected: <[A, B]> but was: <[A, B, A, B]>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "TriggerTest",
@@ -1292,16 +2110,16 @@
   {
    "cls": "TriggerTest",
    "test": "deniedInteractionDoesNotFire",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "expected: <[]> but was: <[RIGHT_CLICK]>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "TriggerTest",
    "test": "duplicateArmorRelicFiresOnce",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "expected: <[SNEAK]> but was: <[SNEAK, SNEAK]>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "TriggerTest",
@@ -1355,9 +2173,9 @@
   {
    "cls": "TriggerTest",
    "test": "triggerStateReleasedOnQuit",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "MoveTrigger.lastFire still holds the player ==> expected: <false> but was: <true>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "TriggerTest",
@@ -1369,177 +2187,177 @@
   {
    "cls": "VersionGateTest",
    "test": "enablesOnMockBukkitReportedVersion",
-   "kind": "regression",
+   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[10]",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "disabled itself on 1.21.2 ==> expected: <true> but was: <false>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[11]",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "disabled itself on 1.21.3 ==> expected: <true> but was: <false>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[12]",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "disabled itself on 1.21.4 ==> expected: <true> but was: <false>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[13]",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "disabled itself on 1.21.5 ==> expected: <true> but was: <false>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[14]",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "disabled itself on 1.21.6 ==> expected: <true> but was: <false>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[15]",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "disabled itself on 1.21.7 ==> expected: <true> but was: <false>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[16]",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "disabled itself on 1.21.8 ==> expected: <true> but was: <false>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[17]",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "disabled itself on 1.21.9 ==> expected: <true> but was: <false>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[18]",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "disabled itself on 1.21.10 ==> expected: <true> but was: <false>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[19]",
-   "kind": "regression",
+   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[1]",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "disabled itself on 1.20 ==> expected: <true> but was: <false>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[20]",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "disabled itself on 26.1 ==> expected: <true> but was: <false>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[21]",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "disabled itself on 26.1.1 ==> expected: <true> but was: <false>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[22]",
-   "kind": "regression",
+   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[23]",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "disabled itself on 26.2 ==> expected: <true> but was: <false>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[24]",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "disabled itself on 26.3 ==> expected: <true> but was: <false>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[2]",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "disabled itself on 1.20.1 ==> expected: <true> but was: <false>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[3]",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "disabled itself on 1.20.2 ==> expected: <true> but was: <false>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[4]",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "disabled itself on 1.20.3 ==> expected: <true> but was: <false>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[5]",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "disabled itself on 1.20.4 ==> expected: <true> but was: <false>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[6]",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "disabled itself on 1.20.5 ==> expected: <true> but was: <false>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[7]",
-   "kind": "regression",
+   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[8]",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "disabled itself on 1.21 ==> expected: <true> but was: <false>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[9]",
-   "kind": "regression",
-   "status": "FAIL",
-   "message": "disabled itself on 1.21.1 ==> expected: <true> but was: <false>"
+   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
   }
  ]
 }

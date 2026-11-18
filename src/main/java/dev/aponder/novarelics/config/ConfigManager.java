@@ -18,6 +18,15 @@ public class ConfigManager {
     private FileConfiguration raritiesConfig;
     private FileConfiguration englishFallback;
 
+    /** Every relic shipped in the jar; installed when the relics folder is first created. */
+    static final String[] BUNDLED_RELICS = {
+            "relics/angler_charm.yml", "relics/berserker_blood.yml", "relics/gravity_gem.yml",
+            "relics/harvest_charm.yml", "relics/mending_wool.yml", "relics/ore_charm.yml",
+            "relics/phoenix_feather.yml", "relics/shadow_shroud.yml", "relics/storm_caller.yml",
+            "relics/swift_talisman.yml", "relics/teleport_crystal.yml", "relics/vampire_fang.yml",
+            "relics/vitality_locket.yml", "relics/void_dagger.yml", "relics/web_weaver.yml"
+    };
+
     public ConfigManager(NovaRelics plugin) {
         this.plugin = plugin;
     }
@@ -120,14 +129,8 @@ public class ConfigManager {
         File relicsDir = new File(plugin.getDataFolder(), "relics");
         if (!relicsDir.exists()) {
             relicsDir.mkdirs();
-            String[] defaults = {
-                    "relics/mending_wool.yml",
-                    "relics/teleport_crystal.yml",
-                    "relics/vampire_fang.yml",
-                    "relics/ore_charm.yml",
-                    "relics/harvest_charm.yml"
-            };
-            for (String path : defaults) {
+            // NR-028: all bundled relics (previously only 5 of the 15 were installed)
+            for (String path : BUNDLED_RELICS) {
                 File f = new File(plugin.getDataFolder(), path);
                 if (!f.exists() && plugin.getResource(path) != null) {
                     plugin.saveResource(path, false);

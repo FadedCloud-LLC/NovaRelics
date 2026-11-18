@@ -23,21 +23,32 @@ public class CommandTrigger implements Listener {
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onCommand(PlayerCommandPreprocessEvent event) {
         Player player = event.getPlayer();
-        String message = event.getMessage().toLowerCase();
+        String message = event.getMessage();
 
         for (ItemStack item : getAllRelicItems(player)) {
             RelicDefinition relic = plugin.getRelicManager().getRelicFromItem(item);
             if (relic == null || !relic.hasTrigger(TriggerType.COMMAND)) continue;
 
-            // Check if any ability config has a matching command trigger pattern
-            relic.getAbilitiesForTrigger(TriggerType.COMMAND).forEach(cfg -> {
-                String pattern = cfg.getString("command-pattern", "");
-                if (!pattern.isEmpty() && message.startsWith("/" + pattern.toLowerCase())) {
-                    plugin.getTriggerManager().dispatch(player, item, relic,
-                            TriggerType.COMMAND, event);
-                }
-            });
+            // NR-018: dispatch once per relic, with only the abilities whose pattern matches
+            List<dev.aponder.novarelics.ability.AbilityConfig> matching =
+                    relic.getAbilitiesForTrigger(TriggerType.COMMAND).stream()
+                            .filter(cfg -> matches(message, cfg.getString("command-pattern", "")))
+                            .toList();
+            plugin.getTriggerManager().dispatch(player, item, relic, TriggerType.COMMAND, event, matching);
         }
+    }
+
+    /**
+     * True when the command is exactly {@code pattern} (case-insensitive), optionally followed by
+     * arguments. "/home" matches "home" and "home bed" but not "homes" (NR-018).
+     */
+    static boolean matches(String message, String pattern) {
+        if (pattern == null || pattern.isBlank()) return false;
+        String cmd = message.startsWith("/") ? message.substring(1) : message;
+        String p = pattern.trim().toLowerCase(java.util.Locale.ROOT);
+        if (p.startsWith("/")) p = p.substring(1);
+        String c = cmd.trim().toLowerCase(java.util.Locale.ROOT);
+        return c.equals(p) || c.startsWith(p + " ");
     }
 
     private List<ItemStack> getAllRelicItems(Player player) {

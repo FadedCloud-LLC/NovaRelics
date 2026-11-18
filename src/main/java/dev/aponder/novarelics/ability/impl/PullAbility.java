@@ -27,9 +27,7 @@ public class PullAbility extends Ability {
                 player.getLocation(), radius, radius, radius,
                 e -> e instanceof LivingEntity && (includePlayer || !e.equals(player)))) {
 
-            Vector dir = player.getLocation().toVector()
-                    .subtract(e.getLocation().toVector())
-                    .normalize()
+            Vector dir = dev.aponder.novarelics.util.VectorUtil.direction(e.getLocation(), player.getLocation())
                     .multiply(power)
                     .setY(vertical);
             e.setVelocity(dir);

@@ -14,6 +14,9 @@ storage:
     connection-timeout: 30000
     idle-timeout: 600000
     max-lifetime: 1800000
+    # Encrypt the connection to MySQL. Recommended whenever the database is not on localhost.
+    use-ssl: false
+    allow-public-key-retrieval: true
 
 aura:
   enabled: true
@@ -25,26 +28,14 @@ aura:
 cooldown:
   storage: MEMORY    # MEMORY or DATABASE
   notify-on-cooldown: true
-  cooldown-bar: true
-
-drops:
-  enabled: true
-  announce-rare: true
-  announce-radius: 50
 
 recipes:
-  enabled: true
+  enabled: true      # register the "recipes:" section of each relic file
 
 performance:
-  async-data-loading: true
-  particle-distance-squared: 1024   # 32*32 — squared for performance
   aura-disabled-worlds: []          # World names where auras are fully disabled
   max-vein-mine-blocks: 64
   max-tree-feller-blocks: 128
-
-gui:
-  editor-rows: 6
-  animation-enabled: true
 
 debug: false
 

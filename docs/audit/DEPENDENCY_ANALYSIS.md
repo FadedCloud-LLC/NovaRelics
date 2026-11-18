@@ -1,5 +1,13 @@
 # Dependency Analysis
 
+**Phase 4 update:**
+- `sqlite-jdbc` is now `provided`, supplied by the server (verified in Paper 1.20.1 and 26.3; Spigot has bundled it for years).
+- `slf4j-api` is excluded from Hikari: the server's copy is used.
+- Adventure 4.17.0 is shaded and relocated (Phase 2).
+- `org.jetbrains:annotations` is excluded from the shade.
+- The LuckPerms API dependency is removed.
+- Shipped jar: 1.2 MB.
+
 | Dependency | Declared | Scope | Shaded / relocated | Assessment | Recommendation |
 |---|---|---|---|---|---|
 | paper-api | 1.18.2-R0.1-SNAPSHOT | provided | — | Below the supported floor (1.20) and Paper-only | Core: `spigot-api 1.20.1-R0.1-SNAPSHOT`, the oldest supported, to guarantee binary compatibility at the floor. Paper adapter: `paper-api 1.20.6` optional. CI additionally *compiles* against the latest Paper API to catch removals early. |

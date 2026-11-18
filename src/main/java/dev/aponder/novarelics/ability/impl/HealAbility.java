@@ -20,7 +20,7 @@ public class HealAbility extends Ability {
         double amount = config.getDouble("amount", 4.0);
         boolean percent = config.getBoolean("percent", false);
 
-        double maxHealth = player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue();
+        double maxHealth = dev.aponder.novarelics.util.Compat.maxHealth(player);
         double healAmount = percent ? maxHealth * (amount / 100.0) : amount;
         double newHealth = Math.min(player.getHealth() + healAmount, maxHealth);
         player.setHealth(newHealth);

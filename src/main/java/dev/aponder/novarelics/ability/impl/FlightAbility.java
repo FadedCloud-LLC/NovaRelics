@@ -18,17 +18,9 @@ public class FlightAbility extends Ability {
         Player player = context.getPlayer();
         int durationSeconds = config.getInt("duration", 10);
 
-        player.setAllowFlight(true);
-        player.setFlying(true);
-
-        plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
-            if (!player.isOnline()) return;
-            GameMode gm = player.getGameMode();
-            if (gm == GameMode.SURVIVAL || gm == GameMode.ADVENTURE) {
-                player.setFlying(false);
-                player.setAllowFlight(false);
-            }
-        }, durationSeconds * 20L);
+        // NR-020: tracked so it is reverted on expiry and on plugin disable, never revokes
+        // flight the player already had, and re-use extends instead of ending early.
+        plugin.getTemporaryEffects().grantFlight(player, Math.max(1, durationSeconds) * 20L);
 
         return true;
     }

@@ -24,7 +24,8 @@
         "NovaRelics.java:27-65"
       ],
       "status": "confirmed-executed",
-      "resolution": "open"
+      "resolution": "fixed",
+      "fixedIn": "phase2-compatibility"
     },
     {
       "id": "NR-003",
@@ -39,7 +40,8 @@
         "ability/impl/PreventDeathAbility.java:34"
       ],
       "status": "confirmed-executed",
-      "resolution": "open"
+      "resolution": "fixed",
+      "fixedIn": "phase2-compatibility"
     },
     {
       "id": "NR-004",
@@ -79,7 +81,8 @@
         "resources/relics/mending_wool.yml"
       ],
       "status": "needs-real-server",
-      "resolution": "open"
+      "resolution": "fixed-pending-real-server-confirmation",
+      "fixedIn": "phase3 (uncommitted, on phase2-compatibility working tree)"
     },
     {
       "id": "NR-007",
@@ -116,7 +119,8 @@
         "util/MiniMsg.java:15-18,46-48,63-65"
       ],
       "status": "confirmed-executed",
-      "resolution": "open"
+      "resolution": "fixed",
+      "fixedIn": "phase2-compatibility"
     },
     {
       "id": "NR-010",
@@ -142,7 +146,8 @@
         "trigger/impl/JoinQuitTrigger.java:21"
       ],
       "status": "confirmed-static",
-      "resolution": "open"
+      "resolution": "fixed",
+      "fixedIn": "phase3 (uncommitted, on phase2-compatibility working tree)"
     },
     {
       "id": "NR-012",
@@ -167,7 +172,8 @@
         "ability/impl/TeleportAbility.java:51-69"
       ],
       "status": "confirmed-static",
-      "resolution": "open"
+      "resolution": "fixed",
+      "fixedIn": "phase3 (uncommitted, on phase2-compatibility working tree)"
     },
     {
       "id": "NR-014",
@@ -178,7 +184,8 @@
         "ability/impl/PhantomStrikeAbility.java:13-23"
       ],
       "status": "confirmed-static",
-      "resolution": "open"
+      "resolution": "fixed",
+      "fixedIn": "phase3 (uncommitted, on phase2-compatibility working tree)"
     },
     {
       "id": "NR-015",
@@ -189,7 +196,8 @@
         "texture/SkullTextureUtil.java"
       ],
       "status": "needs-real-server",
-      "resolution": "open"
+      "resolution": "fixed-pending-real-server-confirmation",
+      "fixedIn": "phase2-compatibility"
     },
     {
       "id": "NR-016",
@@ -204,7 +212,8 @@
         "util/ParticleUtil.java"
       ],
       "status": "confirmed-executed",
-      "resolution": "open"
+      "resolution": "fixed",
+      "fixedIn": "phase2-compatibility"
     },
     {
       "id": "NR-017",
@@ -215,7 +224,8 @@
         "trigger/impl/EquipTrigger.java:48-70"
       ],
       "status": "confirmed-executed",
-      "resolution": "open"
+      "resolution": "fixed",
+      "fixedIn": "phase3 (uncommitted, on phase2-compatibility working tree)"
     },
     {
       "id": "NR-018",
@@ -226,7 +236,8 @@
         "trigger/impl/CommandTrigger.java:28-40"
       ],
       "status": "confirmed-executed",
-      "resolution": "open"
+      "resolution": "fixed",
+      "fixedIn": "phase3 (uncommitted, on phase2-compatibility working tree)"
     },
     {
       "id": "NR-019",
@@ -237,7 +248,8 @@
         "ability/impl/CooldownReductionAbility.java"
       ],
       "status": "confirmed-executed",
-      "resolution": "open"
+      "resolution": "fixed",
+      "fixedIn": "phase3 (uncommitted, on phase2-compatibility working tree)"
     },
     {
       "id": "NR-020",
@@ -250,7 +262,8 @@
         "ability/impl/WebTrapAbility.java"
       ],
       "status": "confirmed-executed",
-      "resolution": "open"
+      "resolution": "fixed",
+      "fixedIn": "phase3 (uncommitted, on phase2-compatibility working tree)"
     },
     {
       "id": "NR-021",
@@ -264,7 +277,8 @@
         "resources/config.yml"
       ],
       "status": "confirmed-static",
-      "resolution": "open"
+      "resolution": "partially-fixed (charges and rarity effects moved to FEATURE_OPPORTUNITIES)",
+      "fixedIn": "phase4 (uncommitted, phase2-compatibility working tree)"
     },
     {
       "id": "NR-022",
@@ -276,7 +290,8 @@
         "command/sub/TakeSubCommand.java:49-59"
       ],
       "status": "confirmed-executed",
-      "resolution": "open"
+      "resolution": "fixed",
+      "fixedIn": "phase3 (uncommitted, on phase2-compatibility working tree)"
     },
     {
       "id": "NR-023",
@@ -287,7 +302,8 @@
         "pom.xml"
       ],
       "status": "confirmed-jar-listing",
-      "resolution": "open"
+      "resolution": "fixed-pending-real-server-confirmation",
+      "fixedIn": "phase4 (uncommitted, phase2-compatibility working tree)"
     },
     {
       "id": "NR-024",
@@ -298,7 +314,8 @@
         "storage/*"
       ],
       "status": "confirmed-executed",
-      "resolution": "open"
+      "resolution": "fixed",
+      "fixedIn": "phase3 (uncommitted, on phase2-compatibility working tree)"
     },
     {
       "id": "NR-036",
@@ -321,7 +338,8 @@
         "aura/AuraManager.java:86-113"
       ],
       "status": "confirmed-static",
-      "resolution": "open"
+      "resolution": "fixed",
+      "fixedIn": "phase4 (uncommitted, phase2-compatibility working tree)"
     },
     {
       "id": "NR-026",
@@ -333,7 +351,8 @@
         "trigger/impl/MoveTrigger.java"
       ],
       "status": "confirmed-executed",
-      "resolution": "open"
+      "resolution": "fixed",
+      "fixedIn": "phase4 (uncommitted, phase2-compatibility working tree)"
     },
     {
       "id": "NR-027",
@@ -344,7 +363,8 @@
         "trigger/TriggerManager.java:70-73"
       ],
       "status": "confirmed-executed",
-      "resolution": "open"
+      "resolution": "fixed",
+      "fixedIn": "phase4 (uncommitted, phase2-compatibility working tree)"
     },
     {
       "id": "NR-028",
@@ -355,7 +375,8 @@
         "config/ConfigManager.java:112-124"
       ],
       "status": "confirmed-executed",
-      "resolution": "open"
+      "resolution": "fixed",
+      "fixedIn": "phase4 (uncommitted, phase2-compatibility working tree)"
     },
     {
       "id": "NR-029",
@@ -368,7 +389,8 @@
         "ability/impl/ShockwaveAbility.java"
       ],
       "status": "confirmed-executed",
-      "resolution": "open"
+      "resolution": "fixed",
+      "fixedIn": "phase4 (uncommitted, phase2-compatibility working tree)"
     },
     {
       "id": "NR-030",
@@ -380,7 +402,8 @@
         "trigger/impl/BreakBlockTrigger.java"
       ],
       "status": "confirmed-executed",
-      "resolution": "open"
+      "resolution": "fixed",
+      "fixedIn": "phase3 (uncommitted, on phase2-compatibility working tree)"
     },
     {
       "id": "NR-031",
@@ -392,7 +415,8 @@
         "ability/impl/ConsumeRelicAbility.java"
       ],
       "status": "confirmed-executed",
-      "resolution": "open"
+      "resolution": "fixed",
+      "fixedIn": "phase3 (uncommitted, on phase2-compatibility working tree)"
     },
     {
       "id": "NR-032",
@@ -404,7 +428,8 @@
         "gui/RelicListGui.java"
       ],
       "status": "confirmed-executed",
-      "resolution": "open"
+      "resolution": "fixed",
+      "fixedIn": "phase4 (uncommitted, phase2-compatibility working tree)"
     },
     {
       "id": "NR-033",
@@ -415,7 +440,8 @@
         "trigger/TriggerManager.java:122-140"
       ],
       "status": "confirmed-executed",
-      "resolution": "open"
+      "resolution": "fixed",
+      "fixedIn": "phase3 (uncommitted, on phase2-compatibility working tree)"
     },
     {
       "id": "NR-034",
@@ -426,7 +452,8 @@
         "gui/ChatInputManager.java"
       ],
       "status": "confirmed-static",
-      "resolution": "open"
+      "resolution": "wont-fix (Spigot has no replacement; Paper still fires the event)",
+      "fixedIn": "phase4 (uncommitted, phase2-compatibility working tree)"
     },
     {
       "id": "NR-035",
@@ -437,7 +464,8 @@
         "storage/*Provider.java"
       ],
       "status": "confirmed-static",
-      "resolution": "open"
+      "resolution": "no-defect (ResultSets close with their try-with-resources Statement per JDBC)",
+      "fixedIn": "phase4 (uncommitted, phase2-compatibility working tree)"
     }
   ],
   "phase0": {
@@ -454,5 +482,43 @@
     "regressionTestsOpen": 48,
     "coverageLinePct": 61.7,
     "coverageBranchPct": 41.4
+  },
+  "phase2": {
+    "date": "2026-11-12",
+    "status": "done (real-server confirmation pending)",
+    "gatePass": 300,
+    "regressionOpen": 16,
+    "apiLinkClean": "44/44 Spigot+Paper APIs"
+  },
+  "phase3": {
+    "date": "2026-11-17",
+    "gatePass": 320,
+    "regressionOpen": 5,
+    "openFindings": [
+      "NR-021",
+      "NR-023",
+      "NR-025",
+      "NR-026",
+      "NR-027",
+      "NR-028",
+      "NR-029",
+      "NR-032",
+      "NR-034",
+      "NR-035"
+    ]
+  },
+  "phase4": {
+    "date": "2026-11-18",
+    "tests": 335,
+    "pass": 335,
+    "coverageLinePct": 67.7,
+    "coverageBranchPct": 49.1,
+    "resolutions": {
+      "fixed": 29,
+      "fixed-pending-real-server-confirmation": 4,
+      "partially-fixed": 1,
+      "wont-fix": 1,
+      "no-defect": 1
+    }
   }
 }

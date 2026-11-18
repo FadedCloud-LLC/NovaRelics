@@ -18,7 +18,8 @@ public class ConsumeRelicAbility extends Ability {
     public boolean execute(AbilityConfig config, AbilityContext context) {
         Player player = context.getPlayer();
         String relicId = context.getRelic().getId();
-        int toConsume = config.getInt("amount", 1);
+        int requested = Math.max(1, config.getInt("amount", 1));
+        int toConsume = requested;
 
         for (int slot = 0; slot < player.getInventory().getSize() && toConsume > 0; slot++) {
             ItemStack item = player.getInventory().getItem(slot);
@@ -34,7 +35,7 @@ public class ConsumeRelicAbility extends Ability {
             }
         }
 
-        return true;
+        return toConsume < requested; // NR-031: false when the player had none to consume
     }
 
     @Override

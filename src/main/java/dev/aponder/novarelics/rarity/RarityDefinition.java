@@ -41,10 +41,6 @@ public class RarityDefinition {
 
     public Sound getBukkitSound() {
         if (sound == null) return null;
-        try {
-            return Sound.valueOf(sound.toUpperCase());
-        } catch (IllegalArgumentException e) {
-            return null;
-        }
+        return dev.aponder.novarelics.util.Compat.sound(sound);
     }
 }

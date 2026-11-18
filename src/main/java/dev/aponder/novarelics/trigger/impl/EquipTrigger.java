@@ -10,7 +10,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerItemHeldEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.event.inventory.InventoryClickEvent;
-import org.bukkit.event.inventory.InventoryType;
 
 public class EquipTrigger implements Listener {
 
@@ -45,27 +44,62 @@ public class EquipTrigger implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    // ------------------------------------------------------------------ armor (NR-017)
+    // Armor can change through many paths (click, shift-click, number keys, drag, right-click
+    // equip, dispensers) and through any inventory view. Rather than guessing slot numbers per
+    // view, take a snapshot of the armor relics when such an action happens and compare it one
+    // tick later, after the server has applied the change.
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onArmorChange(InventoryClickEvent event) {
-        if (!(event.getWhoClicked() instanceof Player player)) return;
-        if (event.getInventory().getType() != InventoryType.PLAYER) return;
+        if (event.getWhoClicked() instanceof Player player) scheduleArmorDiff(player);
+    }
 
-        // Armor slots are 36-39 in the player inventory
-        int slot = event.getRawSlot();
-        if (slot < 5 || slot > 8) return; // Armor slots in GUI
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onArmorDrag(org.bukkit.event.inventory.InventoryDragEvent event) {
+        if (event.getWhoClicked() instanceof Player player) scheduleArmorDiff(player);
+    }
 
-        ItemStack cursor = event.getCursor();
-        ItemStack current = event.getCurrentItem();
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onRightClickEquip(org.bukkit.event.player.PlayerInteractEvent event) {
+        if (event.getItem() != null) scheduleArmorDiff(event.getPlayer());
+    }
 
-        if (cursor != null && plugin.getRelicManager().isRelic(cursor)) {
-            RelicDefinition relic = plugin.getRelicManager().getRelicFromItem(cursor);
-            if (relic != null)
-                plugin.getTriggerManager().dispatch(player, cursor, relic, TriggerType.EQUIP, event);
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onDispenseArmor(org.bukkit.event.block.BlockDispenseArmorEvent event) {
+        if (event.getTargetEntity() instanceof Player player) scheduleArmorDiff(player);
+    }
+
+    private final java.util.Set<java.util.UUID> pendingDiff = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    void scheduleArmorDiff(Player player) {
+        if (!pendingDiff.add(player.getUniqueId())) return; // one diff per tick is enough
+        String[] before = armorRelicIds(player);
+        plugin.getServer().getScheduler().runTask(plugin, () -> {
+            pendingDiff.remove(player.getUniqueId());
+            if (!player.isOnline()) return;
+            ItemStack[] now = player.getInventory().getArmorContents();
+            String[] after = armorRelicIds(player);
+            for (int i = 0; i < after.length; i++) {
+                if (java.util.Objects.equals(before[i], after[i])) continue;
+                if (before[i] != null) {
+                    RelicDefinition old = plugin.getRelicManager().getRelic(before[i]);
+                    if (old != null) plugin.getTriggerManager().dispatch(player, null, old, TriggerType.UNEQUIP, null);
+                }
+                if (after[i] != null) {
+                    RelicDefinition put = plugin.getRelicManager().getRelic(after[i]);
+                    if (put != null) plugin.getTriggerManager().dispatch(player, now[i], put, TriggerType.EQUIP, null);
+                }
+            }
+        });
+    }
+
+    private String[] armorRelicIds(Player player) {
+        ItemStack[] armor = player.getInventory().getArmorContents();
+        String[] ids = new String[armor.length];
+        for (int i = 0; i < armor.length; i++) {
+            ids[i] = dev.aponder.novarelics.relic.RelicBuilder.getRelicId(armor[i]);
         }
-        if (current != null && plugin.getRelicManager().isRelic(current)) {
-            RelicDefinition relic = plugin.getRelicManager().getRelicFromItem(current);
-            if (relic != null)
-                plugin.getTriggerManager().dispatch(player, current, relic, TriggerType.UNEQUIP, event);
-        }
+        return ids;
     }
 }

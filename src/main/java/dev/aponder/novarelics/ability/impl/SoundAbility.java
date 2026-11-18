@@ -20,11 +20,11 @@ public class SoundAbility extends Ability {
         float volume = (float) config.getDouble("volume", 1.0);
         float pitch = (float) config.getDouble("pitch", 1.0);
 
-        try {
-            Sound sound = Sound.valueOf(soundName.toUpperCase());
+        Sound sound = dev.aponder.novarelics.util.Compat.sound(soundName);
+        if (sound != null) {
             player.playSound(player.getLocation(), sound, volume, pitch);
-        } catch (IllegalArgumentException e) {
-            // Custom sound key (Resource Pack)
+        } else {
+            // Namespaced key (vanilla "entity.blaze.shoot" or a resource-pack sound)
             player.playSound(player.getLocation(), soundName, volume, pitch);
         }
         return true;

@@ -30,9 +30,7 @@ public class ShockwaveAbility extends Ability {
             ((LivingEntity) e).damage(damage, player);
 
             if (knockback) {
-                Vector dir = e.getLocation().toVector()
-                        .subtract(player.getLocation().toVector())
-                        .normalize()
+                Vector dir = dev.aponder.novarelics.util.VectorUtil.direction(player.getLocation(), e.getLocation())
                         .multiply(knockPower)
                         .setY(0.5);
                 e.setVelocity(dir);

@@ -47,7 +47,23 @@ Next: **Phase 2 (compatibility).** Phase 2 needs the owner's decision on the pla
 | 7 | NR-007 | KeepItem via respawn restore (Spigot) / `getItemsToKeep` (Paper adapter) | S |
 | 8 | NR-036 | Message lookup honours jar defaults and English fallback | XS |
 
-## Phase 2 — Compatibility (unlocks the version matrix)
+## Phase 2 — Compatibility ✅ DONE in code (2026-11-12, branch `phase2-compatibility`)
+NR-002, NR-003, NR-009, NR-015, NR-016 are fixed.
+- The shipped jar links on all 44 Spigot and Paper APIs from 1.20 to 26.3.
+- The core compiles against spigot-api 1.20.1, with `api-version: 1.20`.
+- Gate: 300 tests pass on MockBukkit 1.21 and 26.3.
+- **Remaining:** the real-server matrix, blocked pending EULA confirmation.
+
+**Next: Phase 3 (correctness and reliability):** NR-006, NR-011, NR-013, NR-014, NR-017, NR-018, NR-019, NR-020, NR-022, NR-024, NR-030, NR-031.
+
+### Part 1 notes (2026-11-12, branch `phase2-compatibility`)
+Done: NR-002, NR-016, NR-015, NR-009. All 21 Paper APIs now link with 0 problems.
+
+Still open:
+- **NR-003 Spigot support.** Needs the owner's decision: one jar with relocated Adventure plus a Paper adapter (recommended), or Paper-only.
+- Compile the core against `spigot-api 1.20.1`, then raise `api-version`.
+- The real-server harness. Needs EULA confirmation.
+
 | Order | Finding | Change | Effort |
 |---|---|---|---|
 | 1 | NR-002 | Remove the version allowlist | XS |
@@ -58,10 +74,26 @@ Next: **Phase 2 (compatibility).** Phase 2 needs the owner's decision on the pla
 | 6 | — | Compile core against `spigot-api 1.20.1`; then raise `api-version` to `1.20` | S |
 | 7 | — | Real-server harness (after EULA approval); run the full matrix; update `MINECRAFT_VERSION_MATRIX.md` with real PASS/FAIL | L |
 
-## Phase 3 — Correctness and reliability
+## Phase 3 — Correctness and reliability ✅ DONE (2026-11-17)
+All 12 listed findings are fixed, plus NR-033. Gate: 320/320 on MockBukkit 1.21 and 26.3. Coverage 64.9 % lines / 46.4 % branches.
+
+**Next: Phase 4:** NR-021, NR-023, NR-025, NR-026, NR-027, NR-028, NR-029, NR-032, NR-034, NR-035.
+
+### Original Phase 3 scope
 NR-006, NR-011 (async storage + cache), NR-013, NR-014, NR-017, NR-018, NR-019, NR-020, NR-022, NR-024, NR-030, NR-031.
 
-## Phase 4 — Performance and maintainability
+## Phase 4 — Performance and maintainability ✅ DONE (2026-11-18)
+- **Fixed:** NR-023 (jar 14.5 → 1.2 MB), NR-025, NR-026, NR-027, NR-028, NR-029, NR-032.
+- **Partially fixed:** NR-021 (recipes and allowed-items done; unused hooks and config keys removed; charges and rarity effects moved to Phase 5).
+- **Resolved without code:** NR-034 (won't fix), NR-035 (no defect).
+- **Tests:** 335/335 on both MockBukkit generations.
+
+**Remaining before release:**
+1. The real-server matrix. It needs EULA confirmation, then confirms NR-006, NR-007, NR-015, NR-023.
+2. Coverage from 67.7 % to 90 % (see the gap plan in TEST_COVERAGE_REPORT.md).
+3. PIT mutation testing.
+
+### Original Phase 4 scope
 NR-023 (jar slimming), NR-025, NR-026, NR-027, NR-028, NR-029, NR-032, NR-033.
 
 Also:

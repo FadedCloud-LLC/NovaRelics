@@ -261,7 +261,6 @@ class ConfigurationTest extends PluginTestBase {
     }
 
     @Test
-    @Tag("regression")
     @DisplayName("NR-028 first run installs all 15 bundled relics")
     void firstRunInstallsAllBundledRelics() {
         String[] files = relicsDir().list((d, n) -> n.endsWith(".yml"));

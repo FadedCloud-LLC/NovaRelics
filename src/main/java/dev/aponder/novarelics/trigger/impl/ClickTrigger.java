@@ -23,6 +23,8 @@ public class ClickTrigger implements Listener {
     public void onInteract(PlayerInteractEvent event) {
         // Ignore off-hand duplicate events
         if (event.getHand() == EquipmentSlot.OFF_HAND) return;
+        // NR-030: another plugin (e.g. region protection) denied using the item here
+        if (event.useItemInHand() == org.bukkit.event.Event.Result.DENY) return;
 
         Player player = event.getPlayer();
         Action action = event.getAction();
