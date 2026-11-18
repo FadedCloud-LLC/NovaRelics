@@ -149,6 +149,11 @@ public class RelicLoader {
             def.setAura(aura);
         }
 
+        // Recipes (NR-021): registered by RecipeManager. Shaped / shapeless / furnace.
+        if (cfg.isList("recipes")) {
+            def.getCustomData().put("recipes", new ArrayList<>(cfg.getMapList("recipes")));
+        }
+
         // Cooldown
         ConfigurationSection cdSection = cfg.getConfigurationSection("cooldown");
         if (cdSection != null) {
@@ -230,6 +235,9 @@ public class RelicLoader {
             }
             cfg.set("triggers." + entry.getKey().name(), list);
         }
+
+        Object recipes = def.getCustomData().get("recipes");
+        if (recipes instanceof List<?> list && !list.isEmpty()) cfg.set("recipes", list);
 
         cfg.set("cooldown.type", def.getCooldownType().name());
         cfg.set("cooldown.duration", def.getCooldownSeconds());

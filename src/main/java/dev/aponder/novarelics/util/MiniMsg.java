@@ -12,10 +12,29 @@ import java.util.stream.Collectors;
 public final class MiniMsg {
 
     private static final MiniMessage MM = MiniMessage.miniMessage();
-    private static final LegacyComponentSerializer LEGACY_AMP =
-            LegacyComponentSerializer.legacyAmpersand();
-    private static final LegacyComponentSerializer LEGACY_SECTION =
-            LegacyComponentSerializer.legacySection();
+    /**
+     * Hex-capable legacy serializer, built explicitly (NR-009). legacySection() only supports hex
+     * when the platform supplies it (Paper does); built this way it works everywhere.
+     */
+    private static final LegacyComponentSerializer LEGACY_SECTION = LegacyComponentSerializer.builder()
+            .character(LegacyComponentSerializer.SECTION_CHAR)
+            .hexColors()
+            .useUnusualXRepeatedCharacterHexFormat()
+            .build();
+
+    private static final Pattern LEGACY_CODE = Pattern.compile("(?i)&([0-9a-fk-or])");
+    private static final java.util.Map<Character, String> LEGACY_TAGS = java.util.Map.ofEntries(
+            java.util.Map.entry('0', "<black>"), java.util.Map.entry('1', "<dark_blue>"),
+            java.util.Map.entry('2', "<dark_green>"), java.util.Map.entry('3', "<dark_aqua>"),
+            java.util.Map.entry('4', "<dark_red>"), java.util.Map.entry('5', "<dark_purple>"),
+            java.util.Map.entry('6', "<gold>"), java.util.Map.entry('7', "<gray>"),
+            java.util.Map.entry('8', "<dark_gray>"), java.util.Map.entry('9', "<blue>"),
+            java.util.Map.entry('a', "<green>"), java.util.Map.entry('b', "<aqua>"),
+            java.util.Map.entry('c', "<red>"), java.util.Map.entry('d', "<light_purple>"),
+            java.util.Map.entry('e', "<yellow>"), java.util.Map.entry('f', "<white>"),
+            java.util.Map.entry('k', "<obfuscated>"), java.util.Map.entry('l', "<bold>"),
+            java.util.Map.entry('m', "<strikethrough>"), java.util.Map.entry('n', "<underlined>"),
+            java.util.Map.entry('o', "<italic>"), java.util.Map.entry('r', "<reset>"));
     private static final Pattern HEX_PATTERN = Pattern.compile("&#([0-9A-Fa-f]{6})");
 
     private MiniMsg() {}
@@ -23,8 +42,11 @@ public final class MiniMsg {
     public static Component parse(String text) {
         if (text == null || text.isEmpty()) return Component.empty();
         text = HEX_PATTERN.matcher(text).replaceAll("<#$1>");
-        if (text.contains("&")) {
-            text = LEGACY_AMP.serialize(LEGACY_AMP.deserialize(text));
+        if (text.indexOf('&') >= 0) {
+            // NR-009: translate legacy &-codes into MiniMessage tags (previously shown literally)
+            text = LEGACY_CODE.matcher(text).replaceAll(m ->
+                    java.util.regex.Matcher.quoteReplacement(
+                            LEGACY_TAGS.get(Character.toLowerCase(m.group(1).charAt(0)))));
         }
         return MM.deserialize(text);
     }

@@ -72,7 +72,6 @@ class GuiTest extends PluginTestBase {
     }
 
     @Test
-    @Tag("regression")
     @DisplayName("NR-032 dragging items into the editor GUI is cancelled")
     void dragIntoGuiIsCancelled() {
         ItemStack cursor = new ItemStack(Material.DIAMOND, 2);

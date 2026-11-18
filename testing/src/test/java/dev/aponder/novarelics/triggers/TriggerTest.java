@@ -187,25 +187,37 @@ class TriggerTest extends PluginTestBase {
     // ---------------------------------------------------------------- regressions
 
     @Test
-    @Tag("regression")
     @DisplayName("NR-017 equipping a relic into an armor slot from the player inventory fires EQUIP")
     void armorEquipFromPlayerInventory() {
-        // MockBukkit's own player view has no top inventory, so the click is built to match a real
-        // server: the player's own inventory view has a 2x2 CRAFTING top inventory; helmet = raw slot 5.
-        org.bukkit.inventory.Inventory top = org.mockito.Mockito.mock(org.bukkit.inventory.Inventory.class);
-        org.mockito.Mockito.when(top.getType()).thenReturn(org.bukkit.event.inventory.InventoryType.CRAFTING);
+        // Any inventory click is handled; one tick later the armor is compared with the snapshot.
         org.bukkit.event.inventory.InventoryClickEvent click =
                 org.mockito.Mockito.mock(org.bukkit.event.inventory.InventoryClickEvent.class);
         org.mockito.Mockito.when(click.getWhoClicked()).thenReturn(p);
-        org.mockito.Mockito.when(click.getInventory()).thenReturn(top);
-        org.mockito.Mockito.when(click.getRawSlot()).thenReturn(5);
-        org.mockito.Mockito.when(click.getCursor()).thenReturn(relic("probe"));
-        listener(dev.aponder.novarelics.trigger.impl.EquipTrigger.class).onArmorChange(click);
-        assertTrue(fired().contains("EQUIP"), "EQUIP should fire for armor slots");
+        var equip = listener(dev.aponder.novarelics.trigger.impl.EquipTrigger.class);
+
+        equip.onArmorChange(click);
+        p.getInventory().setHelmet(relic("probe"));   // what the click did
+        server.getScheduler().performOneTick();
+        assertEquals(List.of("EQUIP"), fired());
+
+        equip.onArmorChange(click);
+        p.getInventory().setHelmet(null);              // taken off again
+        server.getScheduler().performOneTick();
+        assertEquals(List.of("UNEQUIP"), fired());
     }
 
     @Test
-    @Tag("regression")
+    void armorClickWithoutRelicChangeFiresNothing() {
+        org.bukkit.event.inventory.InventoryClickEvent click =
+                org.mockito.Mockito.mock(org.bukkit.event.inventory.InventoryClickEvent.class);
+        org.mockito.Mockito.when(click.getWhoClicked()).thenReturn(p);
+        p.getInventory().setChestplate(relic("probe"));
+        listener(dev.aponder.novarelics.trigger.impl.EquipTrigger.class).onArmorChange(click);
+        server.getScheduler().performOneTick();
+        assertEquals(List.of(), fired());
+    }
+
+    @Test
     @DisplayName("NR-018 COMMAND trigger fires each ability once and matches whole commands only")
     void commandTriggerFiresOnce() {
         installRelic("cmd", """
@@ -228,7 +240,6 @@ class TriggerTest extends PluginTestBase {
     }
 
     @Test
-    @Tag("regression")
     @DisplayName("NR-030 a denied interaction (e.g. protected region) does not use the relic")
     void deniedInteractionDoesNotFire() {
         p.getInventory().setItemInMainHand(relic("probe"));
@@ -241,7 +252,6 @@ class TriggerTest extends PluginTestBase {
     }
 
     @Test
-    @Tag("regression")
     @DisplayName("NR-026 per-player trigger state is released on quit")
     void triggerStateReleasedOnQuit() throws Exception {
         p.getInventory().setItemInMainHand(relic("probe"));
@@ -261,7 +271,6 @@ class TriggerTest extends PluginTestBase {
     }
 
     @Test
-    @Tag("regression")
     @DisplayName("NR-033 one relic worn in two armor slots fires once")
     void duplicateArmorRelicFiresOnce() {
         p.getInventory().setHelmet(relic("probe"));

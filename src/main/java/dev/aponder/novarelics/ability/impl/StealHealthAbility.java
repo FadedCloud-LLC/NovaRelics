@@ -33,10 +33,14 @@ public class StealHealthAbility extends Ability {
         if (nearest.isEmpty()) return false;
 
         LivingEntity victim = (LivingEntity) nearest.get();
-        double stolen = Math.min(amount, victim.getHealth());
-        victim.damage(stolen, player);
+        double before = victim.getHealth();
+        victim.damage(Math.min(amount, before), player);
+        // NR-031: heal only by the health actually taken. If the damage was cancelled (PvP off,
+        // protected region, invulnerable target) nothing is stolen.
+        double stolen = victim.isDead() ? before : Math.max(0, before - victim.getHealth());
+        if (stolen <= 0) return false;
 
-        double maxHp = player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue();
+        double maxHp = dev.aponder.novarelics.util.Compat.maxHealth(player);
         player.setHealth(Math.min(player.getHealth() + stolen, maxHp));
         return true;
     }

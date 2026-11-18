@@ -52,7 +52,13 @@ public class TakeSubCommand implements SubCommand {
             if (item == null) continue;
             String id = RelicBuilder.getRelicId(item);
             if (relic.getId().equals(id)) {
-                target.getInventory().setItem(i, null);
+                // NR-022: remove exactly one relic, not the whole stack
+                if (item.getAmount() > 1) {
+                    item.setAmount(item.getAmount() - 1);
+                    target.getInventory().setItem(i, item);
+                } else {
+                    target.getInventory().setItem(i, null);
+                }
                 removed = true;
                 break;
             }

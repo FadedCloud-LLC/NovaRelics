@@ -13,20 +13,23 @@ import org.junit.jupiter.api.Test;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 
 /**
- * NR-003: shared code must be loadable on Spigot. Paper-only types belong in an isolated
- * adapter package (proposed: dev.aponder.novarelics.platform.paper) and Adventure must be
- * shaded+relocated (dev.aponder.novarelics.libs.kyori) rather than referenced directly.
+ * NR-003: the shipped jar must be loadable on Spigot. Any future Paper-only code belongs in an
+ * isolated package (dev.aponder.novarelics.platform.paper), and Adventure is shaded and relocated
+ * to dev.aponder.novarelics.libs.kyori instead of being referenced directly.
  */
-@Tag("regression")
 class PlatformIsolationTest {
 
     private static JavaClasses classes;
 
     @BeforeAll
     static void importProduction() {
-        classes = new ClassFileImporter()
-                .withImportOption(ImportOption.Predefined.DO_NOT_INCLUDE_TESTS)
-                .importPath(PluginReferences.productionClasses());
+        // The shipped jar: Adventure is relocated there at packaging time (NR-003)
+        try {
+            classes = new ClassFileImporter()
+                    .importJar(new java.util.jar.JarFile(PluginReferences.shippedJar().toFile()));
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
     }
 
     @Test

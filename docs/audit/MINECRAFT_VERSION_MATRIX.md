@@ -49,7 +49,22 @@ Machine-readable copy: [`compatibility-matrix.json`](compatibility-matrix.json).
 - **Versions provably broken today:** all Spigot versions, and Paper on 18 of 21 Paper-published versions.
 - **Versions possibly working:** Paper 1.20.6, 1.21.11 and 26.1.2, which are allowed by the gate. NR-016 (renamed constants) and NR-015 (skull textures) still need a real-server run on each.
 
-## Static link check (executed 2026-11-12)
+## Static link check after Phase 2 (2026-11-12, branch `phase2-compatibility`)
+
+**The shipped jar links cleanly against all 44 published APIs: Spigot 1.20 → 26.3 (24) and Paper 1.20 → 26.3 (20 with an artifact), plus the MockBukkit classpaths. There are 0 missing symbols.** Adventure is bundled and relocated, and the core compiles against `spigot-api 1.20.1`.
+
+Every Spigot and Paper row in `compatibility-matrix.json` is now **NOT TESTED**: it links and is expected to load, but no real server has run it yet. The remaining step is the real-server matrix, which is blocked pending EULA confirmation.
+
+## Static link check after Phase 2 part 1 (2026-11-12, branch `phase2-compatibility`)
+
+| API range | Problems | Remaining symbols |
+|---|---|---|
+| **Paper 1.20 - 26.3 (all 21 published APIs)** | **0** | - |
+| Spigot 1.20 - 26.3 (all 24 APIs) | 10 | Adventure classes (5), `Player#sendMessage(Component)`, `ConsoleCommandSender#sendMessage(Component)`, `Player#sendActionBar(String)`, `Player#getTargetEntity`, `PlayerDeathEvent#setCancelled` (all NR-003) |
+
+The version gate (NR-002) is removed. Paper rows are now **NOT TESTED** rather than FAIL: they link cleanly and enable under MockBukkit, but no real server has run them yet. Spigot rows remain a static FAIL until NR-003 is fixed.
+
+## Static link check (Phase 0 baseline, executed 2026-11-12)
 
 `ApiCompatibilityTest -Papi-matrix` reads the production bytecode and resolves every referenced Bukkit/Paper/Adventure class, field and method against each published API jar. Full per-API reports are in [`test-results/api-compat/`](test-results/api-compat/).
 

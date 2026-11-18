@@ -37,4 +37,10 @@ public class JumpTrigger implements Listener {
 
         wasOnGround.put(uuid, onGround);
     }
+
+    /** NR-026: drop per-player state when the player leaves (otherwise the map only grows). */
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onQuit(org.bukkit.event.player.PlayerQuitEvent event) {
+        wasOnGround.remove(event.getPlayer().getUniqueId());
+    }
 }

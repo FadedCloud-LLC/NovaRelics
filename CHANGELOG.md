@@ -5,6 +5,79 @@ All notable changes to NovaRelics are documented here. The format follows
 
 ## [Unreleased]
 
+### Phase 4: performance, cleanup and polish
+- **NR-023 the jar is 1.2 MB instead of 14.5 MB.** SQLite JDBC is no longer bundled: Spigot and Paper ship it, and this was verified in Paper 1.20.1 and 26.3. The bundled native libraries were also a known source of conflicts with the server's copy. Hikari now logs through the server's slf4j instead of an un-relocated private copy. Compile-time annotations are no longer shaded. The jar contains only `dev.aponder.novarelics` classes (including relocated Adventure, Hikari and bStats) plus resources.
+- **NR-025 auras.** `update-ticks` is now measured in server ticks, as documented (it used to be multiplied by `global-update-ticks`, so `update-ticks: 8` rendered every 32 ticks). Removed a per-relic scan over all world players that never skipped anything, because the wearer always counted as a viewer.
+- **NR-021 unfinished features.**
+  - Recipes declared under `recipes:` in a relic file are now registered (shaped, shapeless, furnace) and survive save and duplicate.
+  - `FULL_REPAIR` honours `allowed-items`.
+  - Removed: the LuckPerms, MythicMobs, ModelEngine and ProtocolLib hooks, which were never used, along with their softdepends and the LuckPerms API dependency. The README now lists the 6 real integrations.
+  - Removed config keys that did nothing (`cooldown.cooldown-bar`, `drops.*`, `performance.async-data-loading`, `performance.particle-distance-squared`, `gui.*`). They are harmless if left in existing configs.
+  - Still not implemented, moved to `FEATURE_OPPORTUNITIES.md`: `max-charges`, and rarity `sound` / `particles` / `glow` / `aura-enabled`.
+- **NR-026** Move and jump trigger state is released when a player quits.
+- **NR-027** The "on cooldown" message is sent at most once every 2 seconds per relic.
+- **NR-028** All 15 bundled relics are installed on first run (previously 5).
+- **NR-029** Knockback, Pull and Shockwave no longer fail (NaN velocity) for an entity at the player's exact position.
+- **NR-032** Dragging items into the editor GUIs is cancelled.
+- **NR-034 (won't fix)** `AsyncPlayerChatEvent` is kept for the editor's chat input on purpose: it is the only chat event Spigot has, and Paper still fires it.
+- **NR-035 (no defect)** ResultSets are closed by their Statement, which is in try-with-resources (JDBC guarantees this). The new queries use explicit try-with-resources.
+
+### Fixed — Phase 3: correctness and reliability
+- **NR-011 no database work on the main thread.**
+  - Cooldowns are always read from memory. In `cooldown.storage: DATABASE` mode, changes are written behind on a dedicated `NovaRelics-Storage` thread.
+  - Player data and a player's cooldowns load in `AsyncPlayerPreLoginEvent`.
+  - Global cooldowns load once at startup, off the main thread.
+- **NR-024 storage robustness.**
+  - If no storage can start, the plugin disables itself with a clear message instead of throwing NPEs later.
+  - Queued writes are drained before the pool closes.
+  - Saves use an independent snapshot of `PlayerData` (now backed by a concurrent set).
+  - Expired cooldown rows are purged on start.
+  - MySQL `use-ssl` / `allow-public-key-retrieval` are configurable (defaults unchanged).
+- **NR-017 armor EQUIP/UNEQUIP.** Detected by comparing the armor relics before and one tick after any click, drag, right-click equip or dispenser. Works in every inventory view, with shift-click and hotkeys.
+- **NR-018 COMMAND trigger.** Fires each relic once, with only the abilities whose `command-pattern` matches. Patterns match whole commands (`/home` matches `home bed` but not `homes`).
+- **NR-030** Relics are not used when another plugin denies the interaction (e.g. region protection).
+- **NR-033** The same relic worn in several slots dispatches once.
+- **NR-019 COOLDOWN_REDUCTION.** Works with MEMORY and DATABASE storage, shared keys and GLOBAL cooldowns.
+- **NR-020 temporary effects** (new `TemporaryEffects`):
+  - Flight no longer revokes flight the player already had, and re-use extends rather than ends early.
+  - Flight, glow and cobwebs are all reverted when the plugin disables.
+- **NR-022** `/nr give` drops what doesn't fit at the player's feet and rejects amounts above 2304. `/nr take` removes exactly one relic.
+- **NR-031** `STEAL_HEALTH` only heals by the health actually taken (nothing when the damage was cancelled). `CONSUME_RELIC` reports failure when there was nothing to consume.
+- **NR-006** Full Repair never sets an anvil cost of 0, which vanilla refuses to let survival players take. The bundled Mending Wool now uses `xp-cost: 1`.
+- **NR-013** Random teleport:
+  - never lands on the Nether roof (it searches below the bedrock ceiling);
+  - skips unloaded chunks instead of loading them on the main thread;
+  - stays inside the world border;
+  - avoids hazardous ground (lava, magma, cactus, fire, powder snow...).
+- **NR-014** Phantom Strike only teleports where there is room to stand (no phasing into walls or doors).
+
+### Tests (Phase 3)
+- New `SafetyTest` (Nether roof, hazards, Phantom Strike walls, anvil cost) and DATABASE-mode cooldown, purge and snapshot tests.
+- MockBukkit limitation found: `Block#isPassable` / `isLiquid` are not implemented, so the stand-room check uses `Material#isSolid`.
+
+### Fixed — Phase 2 (part 1): version compatibility
+- **NR-002 version allowlist removed.** The plugin no longer disables itself on anything other than 1.18.2/1.19.4/1.20.6/1.21.11/26.1.2. It logs the detected server version and only *warns* below the supported floor (1.20).
+- **NR-016 renamed constants.** No production class references a constant that was renamed or removed between 1.20 and 26.3. A new `util/Compat` resolves potion effects by key (accepting legacy, modern and `minecraft:` names), max health via `Registry.ATTRIBUTE` (`max_health` / `generic.max_health`) and sounds via reflective `Sound.valueOf` (Sound changed from an enum to an interface in 1.21.3). `CureAbility` builds its negative-effect list by key, which also adds later effects such as `infested` and `oozing` where present. Particle names in config accept both pre- and post-1.20.5 spellings, and particles that need data (DUST, DUST_COLOR_TRANSITION...) get defaults instead of throwing. The production bytecode now links against all 21 published Paper APIs (1.20 to 26.3) with 0 missing symbols.
+- **NR-015 skull textures.** `SkullTextureUtil` uses the public `PlayerProfile`/`PlayerTextures` API (Spigot and Paper 1.18.1+) instead of reflecting into `CraftMetaSkull`, which broke in 1.20.5. It accepts a URL, a bare texture hash or a base64 `textures` value. Profile UUIDs are derived from the texture, so identical relics stack.
+- **NR-009 colour codes.** Legacy `&` codes are translated (they were shown literally). The legacy serializer is built with explicit hex support, so gradients no longer depend on Paper supplying one.
+
+### Fixed — Phase 2 (part 2): Spigot support (NR-003)
+- **Adventure/MiniMessage is bundled and relocated** to `dev.aponder.novarelics.libs.kyori`. Spigot has no Adventure, and the private copy cannot clash with Paper's. All text is sent as legacy strings, which every platform accepts.
+- **The core compiles against `spigot-api 1.20.1`** (was `paper-api 1.18.2`), so any Paper-only API is now a compile error. `api-version` is raised to `1.20`.
+- **Paper-only calls replaced:**
+  - `ACTIONBAR` uses the Spigot chat API (`player.spigot().sendMessage(ACTION_BAR, …)`), which is still present on Paper 26.3.
+  - `PHANTOM_STRIKE` targets via `World#rayTrace` (blocks stop the ray, as before).
+  - Broadcast and console messages go through legacy text.
+- **PREVENT_DEATH now acts on the lethal hit.** It cancels the `EntityDamageEvent` that would kill the player, instead of cancelling `PlayerDeathEvent` (Paper-only). If it succeeds, the rest of the relic's PLAYER_DEATH abilities run and its cooldown starts. A totem of undying in either hand still takes precedence, as in vanilla. Relic permission and cooldown are respected.
+- **No separate Paper adapter was needed.** Every Paper-only call had a portable Bukkit/Spigot equivalent. `PlatformIsolationTest` keeps `dev.aponder.novarelics.platform.paper` reserved for any future Paper-only feature.
+- **Shaded jar** is 14.5 MB (Adventure adds about 0.8 MB).
+
+### Tests (Phase 2 part 1)
+- 265 tests. Gate 245/245 on MockBukkit 1.21 and 26.3; 20 regression tests remain for open findings (19 fail as expected).
+- The plugin now enables under MockBukkit **without** the legacy-rename test double, which is therefore off by default.
+- `ApiCompatibilityTest` is split: Paper APIs are part of the gate; Spigot APIs remain a regression test for NR-003.
+- MockBukkit limitation found: `SkullMeta#setOwnerProfile` drops profile textures, so the skin URL is verified by parsing tests and must be confirmed on a real server.
+
 ### Fixed — Phase 1: critical exploits and data loss
 - **NR-001 item duplication.** `DOUBLE_DROPS` no longer duplicates a drop that is the broken block itself (ancient debris, silk-touched ores), which closes the place → break → place loop. It also gives no bonus when drops are disabled by another plugin or the player is in creative. `ANCIENT_DEBRIS` was removed from the bundled Ore Charm list (it could never receive a bonus under the new rule).
 - **NR-004 protection bypass.** Vein Mine and Tree Feller now break blocks through `Player#breakBlock`, which fires `BlockBreakEvent`. Protection plugins can deny each block, tool durability is consumed, vanilla drops apply, and the cascade stops if the tool breaks. Web Trap only places cobwebs where a `BlockPlaceEvent` for the player is allowed. Blocks broken or placed by these abilities do not re-trigger relics.

@@ -44,7 +44,8 @@ Each profile compiles tests into its own `target/test-classes-<generation>`, so 
 
 | Double | Why it exists |
 |---|---|
-| `support/LegacyRenameAgent` | Real servers rewrite old plugins' bytecode (CraftBukkit *Commodore*), so renamed constants such as `PotionEffectType.CONFUSION → NAUSEA` still link. MockBukkit does not, and the plugin would not even enable. The agent applies **only** the 7 renames plus 1 enum→interface fix that `ApiCompatibilityTest` reports. It is not evidence of real-server behaviour (finding NR-016). Disable it with `-Dnovarelics.legacyRename=false`. |
+| `support/LegacyRenameAgent` | **Off by default since Phase 2** (NR-016 is fixed, and the plugin links without it). It reproduces CraftBukkit's *Commodore* renames for testing older builds; enable it with `-Dnovarelics.legacyRename=true`. |
 | `support/CompatServerMock` | Reports Bukkit version `1.21.11`, which passes the plugin's version allowlist. This lets behaviour be tested on the 26.3 API too. The allowlist itself is tested in `compat/VersionGateTest` (NR-002). |
 | Mockito `Block` in `ExploitRegressionTest` | MockBukkit's `Block#getDrops` always returns an empty list. |
+| Skull skins | MockBukkit's `SkullMeta#setOwnerProfile` drops textures, so tests check input parsing and the profile id. The skin itself needs a real server. |
 | Mockito `InventoryClickEvent` in `TriggerTest` | MockBukkit's own player inventory view has no top inventory; a real server has a `CRAFTING` one. |

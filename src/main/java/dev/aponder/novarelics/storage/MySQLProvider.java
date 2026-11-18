@@ -32,7 +32,9 @@ public class MySQLProvider implements StorageProvider {
 
         HikariConfig hcfg = new HikariConfig();
         hcfg.setJdbcUrl("jdbc:mysql://" + host + ":" + port + "/" + database +
-                "?useSSL=false&allowPublicKeyRetrieval=true&useUnicode=true&characterEncoding=utf8");
+                "?useSSL=" + cfg.getBoolean("storage.mysql.use-ssl", false)
+                + "&allowPublicKeyRetrieval=" + cfg.getBoolean("storage.mysql.allow-public-key-retrieval", true)
+                + "&useUnicode=true&characterEncoding=utf8");
         hcfg.setUsername(username);
         hcfg.setPassword(password);
         hcfg.setMaximumPoolSize(poolSize);
@@ -201,6 +203,34 @@ public class MySQLProvider implements StorageProvider {
             ps.executeUpdate();
         } catch (SQLException e) {
             plugin.getLogger().log(Level.WARNING, "Failed to set charges", e);
+        }
+    }
+
+    @Override
+    public java.util.Map<String, Long> loadCooldowns(UUID uuid, long now) {
+        java.util.Map<String, Long> out = new java.util.HashMap<>();
+        String sql = "SELECT cooldown_key, expires_at FROM nr_cooldowns WHERE uuid = ? AND expires_at > ?";
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, uuid.toString());
+            ps.setLong(2, now);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) out.put(rs.getString("cooldown_key"), rs.getLong("expires_at"));
+            }
+        } catch (SQLException e) {
+            plugin.getLogger().log(Level.WARNING, "Failed to load cooldowns for " + uuid, e);
+        }
+        return out;
+    }
+
+    @Override
+    public void purgeExpiredCooldowns(long now) {
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement("DELETE FROM nr_cooldowns WHERE expires_at <= ?")) {
+            ps.setLong(1, now);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            plugin.getLogger().log(Level.WARNING, "Failed to purge expired cooldowns", e);
         }
     }
 }

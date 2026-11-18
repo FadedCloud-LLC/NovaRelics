@@ -16,6 +16,16 @@ Measured 2026-11-12 with JaCoCo 0.8.16 over the production classes. All 191 test
 
 The JaCoCo check is configured at 90 / 85 % but reports a warning rather than failing the build (`jacoco.haltOnFailure=false`). The threshold will be enforced once Phase 1 adds the remaining tests. It is not hidden: CI logs `Rule violated … lines covered ratio is 0.59`.
 
+## Latest (Phase 4, 2026-11-18)
+| Metric | Value | Target |
+|---|---|---|
+| Line coverage | **67.7 %** | ≥ 90 % (not met) |
+| Branch coverage | **49.1 %** | ≥ 85 % (not met) |
+| Tests | 335, all passing on both generations | — |
+| Confirmed-defect regression tests | Every fixed finding has a passing test in the gate | 100 % ✅ |
+
+The JaCoCo check still reports rather than fails (`jacoco.haltOnFailure=false`) until the gap plan below is done.
+
 ## Coverage by package (1.21)
 
 | Package | Lines | Notes |

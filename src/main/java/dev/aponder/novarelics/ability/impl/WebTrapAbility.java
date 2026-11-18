@@ -40,15 +40,9 @@ public class WebTrapAbility extends Ability {
             }
         }
 
-        if (!placed.isEmpty()) {
-            plugin.getServer().getScheduler().runTaskLater(plugin, () ->
-                    placed.forEach(loc -> {
-                        if (loc.getBlock().getType() == Material.COBWEB) {
-                            loc.getBlock().setType(Material.AIR);
-                        }
-                    }),
-                    durationSeconds * 20L);
-        }
+        // NR-020: tracked so the cobwebs are removed on expiry and on plugin disable
+        long ticks = Math.max(1, durationSeconds) * 20L;
+        placed.forEach(loc -> plugin.getTemporaryEffects().expireWeb(loc, ticks));
 
         return !placed.isEmpty();
     }

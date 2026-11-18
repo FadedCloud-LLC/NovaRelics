@@ -27,9 +27,7 @@ public class KnockbackAbility extends Ability {
                 player.getLocation(), radius, radius, radius,
                 e -> e instanceof LivingEntity && (includePlayer || !e.equals(player)))) {
 
-            Vector dir = e.getLocation().toVector()
-                    .subtract(player.getLocation().toVector())
-                    .normalize()
+            Vector dir = dev.aponder.novarelics.util.VectorUtil.direction(player.getLocation(), e.getLocation())
                     .multiply(power)
                     .setY(vertical);
             e.setVelocity(dir);

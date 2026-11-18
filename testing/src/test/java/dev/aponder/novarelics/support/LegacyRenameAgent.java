@@ -22,7 +22,11 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * <p>This agent reproduces <b>only</b> the renames NovaRelics needs (taken from
  * {@code ApiCompatibilityTest} output) so the rest of the behaviour can be tested. It is not
  * proof that real servers behave the same way — that is what the real-server matrix is for
- * (NR-016). Disable with {@code -Dnovarelics.legacyRename=false} to see the raw behaviour.
+ * (NR-016).
+ *
+ * <p><b>Off by default since Phase 2:</b> NR-016 is fixed, so the production bytecode links on the
+ * MockBukkit APIs without any rewriting. Enable with {@code -Dnovarelics.legacyRename=true} only to
+ * test an older build.
  */
 public final class LegacyRenameAgent {
 
@@ -42,7 +46,7 @@ public final class LegacyRenameAgent {
     private LegacyRenameAgent() { }
 
     public static synchronized void install() {
-        if (!Boolean.parseBoolean(System.getProperty("novarelics.legacyRename", "true"))) return;
+        if (!Boolean.parseBoolean(System.getProperty("novarelics.legacyRename", "false"))) return;
         if (!INSTALLED.compareAndSet(false, true)) return;
         Instrumentation inst = ByteBuddyAgent.install();
         inst.addTransformer(new Transformer(), false);

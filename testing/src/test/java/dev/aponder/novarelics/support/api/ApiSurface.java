@@ -74,6 +74,17 @@ public final class ApiSurface implements AutoCloseable {
         return this;
     }
 
+    /**
+     * Adds net/md_5/bungee classes from the test classpath. Spigot and Paper both ship the
+     * BungeeCord chat library alongside their API jar (separate artifact), so it is part of
+     * every server's surface.
+     */
+    public ApiSurface withClasspathBungeeChat() {
+        ClassLoader cl = ApiSurface.class.getClassLoader();
+        sources.add(n -> n.startsWith("net/md_5/bungee/") ? cl.getResourceAsStream(n + ".class") : null);
+        return this;
+    }
+
     private void addJdk() {
         ClassLoader platform = ClassLoader.getPlatformClassLoader();
         sources.add(n -> n.startsWith("java/") || n.startsWith("javax/") || n.startsWith("jdk/")

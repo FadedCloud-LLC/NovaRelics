@@ -25,7 +25,7 @@ public class MagicAuraRenderer implements AuraRenderer {
             double y = RNG.nextDouble() * 2.0;
             double z = (RNG.nextDouble() - 0.5) * radius * 2;
             Location loc = origin.clone().add(x, y, z);
-            ParticleUtil.spawnForNearby(loc, Particle.SPELL_WITCH, 1, 0, 0, 0, 0, renderDist);
+            ParticleUtil.spawnForNearby(loc, ParticleUtil.WITCH_PARTICLE, 1, 0, 0, 0, 0, renderDist);
         }
     }
 }

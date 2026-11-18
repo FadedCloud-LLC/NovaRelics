@@ -141,7 +141,6 @@ class ItemTest extends PluginTestBase {
     }
 
     @Test
-    @Tag("regression")
     @DisplayName("NR-009 legacy & colour codes are translated, not shown literally")
     void ampersandCodesTranslated() {
         assertEquals("§aGreen", MiniMsg.toLegacy("&aGreen"));

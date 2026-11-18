@@ -17,6 +17,9 @@ public class GiveSubCommand implements SubCommand {
 
     private final NovaRelics plugin;
 
+    /** Upper bound for one /nr give (a full inventory of 64-stacks); larger values are rejected. */
+    static final int MAX_AMOUNT = 64 * 36;
+
     public GiveSubCommand(NovaRelics plugin) { this.plugin = plugin; }
 
     @Override public String getName() { return "give"; }
@@ -55,11 +58,18 @@ public class GiveSubCommand implements SubCommand {
                         plugin.getConfigManager().getMessage("invalid-amount")));
                 return true;
             }
+            if (amount > MAX_AMOUNT) {
+                MiniMsg.send(sender, MiniMsg.parse(
+                        plugin.getConfigManager().getMessage("invalid-amount")));
+                return true;
+            }
         }
 
+        // NR-022: whatever does not fit is dropped at the player's feet, never silently deleted
         ItemStack item = plugin.getRelicManager().buildItem(relic);
         item.setAmount(amount);
-        target.getInventory().addItem(item);
+        target.getInventory().addItem(item).values().forEach(left ->
+                target.getWorld().dropItemNaturally(target.getLocation(), left));
 
         // Mark as discovered
         plugin.getStorageManager().getPlayer(target.getUniqueId()).addDiscovered(relic.getId());

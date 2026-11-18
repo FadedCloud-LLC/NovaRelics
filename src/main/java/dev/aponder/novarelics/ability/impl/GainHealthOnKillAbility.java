@@ -20,7 +20,7 @@ public class GainHealthOnKillAbility extends Ability {
         boolean percent = config.getBoolean("percent", false);
         boolean capAtMax = config.getBoolean("max-health-cap", true);
 
-        double maxHealth = player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue();
+        double maxHealth = dev.aponder.novarelics.util.Compat.maxHealth(player);
         double healAmount = percent ? maxHealth * (amount / 100.0) : amount;
         double newHealth = player.getHealth() + healAmount;
         if (capAtMax) newHealth = Math.min(newHealth, maxHealth);

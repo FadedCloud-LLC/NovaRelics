@@ -20,6 +20,20 @@ A machine-readable copy of these findings is in [`findings.json`](findings.json)
 >
 > **Phase 1 update (2026-11-12): 8 findings fixed** on branch `phase1-critical-fixes`: NR-001, NR-004, NR-005, NR-007 (still needs real-server confirmation), NR-008, NR-010, NR-012 and NR-036. Each fix has passing regression tests plus positive controls. **28 findings remain open.**
 >
+> **Phase 4 complete (2026-11-18): all 36 findings resolved in code.**
+> - 33 fixed; 4 of these still need real-server confirmation: NR-006, NR-007, NR-015, NR-023.
+> - NR-021 partially fixed (charges and rarity effects are now feature work).
+> - NR-034 won't fix.
+> - NR-035 no defect.
+>
+> See `findings.json` for each finding's `resolution`.
+>
+> **Phase 3 complete (2026-11-17): 13 more findings fixed:** NR-006 (still needs real-server confirmation), 011, 013, 014, 017, 018, 019, 020, 022, 024, 030, 031, 033. **10 findings remain open** (NR-021, NR-023, NR-025, NR-026, NR-027, NR-028, NR-029, NR-032, NR-034, NR-035). All are Medium/Low maintainability, performance and polish items for Phase 4.
+>
+> **Phase 2 complete (2026-11-12):** NR-003 fixed. Adventure is bundled and relocated, the core compiles against spigot-api 1.20.1, the Paper-only calls are replaced, and PREVENT_DEATH now acts on the lethal hit. **23 findings remain open**, none of them Critical.
+>
+> **Phase 2 part 1 update (2026-11-12): 4 more findings fixed** on branch `phase2-compatibility`: NR-002, NR-009, NR-015 (skin still needs real-server confirmation) and NR-016. **24 findings remain open.** NR-003 (Spigot) is waiting on the owner's platform decision.
+>
 > Totals: **36 findings — 4 Critical, 7 High, 14 Medium, 11 Low.**
 
 ---

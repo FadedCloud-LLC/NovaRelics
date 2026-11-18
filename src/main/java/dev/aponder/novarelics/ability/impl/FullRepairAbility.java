@@ -26,10 +26,17 @@ public class FullRepairAbility extends Ability {
         ItemStack target = inv.getItem(0);
         if (!ItemUtil.isDamageable(target)) return false;
         if (ItemUtil.isFullyRepaired(target)) return false;
+        // NR-021: optional whitelist, e.g. allowed-items: [DIAMOND_SWORD, NETHERITE_PICKAXE]; empty = all
+        Object allowed = config.getParams().get("allowed-items");
+        if (allowed instanceof java.util.List<?> list && !list.isEmpty()
+                && list.stream().noneMatch(m -> String.valueOf(m).equalsIgnoreCase(target.getType().name()))) {
+            return false;
+        }
 
         ItemStack result = ItemUtil.fullyRepair(target);
         event.setResult(result);
-        event.getInventory().setRepairCost(config.getInt("xp-cost", 0));
+        // NR-006: vanilla only lets survival players take an anvil result whose cost is > 0
+        event.getInventory().setRepairCost(Math.max(1, config.getInt("xp-cost", 1)));
 
         context.put("target_item", target);
         return true;
