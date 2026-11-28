@@ -28,10 +28,10 @@ public class GiveSubCommand implements SubCommand {
     @Override public String getDescription() { return "Gives a relic to a player."; }
 
     @Override
-    public boolean execute(CommandSender sender, String[] args) {
+    public void execute(CommandSender sender, String[] args) {
         if (args.length < 2) {
             MiniMsg.send(sender, MiniMsg.parse("<red>Usage: " + getUsage()));
-            return true;
+            return;
         }
 
         Player target = Bukkit.getPlayer(args[0]);
@@ -39,7 +39,7 @@ public class GiveSubCommand implements SubCommand {
             MiniMsg.send(sender, MiniMsg.parse(
                     plugin.getConfigManager().getMessage("unknown-player",
                             "<player>", args[0])));
-            return true;
+            return;
         }
 
         RelicDefinition relic = plugin.getRelicManager().getRelic(args[1]);
@@ -47,7 +47,7 @@ public class GiveSubCommand implements SubCommand {
             MiniMsg.send(sender, MiniMsg.parse(
                     plugin.getConfigManager().getMessage("unknown-relic",
                             "<relic>", args[1])));
-            return true;
+            return;
         }
 
         int amount = 1;
@@ -56,12 +56,12 @@ public class GiveSubCommand implements SubCommand {
             catch (NumberFormatException e) {
                 MiniMsg.send(sender, MiniMsg.parse(
                         plugin.getConfigManager().getMessage("invalid-amount")));
-                return true;
+                return;
             }
             if (amount > MAX_AMOUNT) {
                 MiniMsg.send(sender, MiniMsg.parse(
                         plugin.getConfigManager().getMessage("invalid-amount")));
-                return true;
+                return;
             }
         }
 
@@ -83,7 +83,6 @@ public class GiveSubCommand implements SubCommand {
                 plugin.getConfigManager().getMessage("give-received",
                         "<amount>", String.valueOf(amount),
                         "<relic>", relic.getDisplayName())));
-        return true;
     }
 
     @Override

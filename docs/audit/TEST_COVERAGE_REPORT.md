@@ -11,7 +11,7 @@ Measured 2026-11-12 with JaCoCo 0.8.16 over the production classes. All 191 test
 | Method coverage | 71.0 % | — | — |
 | Command permission paths | 8 protected + 3 public sub-commands, inherited admin permission, runtime revocation | 100 % | ✅ |
 | Confirmed-defect regression tests | 25 findings reproduced by 74 tests (see MOCKBUKKIT_TEST_RESULTS.md) | 100 % of fixed findings | ✅ for every finding testable in MockBukkit |
-| Mutation score (PIT) | **78 %** (Phase 5) | ≥ 70 % core | ✅ (command.sub 67 %) |
+| Mutation score (PIT) | **81 %** (Phase 5) | ≥ 70 % core | ✅ every package |
 | Supported versions verified on real servers | 0 / 45 | 100 % | ❌ BLOCKED (EULA) |
 
 The JaCoCo check is configured at 90 / 85 % but reports a warning rather than failing the build (`jacoco.haltOnFailure=false`). The threshold will be enforced once Phase 1 adds the remaining tests. It is not hidden: CI logs `Rule violated … lines covered ratio is 0.59`.
@@ -55,30 +55,32 @@ Measured with JaCoCo 0.8.16 over all production classes. The numbers are identic
 
 Source data: [`test-results/jacoco-mockbukkit-1.21.csv`](test-results/jacoco-mockbukkit-1.21.csv), [`test-results/jacoco-mockbukkit-26.3.csv`](test-results/jacoco-mockbukkit-26.3.csv), [`test-results/mockbukkit-1.21.json`](test-results/mockbukkit-1.21.json).
 
-### Mutation testing (PIT 1.30.1, MockBukkit 1.21 / JDK 21, 2026-11-18)
-**78 % of mutations killed** (1,335 of 1,719; test strength 81 % excluding the 63 uncovered mutations). Target ≥ 70 % for core code ✅. Run time: 34 minutes on 4 threads.
+### Mutation testing (PIT 1.30.1, MockBukkit 1.21 / JDK 21, 2026-11-28)
+**81 % of mutations killed** (1,376 of 1,704; test strength 83 % excluding the 47 uncovered mutations). Target ≥ 70 % for core code ✅, and every package is above it.
 
 Scope: ability (TemporaryEffects, AbilityRegistry), ability.impl, command, command.sub, cooldown, relic, storage, trigger, util. GUI layout, aura renderers and the reflection hooks are out of scope.
 
 | Package | Mutations | Killed | Score | Survived | No coverage |
 |---|---|---|---|---|---|
-| ability | 122 | 105 | 86 % | 14 | 3 |
-| ability.impl | 537 | 416 | 77 % | 96 | 25 |
-| command | 33 | 28 | 85 % | 5 | 0 |
-| command.sub | 222 | 148 | **67 %** | 57 | 17 |
+| ability | 124 | 106 | 85 % | 15 | 3 |
+| ability.impl | 537 | 414 | 77 % | 98 | 25 |
+| command | 35 | 30 | 86 % | 5 | 0 |
+| command.sub | 192 | 177 | 92 % | 15 | 0 |
 | cooldown | 63 | 49 | 78 % | 13 | 1 |
-| relic | 244 | 180 | 74 % | 57 | 7 |
-| storage | 165 | 125 | 76 % | 38 | 2 |
+| relic | 248 | 185 | 75 % | 56 | 7 |
+| storage | 167 | 126 | 75 % | 38 | 3 |
 | storage.model | 7 | 6 | 86 % | 1 | 0 |
 | trigger | 46 | 38 | 83 % | 8 | 0 |
 | trigger.impl | 153 | 137 | 90 % | 15 | 1 |
-| util | 127 | 103 | 81 % | 17 | 7 |
+| util | 132 | 108 | 82 % | 17 | 7 |
 
-- **Weakest areas:**
-  - `command.sub` (67 %, below the 70 % target): most survivors are message-only branches, where tests check that a message was sent but not its exact text.
-  - Boolean-return mutants (55 % killed overall): many abilities' `true`/`false` results are not asserted by callers.
-  - Both are good next targets.
-- **PIT reported "221 tests examined".** The JUnit 5 plugin counts test classes and parameterised containers, not individual test cases, so this does not mean tests were skipped.
+**What changed for `command.sub` (67 % → 92 %).**
+- About half of its survivors were equivalent mutants: `SubCommand.execute` returned a boolean that nothing read. It now returns `void`.
+- The rest were real gaps, now covered by `CommandMessageTest`: message text was never asserted, tab completion was untested, and the give-amount boundary was untested.
+- Asserting the messages exposed NR-051: `/nr info` printed a literal `<rarity_color>` tag.
+
+**Notes.**
+- PIT reports "tests examined" per test class or parameterised container, not per test case.
 - Source data: [`test-results/pit/mutations-1.21.csv`](test-results/pit/mutations-1.21.csv). The nightly workflow re-runs PIT and uploads the HTML report.
 
 Writing these tests found 13 more defects (NR-037 … NR-049). Each is fixed and has a regression test; see `findings.json`.

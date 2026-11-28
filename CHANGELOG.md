@@ -24,6 +24,8 @@ All notable changes to NovaRelics are documented here. The format follows
   - `MySQLProvider` created `discovered_relics TEXT DEFAULT ''`, which MySQL rejects. The error was only logged, so the tables were never created and every query failed.
   - The default is removed. A table-creation failure now fails the connection, so the plugin falls back to SQLite instead of running broken.
   - Found by the first CI run of the live MySQL contract test. H2's MySQL mode accepts the statement, so a local DDL check was added as well.
+- **NR-051** `/nr info` printed the literal `<rarity_color>` tag; it now uses the rarity's colour.
+- **`SubCommand.execute` returns `void`.** Its boolean result was never read; PIT counted every `return true` as a surviving mutant.
 - **Fixed after code review:**
   - The NR-040 glow revert now finds an entity whose chunk unloaded and reloaded during the timer (the server replaces the entity object, and the stored one went stale).
   - Enchantment and effect names are first looked up exactly as written, so another plugin's keys that contain `-` (e.g. `myplugin:life-steal`) still resolve; the space/dash clean-up is only a fallback.
@@ -36,7 +38,7 @@ All notable changes to NovaRelics are documented here. The format follows
 - **Results:**
   - 615 tests, 609 passing and 6 skipped locally (live MySQL);
   - 96.44 % lines / 85.06 % branches on both MockBukkit generations, and the JaCoCo gate now fails the build;
-  - PIT mutation score 78 %.
+  - PIT mutation score 81 %.
 - **CI:** removed the obsolete regression-test step (no regression-tagged tests remain); added the MySQL service.
 
 ### Phase 4: performance, cleanup and polish

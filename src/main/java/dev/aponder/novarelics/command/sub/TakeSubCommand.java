@@ -26,24 +26,24 @@ public class TakeSubCommand implements SubCommand {
     @Override public String getDescription() { return "Removes a relic from a player's inventory."; }
 
     @Override
-    public boolean execute(CommandSender sender, String[] args) {
+    public void execute(CommandSender sender, String[] args) {
         if (args.length < 2) {
             MiniMsg.send(sender, MiniMsg.parse("<red>Usage: " + getUsage()));
-            return true;
+            return;
         }
 
         Player target = Bukkit.getPlayer(args[0]);
         if (target == null) {
             MiniMsg.send(sender, MiniMsg.parse(
                     plugin.getConfigManager().getMessage("unknown-player", "<player>", args[0])));
-            return true;
+            return;
         }
 
         RelicDefinition relic = plugin.getRelicManager().getRelic(args[1]);
         if (relic == null) {
             MiniMsg.send(sender, MiniMsg.parse(
                     plugin.getConfigManager().getMessage("unknown-relic", "<relic>", args[1])));
-            return true;
+            return;
         }
 
         boolean removed = false;
@@ -76,7 +76,6 @@ public class TakeSubCommand implements SubCommand {
                             "<player>", target.getName(),
                             "<relic>", relic.getId())));
         }
-        return true;
     }
 
     @Override

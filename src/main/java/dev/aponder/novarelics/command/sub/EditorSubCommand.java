@@ -21,11 +21,11 @@ public class EditorSubCommand implements SubCommand {
     @Override public String getDescription() { return "Opens the relic editor GUI."; }
 
     @Override
-    public boolean execute(CommandSender sender, String[] args) {
+    public void execute(CommandSender sender, String[] args) {
         if (!(sender instanceof Player player)) {
             MiniMsg.send(sender, MiniMsg.parse(
                     plugin.getConfigManager().getMessage("player-only")));
-            return true;
+            return;
         }
         if (args.length > 0) {
             plugin.getGuiManager().openRelicEditor(player, args[0]);
@@ -34,7 +34,6 @@ public class EditorSubCommand implements SubCommand {
         }
         MiniMsg.send(player, MiniMsg.parse(
                 plugin.getConfigManager().getMessage("editor-open")));
-        return true;
     }
 
     @Override
