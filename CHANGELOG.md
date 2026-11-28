@@ -20,6 +20,10 @@ All notable changes to NovaRelics are documented here. The format follows
   - **NR-047** Legacy Bukkit enchantment names in relic files (`DURABILITY`, `DAMAGE_ALL`, ...) are mapped to their keys by the plugin, rather than depending on the server still translating them.
   - **NR-048** A relic file with a YAML syntax error loaded as an empty relic named after the file. It is now reported and skipped; `/nr import` shows the parse error.
   - **NR-049** An enchantment or effect name with a space (`Fire Aspect`, `Night Vision`) threw out of the parser and dropped the whole relic. Spaces and dashes are now read as underscores, and malformed names are skipped with a warning.
+- **NR-050 (High, pre-existing) MySQL storage never worked.**
+  - `MySQLProvider` created `discovered_relics TEXT DEFAULT ''`, which MySQL rejects. The error was only logged, so the tables were never created and every query failed.
+  - The default is removed. A table-creation failure now fails the connection, so the plugin falls back to SQLite instead of running broken.
+  - Found by the first CI run of the live MySQL contract test. H2's MySQL mode accepts the statement, so a local DDL check was added as well.
 - **Fixed after code review:**
   - The NR-040 glow revert now finds an entity whose chunk unloaded and reloaded during the timer (the server replaces the entity object, and the stored one went stale).
   - Enchantment and effect names are first looked up exactly as written, so another plugin's keys that contain `-` (e.g. `myplugin:life-steal`) still resolve; the space/dash clean-up is only a fallback.

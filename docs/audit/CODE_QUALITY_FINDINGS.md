@@ -6,6 +6,8 @@ Audit date: 2026-11-12. Commit audited: `b7fc158` (`main`). All 147 Java source 
 > - Medium: NR-038 (explosion attribution), NR-040 (glow can become permanent), NR-041 (flight/glow not reverted on logout), NR-042 (TAKE_MONEY unpaid success), NR-045 (out-of-range colour throws every frame), NR-047 (legacy enchantment names), NR-048 (broken YAML loads as an empty relic), NR-049 (a spaced enchantment name drops the relic).
 > - Low: NR-037 (colour transitions ignored by 4 aura styles), NR-039 (raw MiniMessage in a placeholder), NR-043 (tab completion without permission), NR-044 (unenforced particle cap setting), NR-046 (every item counted as damageable).
 >
+> - **High: NR-050** MySQL storage never created its tables (`TEXT DEFAULT ''` is rejected by MySQL). It was found by the first CI run against a real MySQL 8.4; H2's MySQL mode had accepted it.
+>
 > Details, files and the test for each are in `findings.json`.
 
 **How to read the status labels**

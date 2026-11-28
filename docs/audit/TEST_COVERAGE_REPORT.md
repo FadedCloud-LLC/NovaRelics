@@ -26,7 +26,7 @@ Measured with JaCoCo 0.8.16 over all production classes. The numbers are identic
 | Branch coverage | **85.06 %** | **85.06 %** | ≥ 85 % ✅ |
 | Method coverage | 95.69 % | 95.69 % | — |
 
-- **The 6 skipped tests** are `MySqlLiveContractTest`. They need a real MySQL server (`NR_MYSQL_HOST`) and run in CI against a `mysql:8.4` service container. The CI job fails if they are skipped there. Locally the same contract runs against SQLite and, for the MySQL-dialect SQL, against H2 in MySQL mode. That H2 run is not proof of MySQL behaviour.
+- **The 6 skipped tests** are `MySqlLiveContractTest`. They need a real MySQL server (`NR_MYSQL_HOST`) and run in CI against a `mysql:8.4` service container. The CI job fails if they are skipped there. Locally the same contract runs against SQLite and, for the MySQL-dialect SQL, against H2 in MySQL mode. That H2 run is not proof of MySQL behaviour. The first CI run against a real MySQL 8.4 proved the point: it found NR-050, a statement H2 had accepted.
 - **The JaCoCo check now fails the build** below 90 % lines / 85 % branches (`jacoco.haltOnFailure=true`). The branch margin is small (85.06 %), so a change that adds untested branches will fail CI until it is tested.
 - **Item-plugin hooks** (ItemsAdder, Oraxen, Nexo, HeadDatabase) are tested through stand-ins for their API classes, kept in test sources only. This checks NovaRelics' reflection contract, not the real plugins.
 
