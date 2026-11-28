@@ -651,6 +651,21 @@
       "fixedIn": "phase5",
       "foundIn": "phase5 (while adding coverage)",
       "regressionTest": "RelicEdgeTest.malformedEnchantmentNameDoesNotDropTheRelic"
+    },
+    {
+      "id": "NR-050",
+      "severity": "High",
+      "category": "correctness",
+      "summary": "MySQL storage never created its tables: 'discovered_relics TEXT DEFAULT ''' is rejected by MySQL, the error was only logged, and every later query failed",
+      "files": [
+        "storage/MySQLProvider.java"
+      ],
+      "status": "confirmed-executed",
+      "resolution": "fixed (no literal default on TEXT; a DDL failure now fails connect so the plugin falls back to SQLite)",
+      "fixedIn": "phase5 (CI fix on PR #4)",
+      "foundIn": "phase5: first CI run of MySqlLiveContractTest against mysql:8.4",
+      "regressionTest": "MySqlLiveContractTest (CI), MySqlDialectContractTest.ddlHasNoDefaultOnTextColumns (local)",
+      "note": "H2 in MySQL mode accepts the statement, which is why only the live test caught it. Pre-existing since the original code."
     }
   ],
   "phase0": {

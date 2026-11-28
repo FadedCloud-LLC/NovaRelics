@@ -48,7 +48,14 @@ public class MySQLProvider implements StorageProvider {
         hcfg.addDataSourceProperty("useServerPrepStmts", "true");
 
         dataSource = new HikariDataSource(hcfg);
-        createTables();
+        try {
+            createTablesOrThrow();
+        } catch (SQLException e) {
+            // NR-050: fail the connect so StorageManager falls back to SQLite, instead of running
+            // with tables that do not exist (every later query would fail)
+            dataSource.close();
+            throw e;
+        }
     }
 
     @Override
@@ -60,11 +67,20 @@ public class MySQLProvider implements StorageProvider {
 
     @Override
     public void createTables() {
+        try {
+            createTablesOrThrow();
+        } catch (SQLException e) {
+            plugin.getLogger().log(Level.SEVERE, "Failed to create MySQL tables", e);
+        }
+    }
+
+    private void createTablesOrThrow() throws SQLException {
         try (Connection c = dataSource.getConnection(); Statement s = c.createStatement()) {
             s.executeUpdate(
                 "CREATE TABLE IF NOT EXISTS nr_player_data (" +
                 "  uuid VARCHAR(36) PRIMARY KEY," +
-                "  discovered_relics TEXT DEFAULT ''," +
+                // NR-050: MySQL rejects a literal DEFAULT on TEXT columns; NULL is read as "none"
+                "  discovered_relics TEXT," +
                 "  last_seen BIGINT DEFAULT 0" +
                 ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;"
             );
@@ -85,8 +101,6 @@ public class MySQLProvider implements StorageProvider {
                 "  PRIMARY KEY (uuid, item_uuid)" +
                 ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;"
             );
-        } catch (SQLException e) {
-            plugin.getLogger().log(Level.SEVERE, "Failed to create MySQL tables", e);
         }
     }
 
