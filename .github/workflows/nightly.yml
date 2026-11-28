@@ -82,6 +82,56 @@ jobs:
           name: pit-report
           path: testing/target/pit-reports
 
-  # Real Spigot/Paper server runs are intentionally not enabled yet: starting a server
-  # requires accepting the Minecraft EULA, which the project owner has not yet confirmed.
-  # See docs/audit/REAL_SERVER_TEST_RESULTS.md for the harness design.
+  # Real servers. The project owner accepted the Minecraft EULA for these disposable test servers
+  # (2026-11-28); the runner writes eula.txt only inside its throwaway work directory.
+  real-server:
+    name: Real ${{ matrix.platform }} servers
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: paper, versions: all }
+          - { platform: spigot, versions: '1.20.1,1.20.6,1.21.11,26.3' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            17
+            25
+            21
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/cache@v4
+        with:
+          path: testing/server-harness/.cache
+          key: server-jars-${{ matrix.platform }}-${{ hashFiles('testing/server-harness/run_matrix.py') }}
+          restore-keys: server-jars-${{ matrix.platform }}-
+      - run: mvn -B -ntp package -DskipTests
+      - run: mvn -B -ntp -f testing/server-harness/plugin/pom.xml package
+      - run: npm ci --no-audit --no-fund
+        working-directory: testing/server-harness/bot
+      - name: Run the matrix (must pass)
+        run: python3 testing/server-harness/run_matrix.py --platform ${{ matrix.platform }} --versions ${{ matrix.versions }}
+      - name: Summary
+        if: always()
+        run: |
+          python3 - >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json, pathlib
+          f = pathlib.Path("docs/audit/test-results/real-server/matrix-${{ matrix.platform }}.json")
+          d = json.loads(f.read_text()) if f.exists() else {}
+          print("| Server | Status | Java | Failed | Skipped |")
+          print("|---|---|---|---|---|")
+          for k, v in d.items():
+              print(f"| {k} | {v['status']} | {v.get('java')} | {', '.join(v.get('failed', []))} | {', '.join(v.get('skipped', []))} |")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-server-${{ matrix.platform }}
+          path: docs/audit/test-results/real-server

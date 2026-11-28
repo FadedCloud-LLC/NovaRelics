@@ -8,6 +8,18 @@ Discovery date: **2026-11-12**. Every row below comes from live queries of autho
 
 Machine-readable copy: [`compatibility-matrix.json`](compatibility-matrix.json).
 
+## Real-server results (2026-11-28): 25 of 25 pass
+
+The real-server harness ran every published Paper release from 1.20 through 26.3 (21 versions) and Spigot 1.20.1, 1.20.6, 1.21.11 and 26.3. **All 25 pass.** The plugin enables, all 15 bundled relics load, and commands, reload, skull textures and server-provided SQLite all work. The logs contain no linkage errors, no NovaRelics warnings and no stack traces, and every server shuts down cleanly. The bot-driven death (NR-007) and anvil (NR-006) scenarios pass on every version up to 26.1.2. On 26.2 and 26.3 they are SKIPPED, because no client protocol support exists yet.
+
+The run found two defects, both now fixed: NR-052 and NR-053. NR-053 is a Spigot-only anvil problem. Details and evidence are in [`REAL_SERVER_TEST_RESULTS.md`](REAL_SERVER_TEST_RESULTS.md).
+
+- **Validated on a real server:** Paper 1.20, 1.20.1, 1.20.2, 1.20.4, 1.20.5, 1.20.6, 1.21, 1.21.1, 1.21.3 – 1.21.11, 26.1.1, 26.1.2, 26.2 and 26.3, plus Spigot 1.20.1, 1.20.6, 1.21.11 and 26.3.
+- **Not yet run on a real server:** the other 20 Spigot versions. They link cleanly, and the four Spigot versions that were run cover all three Java levels and both sides of the 1.20.5 and 26.x API changes.
+- **Not applicable:** Paper 1.20.3, 1.21.2 and 26.1, which have no Paper build.
+
+The tables below are the historical record of the static phases. Their "Real server" and "Result" columns predate this run.
+
 ## Compatibility manifest (every stable release in range)
 
 | MC version | Released | Paper build available | Spigot BuildTools | Min Java (Paper metadata) | Current plugin version gate | MockBukkit artifact | Real server | Result |

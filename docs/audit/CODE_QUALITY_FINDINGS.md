@@ -30,6 +30,13 @@ A machine-readable copy of these findings is in [`findings.json`](findings.json)
 >
 > **Phase 4 complete (2026-11-18): all 36 findings resolved in code.**
 > - 33 fixed; 4 of these still need real-server confirmation: NR-006, NR-007, NR-015, NR-023.
+>
+> **Real-server update (2026-11-28):**
+> - NR-006, NR-007, NR-015 and NR-023 are **confirmed on real servers** (25 of 25 pass; see `REAL_SERVER_TEST_RESULTS.md`).
+> - The run found two new defects, both fixed with regression tests:
+>   - **NR-052 (Medium):** the Mending Wool success message threw on real servers.
+>   - **NR-053 (High):** on Spigot, the Mending Wool result could not be taken in survival, because CraftBukkit overwrites the anvil cost after the event. NR-006 had only been fixed on Paper.
+> - Total: 53 findings.
 > - NR-021 partially fixed (charges and rarity effects are now feature work).
 > - NR-034 won't fix.
 > - NR-035 no defect.

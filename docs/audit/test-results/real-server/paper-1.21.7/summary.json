@@ -1,0 +1,62 @@
+{
+  "target": "paper-1.21.7",
+  "server": "Paper 1.21.7-32-e792779 (MC: 1.21.7)",
+  "java": 21,
+  "serverJar": "paper-1.21.7-32.jar",
+  "startupSeconds": 25.3,
+  "wallSeconds": 39.3,
+  "bot": true,
+  "status": "PASS",
+  "scenarios": [
+    {
+      "name": "enable",
+      "status": "PASS",
+      "detail": "NovaRelics 1.0.1 enabled on Paper 1.21.7-R0.1-SNAPSHOT"
+    },
+    {
+      "name": "command-registered",
+      "status": "PASS",
+      "detail": "/novarelics registered and '/nr list' dispatched from console"
+    },
+    {
+      "name": "bundled-relics",
+      "status": "PASS",
+      "detail": "15 relics loaded (15 bundled)"
+    },
+    {
+      "name": "reload-with-new-relics",
+      "status": "PASS",
+      "detail": "'/nr reload' picked up hb_soulbound=true hb_skull=true"
+    },
+    {
+      "name": "NR-015 skull texture",
+      "status": "PASS",
+      "detail": "skin=https://textures.minecraft.net/texture/4b6e6e4a1f6c1c3a1f0f8c5f2d7a0d3e1b9c8a7f6e5d4c3b2a1f0e9d8c7b6a5f, two builds stack=true"
+    },
+    {
+      "name": "NR-023 server-provided SQLite",
+      "status": "PASS",
+      "detail": "connected=true, data.db=true, driver from file:/<repo>/testing/server-harness/work/paper-1.21.7/libraries/org/xerial/sqlite-jdbc/3.49.1.0/sqlite-jdbc-3.49.1.0.jar"
+    },
+    {
+      "name": "NR-007 keep-item on death",
+      "status": "PASS",
+      "detail": "keepInventory=false, relic in death drops=0, in inventory after respawn=1, on the ground=0"
+    },
+    {
+      "name": "NR-006 anvil full repair",
+      "status": "PASS",
+      "detail": "anvil closed by the client; prepared result=DIAMOND_SWORD(damage 0) cost=1, result-slot click allowed by plugins, sword damage now=0, wool left=0, levels spent=1, gamemode=SURVIVAL"
+    },
+    {
+      "name": "log free of linkage errors and NovaRelics exceptions",
+      "status": "PASS",
+      "detail": "clean"
+    },
+    {
+      "name": "clean shutdown",
+      "status": "PASS",
+      "detail": "exit=0, timed_out=False, NovaRelics disabled=True"
+    }
+  ]
+}

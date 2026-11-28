@@ -18,6 +18,16 @@ NovaRelics is small, readable and well structured: a registry of 50 stateless ab
 - **Two silent data-quality failures.** Saving a relic from the editor or export erases its aura, enchantments and flags. Every hex/gradient colour is reduced to the 16 legacy colours (reproduced by execution).
 - **No tests or CI exist.** Coverage is 0 %.
 
+## Real-server matrix (2026-11-28): 25 of 25 real servers pass
+- **Ran on real servers:** every published Paper release from 1.20 to 26.3 (21 versions), and Spigot 1.20.1, 1.20.6, 1.21.11 and 26.3, on Java 17, 21 and 25.
+- **Checked on each server:** the plugin enables, relics load, commands and reload work, skull textures and the server's SQLite work, the logs are clean and the server shuts down cleanly.
+- **Bot-driven checks:** a headless client played the death (NR-007) and anvil (NR-006) scenarios on every version up to 26.1.2. On 26.2 and 26.3 they were skipped, because the client has no protocol support for those versions yet.
+- **Confirmed:** NR-006, NR-007, NR-015, NR-023 and NR-016 (Commodore).
+- **Two new defects found and fixed:**
+  - **NR-052:** the Mending Wool message threw.
+  - **NR-053 (High):** the Mending Wool result could not be taken on Spigot. CraftBukkit overwrites the anvil cost after the event.
+- **Still open:** 20 Spigot versions have not been run (they link cleanly), and nothing has been tested with other plugins such as protection plugins or Vault economies.
+
 ## Phase 5 complete (2026-11-18): coverage and mutation targets met
 - **Coverage:** 96.44 % lines / 85.06 % branches on MockBukkit 1.21 and 26.3 (targets 90 / 85 %). The JaCoCo check now fails the build.
 - **Tests:** 615 run; 609 pass; 6 skipped locally. The skipped tests are the live-MySQL contract, which runs in CI against a MySQL container.

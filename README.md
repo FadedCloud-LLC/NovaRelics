@@ -31,7 +31,7 @@ NovaRelics allows server owners to create fully custom relics, charms, artifacts
 
 **Requirements:** Spigot or Paper, Minecraft 1.20 – 26.3, with the Java version your server needs (17 for 1.20–1.20.4, 21 for 1.20.5–1.21.11, 25 for 26.x).
 
-> Compatibility status: the plugin links against every Spigot and Paper API in that range and passes its MockBukkit suite on the 1.21 and 26.3 APIs. Runs on real servers are still pending; see `docs/audit/MINECRAFT_VERSION_MATRIX.md`.
+> Compatibility status: tested on real servers for every Paper release from 1.20 to 26.3 and for Spigot 1.20.1, 1.20.6, 1.21.11 and 26.3 (25 of 25 pass). The plugin also links against every Spigot and Paper API in that range. See `docs/audit/REAL_SERVER_TEST_RESULTS.md`.
 
 ---
 

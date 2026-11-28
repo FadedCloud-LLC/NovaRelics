@@ -131,6 +131,88 @@ class BranchEdgeTest extends PluginTestBase {
         assertTrue(messages(p).stream().anyMatch(s -> s.contains("Blade of Tests")));
     }
 
+    @Test
+    @DisplayName("NR-052 the anvil click names the repaired item, even when the relic name has legacy colours")
+    void fullRepairClickPhaseNamesTheRepairedItem() {
+        // Found on a real Paper 1.21.11 server: the click runs in a fresh context, so the message used the
+        // relic (Mending Wool) and fed its §-coded name to MiniMessage, which throws on legacy codes.
+        ItemStack wool = plugin.getRelicManager().buildItem("mending_wool");
+        assertTrue(wool.getItemMeta().getDisplayName().indexOf('§') >= 0, "precondition: built relics carry legacy names");
+        ItemStack sword = new ItemStack(Material.DIAMOND_SWORD);
+        ItemMeta m = sword.getItemMeta();
+        m.setDisplayName("§6Golden §lEdge");
+        ((Damageable) m).setDamage(500);
+        sword.setItemMeta(m);
+
+        AbilityConfig cfg = new AbilityConfig("FULL_REPAIR", new HashMap<>());
+        RelicDefinition relic = plugin.getRelicManager().getRelic("mending_wool");
+        assertTrue(plugin.getAbilityRegistry().firePrepare(cfg, new AbilityContext(p, relic, wool, TriggerType.ANVIL, anvil(sword))));
+
+        AnvilInventory inv = mock(AnvilInventory.class);
+        when(inv.getItem(0)).thenReturn(sword);
+        when(inv.getItem(1)).thenReturn(wool);
+        org.bukkit.event.inventory.InventoryClickEvent click = mock(org.bukkit.event.inventory.InventoryClickEvent.class);
+        when(click.getInventory()).thenReturn(inv);
+        assertTrue(plugin.getAbilityRegistry().fire(cfg, new AbilityContext(p, relic, wool, TriggerType.ANVIL, click)),
+                "the success message must not throw");
+        List<String> out = messages(p);
+        assertTrue(out.stream().anyMatch(s -> s.contains("Golden Edge")), "names the sword: " + out);
+        String roundTrip = dev.aponder.novarelics.util.MiniMsg.toLegacy(
+                dev.aponder.novarelics.util.MiniMsg.fromLegacy("§6Golden §lEdge"));
+        assertTrue(roundTrip.contains("§6") && roundTrip.contains("§l") && roundTrip.contains("Golden"),
+                "legacy colours survive the conversion: " + roundTrip);
+        assertEquals("", dev.aponder.novarelics.util.MiniMsg.fromLegacy(null));
+        assertEquals("<lt>b>", dev.aponder.novarelics.util.MiniMsg.fromLegacy("<b>").replace("\\<", "<lt>"),
+                "text that looks like a tag is escaped, not interpreted");
+        assertFalse(out.stream().anyMatch(s -> s.contains("Mending Wool")), "must not name the relic: " + out);
+        verify(click, never()).setCancelled(true);
+    }
+
+    /** An anvil whose cost slot reads {@code costAfterEvent} after the event, as CraftBukkit leaves it. */
+    private AnvilInventory anvilAfterEvent(ItemStack sword, ItemStack shownResult, int costAfterEvent) {
+        AnvilInventory inv = mock(AnvilInventory.class);
+        when(inv.getItem(0)).thenReturn(sword);
+        when(inv.getItem(2)).thenReturn(shownResult);
+        when(inv.getRepairCost()).thenReturn(costAfterEvent);
+        when(inv.getViewers()).thenReturn(List.of(p));
+        return inv;
+    }
+
+    private void prepareOn(AnvilInventory inv) {
+        PrepareAnvilEvent e = mock(PrepareAnvilEvent.class);
+        when(e.getInventory()).thenReturn(inv);
+        assertTrue(plugin.getAbilityRegistry().firePrepare(new AbilityConfig("FULL_REPAIR", new HashMap<>()),
+                new AbilityContext(p, new RelicDefinition("unit"), null, TriggerType.ANVIL, e)));
+    }
+
+    @Test
+    @DisplayName("NR-053 the repair cost is re-applied when the server overwrites it after the event (Spigot)")
+    void repairCostSurvivesSpigotsOverwrite() {
+        // Found on a real Spigot 1.20.1 server: for item pairs vanilla cannot combine, CraftBukkit fires
+        // PrepareAnvilEvent and then sets the cost slot to -1, so survival players could never take the result.
+        ItemStack sword = new ItemStack(Material.DIAMOND_SWORD);
+        ItemMeta m = sword.getItemMeta();
+        ((Damageable) m).setDamage(700);
+        sword.setItemMeta(m);
+        ItemStack repaired = dev.aponder.novarelics.util.ItemUtil.fullyRepair(sword);
+
+        AnvilInventory spigot = anvilAfterEvent(sword, repaired, -1);
+        prepareOn(spigot);
+        verify(spigot, times(1)).setRepairCost(1);
+        server.getScheduler().performOneTick();
+        verify(spigot, times(2)).setRepairCost(1);
+
+        AnvilInventory paper = anvilAfterEvent(sword, repaired, 1);   // cost kept: nothing to redo
+        prepareOn(paper);
+        server.getScheduler().performOneTick();
+        verify(paper, times(1)).setRepairCost(1);
+
+        AnvilInventory changed = anvilAfterEvent(sword, null, -1);    // inputs changed before the tick
+        prepareOn(changed);
+        server.getScheduler().performOneTick();
+        verify(changed, times(1)).setRepairCost(1);
+    }
+
     // ---- PHANTOM_STRIKE landing spot ------------------------------------------------------------
 
     private boolean strikeAt(org.bukkit.entity.Zombie z) {
