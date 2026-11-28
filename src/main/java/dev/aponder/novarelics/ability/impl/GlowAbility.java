@@ -28,11 +28,9 @@ public class GlowAbility extends Ability {
                 e -> e instanceof LivingEntity && (includePlayer || !e.equals(player))
         ).stream().toList();
 
-        targets.forEach(e -> e.setGlowing(true));
-
-        plugin.getServer().getScheduler().runTaskLater(plugin,
-                () -> targets.forEach(e -> { if (e.isValid()) e.setGlowing(false); }),
-                durationSeconds * 20L);
+        // NR-020: tracked so glow is removed on expiry and on plugin disable
+        long ticks = Math.max(1, durationSeconds) * 20L;
+        targets.forEach(e -> plugin.getTemporaryEffects().glow(e, ticks));
 
         return true;
     }

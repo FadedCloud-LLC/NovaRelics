@@ -24,15 +24,9 @@ public class CooldownReductionAbility extends Ability {
         RelicDefinition target = plugin.getRelicManager().getRelic(targetRelicId);
         if (target == null) return false;
 
-        long remaining = plugin.getCooldownManager()
-                .getRemainingSeconds(player, target) * 1000L;
-        if (remaining <= 0) return false;
-
-        long reduced = (long) (remaining * (1.0 - reductionPercent / 100.0));
-        long newExpiry = System.currentTimeMillis() + reduced;
-        plugin.getStorageManager().setCooldown(player.getUniqueId(),
-                "relic:" + targetRelicId, reduced);
-        return true;
+        // NR-019: goes through CooldownManager, so it works for MEMORY and DATABASE storage and
+        // honours shared keys and GLOBAL cooldowns.
+        return plugin.getCooldownManager().reduce(player, target, reductionPercent);
     }
 
     @Override

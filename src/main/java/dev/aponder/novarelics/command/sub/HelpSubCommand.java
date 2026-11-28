@@ -32,7 +32,7 @@ public class HelpSubCommand implements SubCommand {
     public String getDescription() { return "Shows this help menu."; }
 
     @Override
-    public boolean execute(CommandSender sender, String[] args) {
+    public void execute(CommandSender sender, String[] args) {
         MiniMsg.send(sender, MiniMsg.parse(
                 "<newline><gradient:#AA55FF:#55FFFF><bold>NovaRelics</bold></gradient> <gray>— Commands"));
         parent.getSubCommands().values().forEach(cmd -> {
@@ -42,7 +42,6 @@ public class HelpSubCommand implements SubCommand {
                                 + " <gray>— " + cmd.getDescription()));
             }
         });
-        return true;
     }
 
     @Override

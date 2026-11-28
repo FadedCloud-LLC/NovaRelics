@@ -26,7 +26,7 @@ public class NearbyHealAbility extends Ability {
                 e -> e instanceof Player && (includeSelf || !e.equals(player)))) {
 
             Player target = (Player) e;
-            double maxHp = target.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue();
+            double maxHp = dev.aponder.novarelics.util.Compat.maxHealth(target);
             target.setHealth(Math.min(target.getHealth() + amount, maxHp));
         }
 

@@ -6,6 +6,7 @@ import dev.aponder.novarelics.relic.RelicDefinition;
 import dev.aponder.novarelics.util.MiniMsg;
 import org.bukkit.command.CommandSender;
 
+import dev.aponder.novarelics.relic.RelicIds;
 import java.io.File;
 import java.util.Collections;
 import java.util.List;
@@ -23,10 +24,10 @@ public class ExportSubCommand implements SubCommand {
     @Override public String getDescription() { return "Exports a relic to a shareable YAML file."; }
 
     @Override
-    public boolean execute(CommandSender sender, String[] args) {
+    public void execute(CommandSender sender, String[] args) {
         if (args.length < 1) {
             MiniMsg.send(sender, MiniMsg.parse("<red>Usage: " + getUsage()));
-            return true;
+            return;
         }
 
         String id = args[0].toLowerCase();
@@ -34,12 +35,14 @@ public class ExportSubCommand implements SubCommand {
         if (relic == null) {
             MiniMsg.send(sender, MiniMsg.parse(
                     plugin.getConfigManager().getMessage("unknown-relic", "<relic>", id)));
-            return true;
+            return;
         }
 
-        String fileName = id + ".yml";
-        File exportFile = new File(plugin.getConfigManager().getRelicsFolder(), fileName);
-        boolean saved = plugin.getRelicManager().getLoader().save(relic, exportFile);
+        // NR-008: export to exports/ instead of overwriting the live file in relics/.
+        String fileName = "exports/" + id + ".yml";
+        File exportFile = RelicIds.fileIn(new File(plugin.getDataFolder(), "exports"), id);
+        if (exportFile != null && exportFile.exists()) exportFile.delete(); // fresh, complete export
+        boolean saved = exportFile != null && plugin.getRelicManager().getLoader().save(relic, exportFile);
 
         if (saved) {
             MiniMsg.send(sender, MiniMsg.parse(
@@ -48,7 +51,6 @@ public class ExportSubCommand implements SubCommand {
         } else {
             MiniMsg.send(sender, MiniMsg.parse("<red>Export failed. Check console for details."));
         }
-        return true;
     }
 
     @Override

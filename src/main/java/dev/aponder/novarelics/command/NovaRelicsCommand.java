@@ -74,7 +74,8 @@ public class NovaRelicsCommand implements CommandExecutor, TabCompleter {
         }
 
         SubCommand sub = subCommands.get(args[0].toLowerCase());
-        if (sub != null) {
+        // NR-043: never complete arguments (relic ids, player names) of a command the sender cannot run
+        if (sub != null && (sub.getPermission().isEmpty() || sender.hasPermission(sub.getPermission()))) {
             String[] subArgs = Arrays.copyOfRange(args, 1, args.length);
             return sub.tabComplete(sender, subArgs);
         }

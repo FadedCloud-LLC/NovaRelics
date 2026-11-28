@@ -23,7 +23,7 @@ public class PotionEffectAbility extends Ability {
         boolean ambient = config.getBoolean("ambient", true);
         boolean particles = config.getBoolean("particles", true);
 
-        PotionEffectType type = PotionEffectType.getByName(effectName.toUpperCase());
+        PotionEffectType type = dev.aponder.novarelics.util.Compat.potionEffect(effectName);
         if (type == null) {
             plugin.getLogger().warning("Unknown potion effect: " + effectName);
             return false;

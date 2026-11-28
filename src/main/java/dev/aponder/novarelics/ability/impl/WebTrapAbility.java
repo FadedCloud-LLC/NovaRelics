@@ -33,21 +33,16 @@ public class WebTrapAbility extends Ability {
                 e -> e instanceof LivingEntity && (includePlayer || !e.equals(player)))) {
 
             Location feet = e.getLocation().getBlock().getLocation();
-            if (feet.getBlock().getType().isAir()) {
-                feet.getBlock().setType(Material.COBWEB);
+            // NR-004: only place where the player could build (protection plugins can deny it)
+            if (feet.getBlock().getType().isAir()
+                    && dev.aponder.novarelics.util.BlockActions.placeAsPlayer(player, feet.getBlock(), Material.COBWEB)) {
                 placed.add(feet);
             }
         }
 
-        if (!placed.isEmpty()) {
-            plugin.getServer().getScheduler().runTaskLater(plugin, () ->
-                    placed.forEach(loc -> {
-                        if (loc.getBlock().getType() == Material.COBWEB) {
-                            loc.getBlock().setType(Material.AIR);
-                        }
-                    }),
-                    durationSeconds * 20L);
-        }
+        // NR-020: tracked so the cobwebs are removed on expiry and on plugin disable
+        long ticks = Math.max(1, durationSeconds) * 20L;
+        placed.forEach(loc -> plugin.getTemporaryEffects().expireWeb(loc, ticks));
 
         return !placed.isEmpty();
     }

@@ -19,7 +19,9 @@ public class ActionBarAbility extends Ability {
         String resolved = message
                 .replace("%player%", context.getPlayer().getName())
                 .replace("%relic%", context.getRelic().getDisplayName());
-        context.getPlayer().sendActionBar(MiniMsg.toLegacy(resolved));
+        // Spigot chat API: available on Spigot and Paper (Player#sendActionBar(String) is Paper-only, NR-003)
+        context.getPlayer().spigot().sendMessage(net.md_5.bungee.api.ChatMessageType.ACTION_BAR,
+                net.md_5.bungee.api.chat.TextComponent.fromLegacyText(MiniMsg.toLegacy(resolved)));
         return true;
     }
 

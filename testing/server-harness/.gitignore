@@ -1,0 +1,4 @@
+.cache/
+work/
+bot/node_modules/
+plugin/target/

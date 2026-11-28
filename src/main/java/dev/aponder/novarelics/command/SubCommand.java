@@ -9,6 +9,6 @@ public interface SubCommand {
     String getPermission();
     String getUsage();
     String getDescription();
-    boolean execute(CommandSender sender, String[] args);
+    void execute(CommandSender sender, String[] args);
     List<String> tabComplete(CommandSender sender, String[] args);
 }

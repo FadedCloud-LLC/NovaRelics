@@ -20,13 +20,8 @@ import org.bstats.charts.SimplePie;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.util.Set;
-
-public final class NovaRelics extends JavaPlugin {
-
-    private static final Set<String> SUPPORTED_VERSIONS = Set.of(
-            "1.18.2", "1.19.4", "1.20.6", "1.21.11", "26.1.2"
-    );
+// Not final: MockBukkit 4 loads plugins through a generated subclass (test-only requirement).
+public class NovaRelics extends JavaPlugin {
 
     private static NovaRelics instance;
 
@@ -43,25 +38,35 @@ public final class NovaRelics extends JavaPlugin {
     private GuiManager guiManager;
     private ChatInputManager chatInputManager;
     private RecipeManager recipeManager;
+    private dev.aponder.novarelics.relic.KeptItems keptItems;
+    private dev.aponder.novarelics.ability.TemporaryEffects temporaryEffects;
 
-    private boolean isVersionSupported() {
-        String bukkit = Bukkit.getBukkitVersion();
-        for (String v : SUPPORTED_VERSIONS) {
-            if (bukkit.startsWith(v + "-")) return true;
+    /**
+     * True for servers older than the supported floor (1.20). Used only for a warning: the
+     * plugin no longer refuses to start based on a version list (NR-002); API differences are
+     * handled at runtime (see util.Compat).
+     */
+    static boolean isBelowSupportedFloor(String bukkitVersion) {
+        String v = bukkitVersion.split("-")[0];
+        String[] parts = v.split("[.]");
+        try {
+            int major = Integer.parseInt(parts[0]);
+            int minor = parts.length > 1 ? Integer.parseInt(parts[1]) : 0;
+            return major == 1 && minor < 20;
+        } catch (NumberFormatException e) {
+            return false;
         }
-        return false;
     }
 
     @Override
     public void onEnable() {
         instance = this;
 
-        if (!isVersionSupported()) {
-            String version = Bukkit.getBukkitVersion().split("-")[0];
-            console("<gradient:#AA55FF:#55FFFF><bold>NovaRelics</bold></gradient> <red>Unsupported server version: " + version);
-            console("<gradient:#AA55FF:#55FFFF><bold>NovaRelics</bold></gradient> <red>Supported: 1.18.2, 1.19.4, 1.20.6, 1.21.11, 26.1.2");
-            getServer().getPluginManager().disablePlugin(this);
-            return;
+        String serverVersion = Bukkit.getBukkitVersion();
+        getLogger().info("Running on " + getServer().getName() + " " + serverVersion);
+        if (isBelowSupportedFloor(serverVersion)) {
+            getLogger().warning("Minecraft " + serverVersion.split("-")[0]
+                    + " is older than the supported range (1.20+). Continuing, but this version is untested.");
         }
 
         long start = System.currentTimeMillis();
@@ -72,7 +77,12 @@ public final class NovaRelics extends JavaPlugin {
 
         // 2. Storage
         storageManager = new StorageManager(this);
-        storageManager.connect();
+        if (!storageManager.connect()) {
+            getLogger().severe("No storage backend could be started; disabling NovaRelics. "
+                    + "Check storage settings in config.yml and file permissions on data.db.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
 
         // 3. Hooks (before item building so texture hooks are ready)
         hookManager = new HookManager(this);
@@ -81,6 +91,8 @@ public final class NovaRelics extends JavaPlugin {
         // 4. Core systems
         rarityManager = new RarityManager(this);
         abilityRegistry = new AbilityRegistry(this);
+        temporaryEffects = new dev.aponder.novarelics.ability.TemporaryEffects(this);
+        getServer().getPluginManager().registerEvents(temporaryEffects, this);
         cooldownManager = new CooldownManager(this);
         textureManager = new TextureManager(this);
 
@@ -91,6 +103,8 @@ public final class NovaRelics extends JavaPlugin {
         // 6. Triggers (registers event listeners)
         triggerManager = new TriggerManager(this);
         triggerManager.register();
+        keptItems = new dev.aponder.novarelics.relic.KeptItems(this);
+        getServer().getPluginManager().registerEvents(keptItems, this);
 
         // 7. Aura rendering
         auraManager = new AuraManager(this);
@@ -125,6 +139,8 @@ public final class NovaRelics extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        // NR-020: undo temporary flight/glow/cobwebs before their revert tasks are cancelled
+        if (temporaryEffects != null) temporaryEffects.revertAll();
         if (auraManager != null) auraManager.stop();
         if (recipeManager != null) recipeManager.unregister();
         if (storageManager != null) storageManager.disconnect();
@@ -146,7 +162,7 @@ public final class NovaRelics extends JavaPlugin {
     }
 
     private void console(String miniMessage) {
-        Bukkit.getConsoleSender().sendMessage(MiniMsg.parse(miniMessage));
+        MiniMsg.send(Bukkit.getConsoleSender(), miniMessage);
     }
 
     public static NovaRelics getInstance() { return instance; }
@@ -164,4 +180,6 @@ public final class NovaRelics extends JavaPlugin {
     public GuiManager getGuiManager() { return guiManager; }
     public ChatInputManager getChatInputManager() { return chatInputManager; }
     public RecipeManager getRecipeManager() { return recipeManager; }
+    public dev.aponder.novarelics.relic.KeptItems getKeptItems() { return keptItems; }
+    public dev.aponder.novarelics.ability.TemporaryEffects getTemporaryEffects() { return temporaryEffects; }
 }

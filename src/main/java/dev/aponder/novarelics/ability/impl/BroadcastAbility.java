@@ -5,7 +5,6 @@ import dev.aponder.novarelics.ability.Ability;
 import dev.aponder.novarelics.ability.AbilityConfig;
 import dev.aponder.novarelics.ability.AbilityContext;
 import dev.aponder.novarelics.util.MiniMsg;
-import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
 
 public class BroadcastAbility extends Ability {
@@ -21,9 +20,10 @@ public class BroadcastAbility extends Ability {
                 .replace("{player}", player.getName())
                 .replace("{relic}", context.getRelic().getId());
 
-        Component component = MiniMsg.parse(message);
+        // Legacy-serialised text works on Spigot and Paper (NR-003); Component overloads are Paper-only.
+        net.kyori.adventure.text.Component component = MiniMsg.parse(message);
         for (Player p : plugin.getServer().getOnlinePlayers()) {
-            p.sendMessage(component);
+            MiniMsg.send(p, component);
         }
         return true;
     }

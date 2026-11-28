@@ -1,0 +1,137 @@
+name: Nightly compatibility
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  api-matrix:
+    name: Static API link check (all Spigot + Paper APIs 1.20 → 26.3)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - run: mvn -B -ntp package -DskipTests
+      - name: Check production bytecode against every API jar (must be clean; NR-003 / NR-016 are fixed)
+        run: mvn -B -ntp -f testing/pom.xml test -Papi-matrix -Dtest=ApiCompatibilityTest -Djacoco.skip=true
+      - name: Summary
+        if: always()
+        run: |
+          echo "| API | Problems |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          for f in $(ls testing/target/api-compat/*.txt | sort -V); do
+            echo "| $(basename "$f" .txt) | $(grep -m1 '^Problems:' "$f" | awk '{print $2}') |" >> "$GITHUB_STEP_SUMMARY"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: api-compat-reports
+          path: testing/target/api-compat
+
+  full-suite:
+    name: Full MockBukkit suite ${{ matrix.profile }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { profile: mb-1.21, jdk: '21' }
+          - { profile: mb-26.3, jdk: '25' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.jdk }}
+          cache: maven
+      - run: mvn -B -ntp package -DskipTests
+      - name: All tests (must pass)
+        run: mvn -B -ntp -f testing/pom.xml verify -P${{ matrix.profile }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-suite-${{ matrix.profile }}
+          path: |
+            testing/target/surefire-reports
+            testing/target/site/jacoco
+
+  mutation:
+    name: Mutation testing (PIT, core packages)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - run: mvn -B -ntp package -DskipTests
+      - name: PIT (report only; the score is tracked in docs/audit/TEST_COVERAGE_REPORT.md)
+        run: mvn -B -ntp -f testing/pom.xml -Ppit test-compile org.pitest:pitest-maven:mutationCoverage
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pit-report
+          path: testing/target/pit-reports
+
+  # Real servers. The project owner accepted the Minecraft EULA for these disposable test servers
+  # (2026-11-28); the runner writes eula.txt only inside its throwaway work directory.
+  real-server:
+    name: Real ${{ matrix.platform }} servers
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: paper, versions: all }
+          - { platform: spigot, versions: '1.20.1,1.20.6,1.21.11,26.3' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            17
+            25
+            21
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/cache@v4
+        with:
+          path: testing/server-harness/.cache
+          key: server-jars-${{ matrix.platform }}-${{ hashFiles('testing/server-harness/run_matrix.py') }}
+          restore-keys: server-jars-${{ matrix.platform }}-
+      - run: mvn -B -ntp package -DskipTests
+      - run: mvn -B -ntp -f testing/server-harness/plugin/pom.xml package
+      - run: npm ci --no-audit --no-fund
+        working-directory: testing/server-harness/bot
+      - name: Run the matrix (must pass)
+        run: python3 testing/server-harness/run_matrix.py --platform ${{ matrix.platform }} --versions ${{ matrix.versions }}
+      - name: Summary
+        if: always()
+        run: |
+          python3 - >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json, pathlib
+          f = pathlib.Path("docs/audit/test-results/real-server/matrix-${{ matrix.platform }}.json")
+          d = json.loads(f.read_text()) if f.exists() else {}
+          print("| Server | Status | Java | Failed | Skipped |")
+          print("|---|---|---|---|---|")
+          for k, v in d.items():
+              print(f"| {k} | {v['status']} | {v.get('java')} | {', '.join(v.get('failed', []))} | {', '.join(v.get('skipped', []))} |")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-server-${{ matrix.platform }}
+          path: docs/audit/test-results/real-server

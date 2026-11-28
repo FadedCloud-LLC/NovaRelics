@@ -14,22 +14,15 @@ public class CureAbility extends Ability {
 
     private static final Set<PotionEffectType> NEGATIVE = buildNegativeSet();
 
-    @SuppressWarnings("deprecation")
+    /** Resolved by Minecraft key so the class links on every version (NR-016). */
     private static Set<PotionEffectType> buildNegativeSet() {
         java.util.HashSet<PotionEffectType> set = new java.util.HashSet<>();
-        set.add(PotionEffectType.BLINDNESS);
-        set.add(PotionEffectType.CONFUSION);    // NAUSEA in 1.20+
-        set.add(PotionEffectType.HARM);         // INSTANT_DAMAGE in 1.20+
-        set.add(PotionEffectType.HUNGER);
-        set.add(PotionEffectType.LEVITATION);
-        set.add(PotionEffectType.SLOW_DIGGING); // MINING_FATIGUE in 1.20+
-        set.add(PotionEffectType.POISON);
-        set.add(PotionEffectType.SLOW);         // SLOWNESS in 1.20+
-        set.add(PotionEffectType.UNLUCK);
-        set.add(PotionEffectType.WEAKNESS);
-        set.add(PotionEffectType.WITHER);
-        PotionEffectType darkness = PotionEffectType.getByName("DARKNESS");
-        if (darkness != null) set.add(darkness);
+        for (String key : new String[]{"blindness", "nausea", "instant_damage", "hunger", "levitation",
+                "mining_fatigue", "poison", "slowness", "unluck", "weakness", "wither", "darkness",
+                "bad_omen", "infested", "oozing", "weaving", "wind_charged"}) {
+            PotionEffectType type = dev.aponder.novarelics.util.Compat.potionEffect(key);
+            if (type != null) set.add(type); // effects added in later versions are simply absent
+        }
         return java.util.Collections.unmodifiableSet(set);
     }
 

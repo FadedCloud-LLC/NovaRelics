@@ -34,7 +34,7 @@ public class LightningAuraRenderer implements AuraRenderer {
             try {
                 ParticleUtil.spawnForNearby(loc, Particle.ELECTRIC_SPARK, 1, 0, 0, 0, 0, renderDist);
             } catch (Exception e) {
-                ParticleUtil.spawnForNearby(loc, Particle.CRIT_MAGIC, 1, 0, 0, 0, 0.1, renderDist);
+                ParticleUtil.spawnForNearby(loc, ParticleUtil.ENCHANTED_HIT_PARTICLE, 1, 0, 0, 0, 0.1, renderDist);
             }
         }
     }
