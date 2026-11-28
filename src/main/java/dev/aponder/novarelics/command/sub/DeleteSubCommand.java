@@ -21,21 +21,20 @@ public class DeleteSubCommand implements SubCommand {
     @Override public String getDescription() { return "Permanently deletes a relic."; }
 
     @Override
-    public boolean execute(CommandSender sender, String[] args) {
+    public void execute(CommandSender sender, String[] args) {
         if (args.length < 1) {
             MiniMsg.send(sender, MiniMsg.parse("<red>Usage: " + getUsage()));
-            return true;
+            return;
         }
         String id = args[0].toLowerCase();
         if (plugin.getRelicManager().getRelic(id) == null) {
             MiniMsg.send(sender, MiniMsg.parse(
                     plugin.getConfigManager().getMessage("unknown-relic", "<relic>", id)));
-            return true;
+            return;
         }
         plugin.getRelicManager().delete(id);
         MiniMsg.send(sender, MiniMsg.parse(
                 plugin.getConfigManager().getMessage("editor-deleted", "<id>", id)));
-        return true;
     }
 
     @Override

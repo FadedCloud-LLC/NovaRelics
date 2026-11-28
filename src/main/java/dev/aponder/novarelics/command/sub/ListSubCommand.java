@@ -22,12 +22,12 @@ public class ListSubCommand implements SubCommand {
     @Override public String getDescription() { return "Lists all loaded relics."; }
 
     @Override
-    public boolean execute(CommandSender sender, String[] args) {
+    public void execute(CommandSender sender, String[] args) {
         Collection<RelicDefinition> relics = plugin.getRelicManager().getAllRelics();
         if (relics.isEmpty()) {
             MiniMsg.send(sender, MiniMsg.parse(
                     plugin.getConfigManager().getMessage("relic-list-empty")));
-            return true;
+            return;
         }
 
         MiniMsg.send(sender, MiniMsg.parse(
@@ -39,7 +39,6 @@ public class ListSubCommand implements SubCommand {
                             "<id>", relic.getId(),
                             "<name>", relic.getDisplayName())));
         }
-        return true;
     }
 
     @Override

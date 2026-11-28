@@ -666,6 +666,20 @@
       "foundIn": "phase5: first CI run of MySqlLiveContractTest against mysql:8.4",
       "regressionTest": "MySqlLiveContractTest (CI), MySqlDialectContractTest.ddlHasNoDefaultOnTextColumns (local)",
       "note": "H2 in MySQL mode accepts the statement, which is why only the live test caught it. Pre-existing since the original code."
+    },
+    {
+      "id": "NR-051",
+      "severity": "Low",
+      "category": "correctness",
+      "summary": "/nr info printed the literal <rarity_color> tag: the placeholder in relic-info-rarity was never filled",
+      "files": [
+        "command/sub/InfoSubCommand.java"
+      ],
+      "status": "confirmed-test",
+      "resolution": "fixed",
+      "fixedIn": "phase5 (PR #4)",
+      "foundIn": "phase5: mutation-testing follow-up (asserting command message text)",
+      "regressionTest": "CommandMessageTest.infoRarityColourIsFilledIn"
     }
   ],
   "phase0": {

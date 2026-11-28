@@ -21,7 +21,7 @@ NovaRelics is small, readable and well structured: a registry of 50 stateless ab
 ## Phase 5 complete (2026-11-18): coverage and mutation targets met
 - **Coverage:** 96.44 % lines / 85.06 % branches on MockBukkit 1.21 and 26.3 (targets 90 / 85 %). The JaCoCo check now fails the build.
 - **Tests:** 615 run; 609 pass; 6 skipped locally. The skipped tests are the live-MySQL contract, which runs in CI against a MySQL container.
-- **Mutation testing (PIT):** 78 % killed (target 70 %); `command.sub` is at 67 %.
+- **Mutation testing (PIT):** 81 % killed (target 70 %); every package is above 70 %.
 - **13 more defects found and fixed:** NR-037 … NR-049. The most important:
   - temporary glow could become permanent (NR-040);
   - flight and glow were not reverted on logout (NR-041);

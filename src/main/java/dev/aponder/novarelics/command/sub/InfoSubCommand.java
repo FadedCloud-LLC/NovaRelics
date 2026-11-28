@@ -22,18 +22,23 @@ public class InfoSubCommand implements SubCommand {
     @Override public String getUsage() { return "/nr info <relicId>"; }
     @Override public String getDescription() { return "Shows detailed info about a relic."; }
 
+    private String rarityColor(String rarityId) {
+        var rarity = plugin.getRarityManager().getRarity(rarityId);
+        return rarity != null && rarity.getColor() != null ? rarity.getColor() : "<white>";
+    }
+
     @Override
-    public boolean execute(CommandSender sender, String[] args) {
+    public void execute(CommandSender sender, String[] args) {
         if (args.length < 1) {
             MiniMsg.send(sender, MiniMsg.parse("<red>Usage: " + getUsage()));
-            return true;
+            return;
         }
 
         RelicDefinition relic = plugin.getRelicManager().getRelic(args[0]);
         if (relic == null) {
             MiniMsg.send(sender, MiniMsg.parse(
                     plugin.getConfigManager().getMessage("unknown-relic", "<relic>", args[0])));
-            return true;
+            return;
         }
 
         String triggers = relic.getTriggers().keySet().stream()
@@ -48,6 +53,7 @@ public class InfoSubCommand implements SubCommand {
                         "<name>", relic.getDisplayName())));
         MiniMsg.send(sender, MiniMsg.parse(
                 plugin.getConfigManager().getMessage("relic-info-rarity",
+                        "<rarity_color>", rarityColor(relic.getRarity()),   // NR-051: was printed literally
                         "<rarity>", relic.getRarity())));
         MiniMsg.send(sender, MiniMsg.parse(
                 plugin.getConfigManager().getMessage("relic-info-trigger",
@@ -55,7 +61,6 @@ public class InfoSubCommand implements SubCommand {
         MiniMsg.send(sender, MiniMsg.parse(
                 plugin.getConfigManager().getMessage("relic-info-cooldown",
                         "<cooldown>", String.valueOf(relic.getCooldownSeconds()))));
-        return true;
     }
 
     @Override
