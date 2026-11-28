@@ -17,8 +17,8 @@ public class TakeMoneyAbility extends Ability {
         double amount = config.getDouble("amount", 100.0);
         double balance = plugin.getHookManager().getVaultHook().getBalance(context.getPlayer());
         if (balance < amount) return false;
-        plugin.getHookManager().getVaultHook().withdraw(context.getPlayer(), amount);
-        return true;
+        // NR-042: the economy can refuse the withdrawal (frozen account, plugin rule); only succeed if it paid
+        return plugin.getHookManager().getVaultHook().withdraw(context.getPlayer(), amount);
     }
 
     @Override

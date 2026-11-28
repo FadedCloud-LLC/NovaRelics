@@ -11,10 +11,77 @@ Measured 2026-11-12 with JaCoCo 0.8.16 over the production classes. All 191 test
 | Method coverage | 71.0 % | — | — |
 | Command permission paths | 8 protected + 3 public sub-commands, inherited admin permission, runtime revocation | 100 % | ✅ |
 | Confirmed-defect regression tests | 25 findings reproduced by 74 tests (see MOCKBUKKIT_TEST_RESULTS.md) | 100 % of fixed findings | ✅ for every finding testable in MockBukkit |
-| Mutation score (PIT) | not run yet | ≥ 70 % core | ⏳ planned after Phase 1 |
+| Mutation score (PIT) | **78 %** (Phase 5) | ≥ 70 % core | ✅ (command.sub 67 %) |
 | Supported versions verified on real servers | 0 / 45 | 100 % | ❌ BLOCKED (EULA) |
 
 The JaCoCo check is configured at 90 / 85 % but reports a warning rather than failing the build (`jacoco.haltOnFailure=false`). The threshold will be enforced once Phase 1 adds the remaining tests. It is not hidden: CI logs `Rule violated … lines covered ratio is 0.59`.
+
+## Latest (Phase 5, 2026-11-18): targets met
+Measured with JaCoCo 0.8.16 over all production classes. The numbers are identical on both generations:
+
+| Metric | MockBukkit 1.21 / JDK 21 | MockBukkit 26.3 / JDK 25 | Target |
+|---|---|---|---|
+| Tests | 615 run: 609 pass, 0 fail, **6 skipped** | 615 run: 609 pass, 0 fail, **6 skipped** | — |
+| Line coverage | **96.44 %** | **96.44 %** | ≥ 90 % ✅ |
+| Branch coverage | **85.06 %** | **85.06 %** | ≥ 85 % ✅ |
+| Method coverage | 95.69 % | 95.69 % | — |
+
+- **The 6 skipped tests** are `MySqlLiveContractTest`. They need a real MySQL server (`NR_MYSQL_HOST`) and run in CI against a `mysql:8.4` service container. The CI job fails if they are skipped there. Locally the same contract runs against SQLite and, for the MySQL-dialect SQL, against H2 in MySQL mode. That H2 run is not proof of MySQL behaviour.
+- **The JaCoCo check now fails the build** below 90 % lines / 85 % branches (`jacoco.haltOnFailure=true`). The branch margin is small (85.06 %), so a change that adds untested branches will fail CI until it is tested.
+- **Item-plugin hooks** (ItemsAdder, Oraxen, Nexo, HeadDatabase) are tested through stand-ins for their API classes, kept in test sources only. This checks NovaRelics' reflection contract, not the real plugins.
+
+### Per package (1.21)
+| Package | Lines | Branches |
+|---|---|---|
+| hook | 85.3 % | 78.7 % |
+| rarity | 86.1 % | 75.0 % |
+| command.sub | 91.7 % | 81.4 % |
+| ability | 93.6 % | 80.0 % |
+| texture | 96.3 % | 91.1 % |
+| relic | 96.4 % | 82.5 % |
+| (root) `NovaRelics` | 96.5 % | 72.2 % |
+| storage | 97.3 % | 77.4 % |
+| util | 97.3 % | 87.8 % |
+| ability.impl | 97.4 % | 83.7 % |
+| recipe | 97.5 % | 85.3 % |
+| gui | 98.0 % | 91.2 % |
+| config | 98.7 % | 79.4 % |
+| aura | 98.9 % | 86.7 % |
+| trigger.impl | 99.0 % | 86.9 % |
+| aura.impl | 99.1 % | 100.0 % |
+| trigger | 100.0 % | 91.7 % |
+| command | 100.0 % | 100.0 % |
+| cooldown | 100.0 % | 90.5 % |
+
+Source data: [`test-results/jacoco-mockbukkit-1.21.csv`](test-results/jacoco-mockbukkit-1.21.csv), [`test-results/jacoco-mockbukkit-26.3.csv`](test-results/jacoco-mockbukkit-26.3.csv), [`test-results/mockbukkit-1.21.json`](test-results/mockbukkit-1.21.json).
+
+### Mutation testing (PIT 1.30.1, MockBukkit 1.21 / JDK 21, 2026-11-18)
+**78 % of mutations killed** (1,335 of 1,719; test strength 81 % excluding the 63 uncovered mutations). Target ≥ 70 % for core code ✅. Run time: 34 minutes on 4 threads.
+
+Scope: ability (TemporaryEffects, AbilityRegistry), ability.impl, command, command.sub, cooldown, relic, storage, trigger, util. GUI layout, aura renderers and the reflection hooks are out of scope.
+
+| Package | Mutations | Killed | Score | Survived | No coverage |
+|---|---|---|---|---|---|
+| ability | 122 | 105 | 86 % | 14 | 3 |
+| ability.impl | 537 | 416 | 77 % | 96 | 25 |
+| command | 33 | 28 | 85 % | 5 | 0 |
+| command.sub | 222 | 148 | **67 %** | 57 | 17 |
+| cooldown | 63 | 49 | 78 % | 13 | 1 |
+| relic | 244 | 180 | 74 % | 57 | 7 |
+| storage | 165 | 125 | 76 % | 38 | 2 |
+| storage.model | 7 | 6 | 86 % | 1 | 0 |
+| trigger | 46 | 38 | 83 % | 8 | 0 |
+| trigger.impl | 153 | 137 | 90 % | 15 | 1 |
+| util | 127 | 103 | 81 % | 17 | 7 |
+
+- **Weakest areas:**
+  - `command.sub` (67 %, below the 70 % target): most survivors are message-only branches, where tests check that a message was sent but not its exact text.
+  - Boolean-return mutants (55 % killed overall): many abilities' `true`/`false` results are not asserted by callers.
+  - Both are good next targets.
+- **PIT reported "221 tests examined".** The JUnit 5 plugin counts test classes and parameterised containers, not individual test cases, so this does not mean tests were skipped.
+- Source data: [`test-results/pit/mutations-1.21.csv`](test-results/pit/mutations-1.21.csv). The nightly workflow re-runs PIT and uploads the HTML report.
+
+Writing these tests found 13 more defects (NR-037 … NR-049). Each is fixed and has a regression test; see `findings.json`.
 
 ## Latest (Phase 4, 2026-11-18)
 | Metric | Value | Target |

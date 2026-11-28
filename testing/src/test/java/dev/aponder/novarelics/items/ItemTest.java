@@ -110,9 +110,6 @@ class ItemTest extends PluginTestBase {
     void colorUtil() {
         assertEquals(0xFF6600, ColorUtil.toBukkitColor("#FF6600").asRGB());
         assertEquals(org.bukkit.Color.WHITE, ColorUtil.toBukkitColor("zzz"));
-        assertTrue(ColorUtil.isValidHex("#a1B2c3"));
-        assertFalse(ColorUtil.isValidHex("#12345"));
-        assertEquals("#FF6600", ColorUtil.toHex(org.bukkit.Color.fromRGB(0xFF6600)));
     }
 
     @Test

@@ -1,4 +1,4 @@
 API surface: paper-api-26.1.2
-Referenced platform symbols: 1525
+Referenced platform symbols: 1544
 Problems: 0
 

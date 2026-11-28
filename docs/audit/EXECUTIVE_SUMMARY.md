@@ -18,6 +18,18 @@ NovaRelics is small, readable and well structured: a registry of 50 stateless ab
 - **Two silent data-quality failures.** Saving a relic from the editor or export erases its aura, enchantments and flags. Every hex/gradient colour is reduced to the 16 legacy colours (reproduced by execution).
 - **No tests or CI exist.** Coverage is 0 %.
 
+## Phase 5 complete (2026-11-18): coverage and mutation targets met
+- **Coverage:** 96.44 % lines / 85.06 % branches on MockBukkit 1.21 and 26.3 (targets 90 / 85 %). The JaCoCo check now fails the build.
+- **Tests:** 615 run; 609 pass; 6 skipped locally. The skipped tests are the live-MySQL contract, which runs in CI against a MySQL container.
+- **Mutation testing (PIT):** 78 % killed (target 70 %); `command.sub` is at 67 %.
+- **13 more defects found and fixed:** NR-037 … NR-049. The most important:
+  - temporary glow could become permanent (NR-040);
+  - flight and glow were not reverted on logout (NR-041);
+  - `TAKE_MONEY` succeeded unpaid (NR-042);
+  - explosions were not attributed to the player for protection plugins (NR-038);
+  - one malformed enchantment name dropped a whole relic (NR-049).
+- **Still the release gate:** no version has run on a real Spigot or Paper server, pending EULA confirmation.
+
 ## Phase 4 complete (2026-11-18): every audit finding resolved in code
 - **All 36 findings are resolved in code:**
   - **33 fixed**, of which **4 still need real-server confirmation** (NR-006, NR-007, NR-015, NR-023);

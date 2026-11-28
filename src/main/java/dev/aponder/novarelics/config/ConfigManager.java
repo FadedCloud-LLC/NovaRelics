@@ -5,7 +5,6 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 
 import java.io.File;
-import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -136,15 +135,6 @@ public class ConfigManager {
                     plugin.saveResource(path, false);
                 }
             }
-        }
-    }
-
-    public void save(String name, FileConfiguration cfg) {
-        File file = new File(plugin.getDataFolder(), name);
-        try {
-            cfg.save(file);
-        } catch (IOException e) {
-            plugin.getLogger().severe("Could not save " + name + ": " + e.getMessage());
         }
     }
 

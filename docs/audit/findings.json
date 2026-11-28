@@ -82,7 +82,7 @@
       ],
       "status": "needs-real-server",
       "resolution": "fixed-pending-real-server-confirmation",
-      "fixedIn": "phase3 (uncommitted, on phase2-compatibility working tree)"
+      "fixedIn": "phase3 (commit ceeb200)"
     },
     {
       "id": "NR-007",
@@ -147,7 +147,7 @@
       ],
       "status": "confirmed-static",
       "resolution": "fixed",
-      "fixedIn": "phase3 (uncommitted, on phase2-compatibility working tree)"
+      "fixedIn": "phase3 (commit ceeb200)"
     },
     {
       "id": "NR-012",
@@ -173,7 +173,7 @@
       ],
       "status": "confirmed-static",
       "resolution": "fixed",
-      "fixedIn": "phase3 (uncommitted, on phase2-compatibility working tree)"
+      "fixedIn": "phase3 (commit ceeb200)"
     },
     {
       "id": "NR-014",
@@ -185,7 +185,7 @@
       ],
       "status": "confirmed-static",
       "resolution": "fixed",
-      "fixedIn": "phase3 (uncommitted, on phase2-compatibility working tree)"
+      "fixedIn": "phase3 (commit ceeb200)"
     },
     {
       "id": "NR-015",
@@ -203,7 +203,7 @@
       "id": "NR-016",
       "severity": "Medium",
       "category": "compatibility",
-      "summary": "Renamed constants and string lookups depend on server bytecode rewriting / version \u2014 plugin cannot enable under MockBukkit (NoSuchFieldError PotionEffectType.CONFUSION); 6 missing symbols from 1.20.5, 8 from 1.21.3",
+      "summary": "Renamed constants and string lookups depend on server bytecode rewriting / version — plugin cannot enable under MockBukkit (NoSuchFieldError PotionEffectType.CONFUSION); 6 missing symbols from 1.20.5, 8 from 1.21.3",
       "files": [
         "ability/impl/CureAbility.java",
         "aura/impl/*",
@@ -225,7 +225,7 @@
       ],
       "status": "confirmed-executed",
       "resolution": "fixed",
-      "fixedIn": "phase3 (uncommitted, on phase2-compatibility working tree)"
+      "fixedIn": "phase3 (commit ceeb200)"
     },
     {
       "id": "NR-018",
@@ -237,7 +237,7 @@
       ],
       "status": "confirmed-executed",
       "resolution": "fixed",
-      "fixedIn": "phase3 (uncommitted, on phase2-compatibility working tree)"
+      "fixedIn": "phase3 (commit ceeb200)"
     },
     {
       "id": "NR-019",
@@ -249,7 +249,7 @@
       ],
       "status": "confirmed-executed",
       "resolution": "fixed",
-      "fixedIn": "phase3 (uncommitted, on phase2-compatibility working tree)"
+      "fixedIn": "phase3 (commit ceeb200)"
     },
     {
       "id": "NR-020",
@@ -263,7 +263,7 @@
       ],
       "status": "confirmed-executed",
       "resolution": "fixed",
-      "fixedIn": "phase3 (uncommitted, on phase2-compatibility working tree)"
+      "fixedIn": "phase3 (commit ceeb200)"
     },
     {
       "id": "NR-021",
@@ -278,7 +278,7 @@
       ],
       "status": "confirmed-static",
       "resolution": "partially-fixed (charges and rarity effects moved to FEATURE_OPPORTUNITIES)",
-      "fixedIn": "phase4 (uncommitted, phase2-compatibility working tree)"
+      "fixedIn": "phase4 (commit ceeb200)"
     },
     {
       "id": "NR-022",
@@ -291,7 +291,7 @@
       ],
       "status": "confirmed-executed",
       "resolution": "fixed",
-      "fixedIn": "phase3 (uncommitted, on phase2-compatibility working tree)"
+      "fixedIn": "phase3 (commit ceeb200)"
     },
     {
       "id": "NR-023",
@@ -303,7 +303,7 @@
       ],
       "status": "confirmed-jar-listing",
       "resolution": "fixed-pending-real-server-confirmation",
-      "fixedIn": "phase4 (uncommitted, phase2-compatibility working tree)"
+      "fixedIn": "phase4 (commit ceeb200)"
     },
     {
       "id": "NR-024",
@@ -315,7 +315,7 @@
       ],
       "status": "confirmed-executed",
       "resolution": "fixed",
-      "fixedIn": "phase3 (uncommitted, on phase2-compatibility working tree)"
+      "fixedIn": "phase3 (commit ceeb200)"
     },
     {
       "id": "NR-036",
@@ -339,7 +339,7 @@
       ],
       "status": "confirmed-static",
       "resolution": "fixed",
-      "fixedIn": "phase4 (uncommitted, phase2-compatibility working tree)"
+      "fixedIn": "phase4 (commit ceeb200)"
     },
     {
       "id": "NR-026",
@@ -352,7 +352,7 @@
       ],
       "status": "confirmed-executed",
       "resolution": "fixed",
-      "fixedIn": "phase4 (uncommitted, phase2-compatibility working tree)"
+      "fixedIn": "phase4 (commit ceeb200)"
     },
     {
       "id": "NR-027",
@@ -364,7 +364,7 @@
       ],
       "status": "confirmed-executed",
       "resolution": "fixed",
-      "fixedIn": "phase4 (uncommitted, phase2-compatibility working tree)"
+      "fixedIn": "phase4 (commit ceeb200)"
     },
     {
       "id": "NR-028",
@@ -376,7 +376,7 @@
       ],
       "status": "confirmed-executed",
       "resolution": "fixed",
-      "fixedIn": "phase4 (uncommitted, phase2-compatibility working tree)"
+      "fixedIn": "phase4 (commit ceeb200)"
     },
     {
       "id": "NR-029",
@@ -390,7 +390,7 @@
       ],
       "status": "confirmed-executed",
       "resolution": "fixed",
-      "fixedIn": "phase4 (uncommitted, phase2-compatibility working tree)"
+      "fixedIn": "phase4 (commit ceeb200)"
     },
     {
       "id": "NR-030",
@@ -403,7 +403,7 @@
       ],
       "status": "confirmed-executed",
       "resolution": "fixed",
-      "fixedIn": "phase3 (uncommitted, on phase2-compatibility working tree)"
+      "fixedIn": "phase3 (commit ceeb200)"
     },
     {
       "id": "NR-031",
@@ -416,7 +416,7 @@
       ],
       "status": "confirmed-executed",
       "resolution": "fixed",
-      "fixedIn": "phase3 (uncommitted, on phase2-compatibility working tree)"
+      "fixedIn": "phase3 (commit ceeb200)"
     },
     {
       "id": "NR-032",
@@ -429,7 +429,7 @@
       ],
       "status": "confirmed-executed",
       "resolution": "fixed",
-      "fixedIn": "phase4 (uncommitted, phase2-compatibility working tree)"
+      "fixedIn": "phase4 (commit ceeb200)"
     },
     {
       "id": "NR-033",
@@ -441,7 +441,7 @@
       ],
       "status": "confirmed-executed",
       "resolution": "fixed",
-      "fixedIn": "phase3 (uncommitted, on phase2-compatibility working tree)"
+      "fixedIn": "phase3 (commit ceeb200)"
     },
     {
       "id": "NR-034",
@@ -453,7 +453,7 @@
       ],
       "status": "confirmed-static",
       "resolution": "wont-fix (Spigot has no replacement; Paper still fires the event)",
-      "fixedIn": "phase4 (uncommitted, phase2-compatibility working tree)"
+      "fixedIn": "phase4 (commit ceeb200)"
     },
     {
       "id": "NR-035",
@@ -465,7 +465,192 @@
       ],
       "status": "confirmed-static",
       "resolution": "no-defect (ResultSets close with their try-with-resources Statement per JDBC)",
-      "fixedIn": "phase4 (uncommitted, phase2-compatibility working tree)"
+      "fixedIn": "phase4 (commit ceeb200)"
+    },
+    {
+      "id": "NR-037",
+      "severity": "Low",
+      "category": "correctness",
+      "summary": "Four aura styles ignore from-color/to-color for DUST_COLOR_TRANSITION",
+      "files": [
+        "aura/impl/{Circle,DoubleSpiral,GroundRing,Pulse}AuraRenderer.java"
+      ],
+      "status": "confirmed-test",
+      "resolution": "fixed",
+      "fixedIn": "phase5",
+      "foundIn": "phase5 (while adding coverage)",
+      "regressionTest": "AuraRendererTest"
+    },
+    {
+      "id": "NR-038",
+      "severity": "Medium",
+      "category": "security",
+      "summary": "EXPLOSION with break-blocks has no source entity, so protection plugins cannot attribute it to the player",
+      "files": [
+        "ability/impl/ExplosionAbility.java"
+      ],
+      "status": "confirmed-test",
+      "resolution": "fixed",
+      "fixedIn": "phase5",
+      "foundIn": "phase5 (while adding coverage)",
+      "regressionTest": "MoreAbilityTest.explosionIsAttributedToThePlayer"
+    },
+    {
+      "id": "NR-039",
+      "severity": "Low",
+      "category": "correctness",
+      "summary": "%novarelics_equipped% returns raw MiniMessage tags",
+      "files": [
+        "hook/NovaRelicsExpansion.java"
+      ],
+      "status": "confirmed-test",
+      "resolution": "fixed",
+      "fixedIn": "phase5",
+      "foundIn": "phase5 (while adding coverage)",
+      "regressionTest": "PlaceholderExpansionTest.equippedAndRarity"
+    },
+    {
+      "id": "NR-040",
+      "severity": "Medium",
+      "category": "correctness",
+      "summary": "Temporary glow becomes permanent when the entity's chunk unloads before the timer (flag is saved with the entity)",
+      "files": [
+        "ability/TemporaryEffects.java"
+      ],
+      "status": "confirmed-test",
+      "resolution": "fixed",
+      "fixedIn": "phase5",
+      "foundIn": "phase5 (while adding coverage)",
+      "regressionTest": "TemporaryEffectsTest.glowClearedOnEntityLoad"
+    },
+    {
+      "id": "NR-041",
+      "severity": "Medium",
+      "category": "correctness",
+      "summary": "Temporary flight and glow are not reverted when the player logs out mid-effect",
+      "files": [
+        "ability/TemporaryEffects.java"
+      ],
+      "status": "confirmed-test",
+      "resolution": "fixed",
+      "fixedIn": "phase5",
+      "foundIn": "phase5 (while adding coverage)",
+      "regressionTest": "TemporaryEffectsTest.flightRevokedOnQuit",
+      "note": "Whether vanilla resets mayfly for survival players on rejoin is not verified on a real server; the fix is correct either way."
+    },
+    {
+      "id": "NR-042",
+      "severity": "Medium",
+      "category": "security",
+      "summary": "TAKE_MONEY succeeds even when the economy refuses the withdrawal",
+      "files": [
+        "ability/impl/TakeMoneyAbility.java"
+      ],
+      "status": "confirmed-test",
+      "resolution": "fixed",
+      "fixedIn": "phase5",
+      "foundIn": "phase5 (while adding coverage)",
+      "regressionTest": "HookIntegrationTest.takeMoneyRefusedByEconomy"
+    },
+    {
+      "id": "NR-043",
+      "severity": "Low",
+      "category": "security",
+      "summary": "Argument tab completion is offered for sub-commands the sender cannot run (relic ids, player names)",
+      "files": [
+        "command/NovaRelicsCommand.java"
+      ],
+      "status": "confirmed-test",
+      "resolution": "fixed",
+      "fixedIn": "phase5",
+      "foundIn": "phase5 (while adding coverage)",
+      "regressionTest": "CommandEdgeTest.argumentCompletionRequiresPermission"
+    },
+    {
+      "id": "NR-044",
+      "severity": "Low",
+      "category": "maintainability",
+      "summary": "aura.max-particles-per-player is documented but never enforced",
+      "files": [
+        "aura/AuraManager.java",
+        "config.yml"
+      ],
+      "status": "confirmed-static",
+      "resolution": "fixed (setting removed; per-style caps documented)",
+      "fixedIn": "phase5",
+      "foundIn": "phase5 (while adding coverage)"
+    },
+    {
+      "id": "NR-045",
+      "severity": "Medium",
+      "category": "correctness",
+      "summary": "Colours outside 000000-FFFFFF throw IllegalArgumentException on every aura frame / firework",
+      "files": [
+        "util/ColorUtil.java"
+      ],
+      "status": "confirmed-test",
+      "resolution": "fixed",
+      "fixedIn": "phase5",
+      "foundIn": "phase5 (while adding coverage)",
+      "regressionTest": "UtilTest.outOfRangeColour"
+    },
+    {
+      "id": "NR-046",
+      "severity": "Low",
+      "category": "correctness",
+      "summary": "isDamageable is true for every item on CraftBukkit (all ItemMeta implement Damageable)",
+      "files": [
+        "util/ItemUtil.java"
+      ],
+      "status": "confirmed-test",
+      "resolution": "fixed",
+      "fixedIn": "phase5",
+      "foundIn": "phase5 (while adding coverage)",
+      "regressionTest": "UtilTest.damageableDetection"
+    },
+    {
+      "id": "NR-047",
+      "severity": "Medium",
+      "category": "compatibility",
+      "summary": "Legacy enchantment names (DURABILITY, DAMAGE_ALL...) depend on the server translating them; not translated under MockBukkit 1.21/26.3",
+      "files": [
+        "relic/RelicLoader.java"
+      ],
+      "status": "confirmed-test",
+      "resolution": "fixed",
+      "fixedIn": "phase5",
+      "foundIn": "phase5 (while adding coverage)",
+      "regressionTest": "RelicEdgeTest.enchantmentsByKeyLegacyNameAndUnknown",
+      "note": "Real-server behaviour of Enchantment.getByName for legacy names is not verified; the plugin no longer depends on it."
+    },
+    {
+      "id": "NR-048",
+      "severity": "Medium",
+      "category": "correctness",
+      "summary": "A relic file with a YAML syntax error loads as an empty relic named after the file",
+      "files": [
+        "relic/RelicLoader.java"
+      ],
+      "status": "confirmed-test",
+      "resolution": "fixed",
+      "fixedIn": "phase5",
+      "foundIn": "phase5 (while adding coverage)",
+      "regressionTest": "RelicEdgeTest.missingIdUsesTheFileNameAndBrokenFilesAreSkipped"
+    },
+    {
+      "id": "NR-049",
+      "severity": "Medium",
+      "category": "correctness",
+      "summary": "An enchantment/effect name with a space throws out of the parser and drops the whole relic",
+      "files": [
+        "relic/RelicLoader.java",
+        "util/Compat.java"
+      ],
+      "status": "confirmed-test",
+      "resolution": "fixed",
+      "fixedIn": "phase5",
+      "foundIn": "phase5 (while adding coverage)",
+      "regressionTest": "RelicEdgeTest.malformedEnchantmentNameDoesNotDropTheRelic"
     }
   ],
   "phase0": {

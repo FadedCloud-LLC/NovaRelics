@@ -79,8 +79,6 @@ public class AuraManager {
 
         List<String> disabledWorlds = plugin.getConfigManager().getMainConfig()
                 .getStringList("performance.aura-disabled-worlds");
-        int maxParticles = plugin.getConfigManager().getMainConfig()
-                .getInt("performance.max-particles-per-player", 80);
         boolean chunkAware = plugin.getConfigManager().getMainConfig()
                 .getBoolean("aura.chunk-aware", true);
 

@@ -41,14 +41,4 @@ public class VaultHook {
         if (!enabled) return false;
         return economy.withdrawPlayer(player, amount).transactionSuccess();
     }
-
-    public boolean has(Player player, double amount) {
-        if (!enabled) return false;
-        return economy.has(player, amount);
-    }
-
-    public String format(double amount) {
-        if (!enabled) return "$" + amount;
-        return economy.format(amount);
-    }
 }

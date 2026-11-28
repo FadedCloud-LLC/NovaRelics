@@ -5,9 +5,7 @@ import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.command.CommandSender;
 
-import java.util.List;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
 public final class MiniMsg {
 
@@ -51,15 +49,6 @@ public final class MiniMsg {
         return MM.deserialize(text);
     }
 
-    public static List<Component> parseList(List<String> lines) {
-        if (lines == null) return List.of();
-        return lines.stream().map(MiniMsg::parse).collect(Collectors.toList());
-    }
-
-    public static String serialize(Component component) {
-        return MM.serialize(component);
-    }
-
     public static String strip(String text) {
         if (text == null) return "";
         return MM.stripTags(text);
@@ -67,19 +56,6 @@ public final class MiniMsg {
 
     public static String toLegacy(String text) {
         return LEGACY_SECTION.serialize(parse(text));
-    }
-
-    public static Component replace(Component component, String key, String value) {
-        return parse(serialize(component).replace(key, value));
-    }
-
-    public static String replace(String template, String... pairs) {
-        if (template == null) return "";
-        String result = template;
-        for (int i = 0; i + 1 < pairs.length; i += 2) {
-            result = result.replace(pairs[i], pairs[i + 1]);
-        }
-        return result;
     }
 
     public static void send(CommandSender sender, Component component) {

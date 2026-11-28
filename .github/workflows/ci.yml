@@ -41,6 +41,24 @@ jobs:
     name: MockBukkit ${{ matrix.generation }} (JDK ${{ matrix.jdk }})
     needs: build
     runs-on: ubuntu-latest
+    # A real MySQL server for MySqlLiveContractTest (skipped when NR_MYSQL_HOST is unset).
+    # Throwaway credentials for this ephemeral container only.
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: ci-only
+          MYSQL_DATABASE: novarelics
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pci-only"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      NR_MYSQL_HOST: 127.0.0.1
+      NR_MYSQL_PORT: '3306'
+      NR_MYSQL_DATABASE: novarelics
+      NR_MYSQL_USER: root
+      NR_MYSQL_PASSWORD: ci-only
     strategy:
       fail-fast: false
       matrix:
@@ -65,13 +83,10 @@ jobs:
       - name: Behaviour tests (must pass)
         run: mvn -B -ntp -f testing/pom.xml verify -P${{ matrix.profile }} -DexcludedGroups=regression
 
-      # Regression tests document confirmed defects (docs/audit/REGRESSION_TEST_PLAN.md).
-      # They are executed and reported on every run; they are expected to fail until each
-      # finding is fixed, after which the tag is removed and they join the gate above.
-      - name: Regression tests for open findings (report only)
-        if: always()
-        continue-on-error: true
-        run: mvn -B -ntp -f testing/pom.xml test -P${{ matrix.profile }} -Dgroups=regression -Djacoco.skip=true
+      - name: Fail if the live MySQL contract test was skipped
+        run: |
+          f=testing/target/surefire-reports/TEST-dev.aponder.novarelics.storage.MySqlLiveContractTest.xml
+          grep -q 'skipped="0"' "$f" || { echo "MySqlLiveContractTest did not run"; exit 1; }
 
       - name: Upload reports
         if: always()

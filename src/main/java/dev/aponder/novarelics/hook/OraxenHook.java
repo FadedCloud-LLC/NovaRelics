@@ -33,14 +33,4 @@ public class OraxenHook {
             return null;
         }
     }
-
-    public boolean isCustomItem(ItemStack item) {
-        if (!enabled || item == null || oraxenItemsClass == null) return false;
-        try {
-            Method getIdByItem = oraxenItemsClass.getMethod("getIdByItem", ItemStack.class);
-            return getIdByItem.invoke(null, item) != null;
-        } catch (Exception e) {
-            return false;
-        }
-    }
 }

@@ -5,7 +5,6 @@ import org.bukkit.inventory.ItemStack;
 
 import java.io.File;
 import java.util.*;
-import java.util.stream.Collectors;
 
 public class RelicManager {
 
@@ -97,18 +96,6 @@ public class RelicManager {
     public Collection<RelicDefinition> getAllRelics() { return relics.values(); }
 
     public List<String> getRelicIds() { return new ArrayList<>(relics.keySet()); }
-
-    public List<RelicDefinition> getRelicsByCategory(String category) {
-        return relics.values().stream()
-                .filter(r -> category.equalsIgnoreCase(r.getCategory()))
-                .collect(Collectors.toList());
-    }
-
-    public List<RelicDefinition> getRelicsByRarity(String rarity) {
-        return relics.values().stream()
-                .filter(r -> rarity.equalsIgnoreCase(r.getRarity()))
-                .collect(Collectors.toList());
-    }
 
     public int getCount() { return relics.size(); }
 

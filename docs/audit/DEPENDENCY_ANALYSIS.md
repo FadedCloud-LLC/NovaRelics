@@ -34,7 +34,17 @@
 - maven-dependency-plugin 3.9.0 (API jars)
 - The plugin's runtime libraries mirrored at test scope: bStats 3.2.1, HikariCP 5.0.1, sqlite-jdbc 3.43.0.0, log4j-core 2.24.3, VaultAPI 1.7.1, LuckPerms API 5.4
 
-No production dependency was changed. jqwik, Testcontainers and PIT are not yet added.
+Phase 0 changed no production dependency.
+
+### Added in Phase 5 (test scope only)
+| Artifact | Version | Why |
+|---|---|---|
+| com.h2database:h2 | 2.3.232 | Runs MySQLProvider's MySQL-dialect SQL locally (H2 `MODE=MySQL`), no Docker needed |
+| com.mysql:mysql-connector-j | 9.1.0 | Real-MySQL contract test in CI (`mysql:8.4` service). Servers bundle this driver; the plugin does not ship it |
+| me.clip:placeholderapi | 2.11.5 | Compiles and runs `NovaRelicsExpansion` in tests (transitives excluded) |
+| org.pitest:pitest-maven (+ pitest-junit5-plugin) | 1.30.1 (+ 1.2.3) | Mutation testing, `-Ppit` profile and nightly job. 1.30.2 was skipped: released 13 days before it was added |
+
+Testcontainers was not added: the CI service container gives a real MySQL with less machinery, and Docker is not available locally.
 
 ## Proposed test-scope additions (original plan)
 

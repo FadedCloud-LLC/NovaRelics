@@ -17,12 +17,15 @@ mvn -B package -DskipTests                                  # build the plugin f
 mvn -B -f testing/pom.xml verify                             # MockBukkit 1.21 (JDK 21) – default
 mvn -B -f testing/pom.xml clean verify -Pmb-26.3             # MockBukkit 26.3 (needs JDK 25)
 
-mvn -B -f testing/pom.xml verify -DexcludedGroups=regression # behaviour tests only (CI gate)
-mvn -B -f testing/pom.xml test -Dgroups=regression           # open-finding regression tests
 mvn -B -f testing/pom.xml clean test -Papi-matrix -Dtest=ApiCompatibilityTest   # all 44 Spigot/Paper APIs
+mvn -B -f testing/pom.xml -Ppit test-compile org.pitest:pitest-maven:mutationCoverage   # PIT, report in target/pit-reports
 ```
 
 Each profile compiles tests into its own `target/test-classes-<generation>`, so switching profiles needs no `clean`.
+
+- **Coverage gate:** `verify` fails below 90 % lines / 85 % branches. Add `-Djacoco.haltOnFailure=false` to only warn.
+- **Live MySQL:** `MySqlLiveContractTest` runs only when `NR_MYSQL_HOST` is set (also `NR_MYSQL_PORT`, `NR_MYSQL_DATABASE`, `NR_MYSQL_USER`, `NR_MYSQL_PASSWORD`). Point it at a throwaway database: it deletes all rows in the `nr_*` tables. Without it the 6 tests are reported as skipped. CI runs them against a `mysql:8.4` service container.
+- **Item-plugin stand-ins:** `testing/src/test/java/{dev/lone,io/th0rgal,com/nexomc,me/arcaniax}` are minimal copies of the API classes NovaRelics' hooks look up by reflection. They exist only in test sources.
 
 ## Results
 

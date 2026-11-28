@@ -1,4 +1,4 @@
 API surface: spigot-api-26.3
-Referenced platform symbols: 1525
+Referenced platform symbols: 1544
 Problems: 0
 

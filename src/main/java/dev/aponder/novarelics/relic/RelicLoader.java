@@ -50,8 +50,20 @@ public class RelicLoader {
         return loaded;
     }
 
+    /**
+     * Parses one relic file.
+     *
+     * @throws IllegalArgumentException if the file is not valid YAML (NR-048: loadConfiguration
+     *         would swallow the error and yield an empty relic named after the file)
+     */
     public RelicDefinition load(File file) {
-        YamlConfiguration cfg = YamlConfiguration.loadConfiguration(file);
+        YamlConfiguration cfg = new YamlConfiguration();
+        try {
+            cfg.load(file);
+        } catch (java.io.IOException | org.bukkit.configuration.InvalidConfigurationException e) {
+            String why = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage().lines().findFirst().orElse("");
+            throw new IllegalArgumentException(file.getName() + " is not valid YAML: " + why, e);
+        }
         String fallbackId = file.getName().replace(".yml", "").toLowerCase().replace(" ", "_");
         return parse(cfg, fallbackId);
     }
@@ -171,11 +183,56 @@ public class RelicLoader {
      */
     @SuppressWarnings("deprecation")
     static Enchantment resolveEnchantment(String name) {
-        String lower = name.toLowerCase(Locale.ROOT);
-        NamespacedKey key = lower.contains(":") ? NamespacedKey.fromString(lower) : NamespacedKey.minecraft(lower);
-        Enchantment ench = key == null ? null : Enchantment.getByKey(key);
-        return ench != null ? ench : Enchantment.getByName(name.toUpperCase(Locale.ROOT));
+        // The name as written first: keys may legally contain '-' ("myplugin:life-steal").
+        Enchantment ench = byKey(name.trim().toLowerCase(Locale.ROOT));
+        if (ench != null) return ench;
+        // NR-049: then "Fire Aspect" style names; a malformed name must not throw out of the parser
+        String lower = dev.aponder.novarelics.util.Compat.normalize(name);
+        ench = byKey(lower);
+        if (ench != null) return ench;
+        // NR-047: map legacy Bukkit names ourselves; whether getByName still understands them
+        // depends on the server version and platform.
+        String legacy = LEGACY_ENCHANTMENTS.get(lower.toUpperCase(Locale.ROOT));
+        if (legacy != null) {
+            for (String k : legacy.split("[|]")) {
+                ench = Enchantment.getByKey(NamespacedKey.minecraft(k));
+                if (ench != null) return ench;
+            }
+        }
+        try {
+            return Enchantment.getByName(lower.toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
     }
+
+    private static Enchantment byKey(String key) {
+        NamespacedKey nk = dev.aponder.novarelics.util.Compat.toKey(key);
+        return nk == null ? null : Enchantment.getByKey(nk);
+    }
+
+    /** Pre-1.20.5 Bukkit enchantment names → vanilla keys ("a|b": first one this server knows). */
+    private static final java.util.Map<String, String> LEGACY_ENCHANTMENTS = java.util.Map.ofEntries(
+            java.util.Map.entry("PROTECTION_ENVIRONMENTAL", "protection"),
+            java.util.Map.entry("PROTECTION_FIRE", "fire_protection"),
+            java.util.Map.entry("PROTECTION_FALL", "feather_falling"),
+            java.util.Map.entry("PROTECTION_EXPLOSIONS", "blast_protection"),
+            java.util.Map.entry("PROTECTION_PROJECTILE", "projectile_protection"),
+            java.util.Map.entry("OXYGEN", "respiration"),
+            java.util.Map.entry("WATER_WORKER", "aqua_affinity"),
+            java.util.Map.entry("DAMAGE_ALL", "sharpness"),
+            java.util.Map.entry("DAMAGE_UNDEAD", "smite"),
+            java.util.Map.entry("DAMAGE_ARTHROPODS", "bane_of_arthropods"),
+            java.util.Map.entry("LOOT_BONUS_MOBS", "looting"),
+            java.util.Map.entry("SWEEPING_EDGE", "sweeping_edge|sweeping"),
+            java.util.Map.entry("DIG_SPEED", "efficiency"),
+            java.util.Map.entry("DURABILITY", "unbreaking"),
+            java.util.Map.entry("LOOT_BONUS_BLOCKS", "fortune"),
+            java.util.Map.entry("ARROW_DAMAGE", "power"),
+            java.util.Map.entry("ARROW_KNOCKBACK", "punch"),
+            java.util.Map.entry("ARROW_FIRE", "flame"),
+            java.util.Map.entry("ARROW_INFINITE", "infinity"),
+            java.util.Map.entry("LUCK", "luck_of_the_sea"));
 
     /**
      * Writes every field of {@code def} into {@code cfg}. Keys the plugin does not manage
@@ -203,7 +260,11 @@ public class RelicLoader {
 
         cfg.set("enchantments", null);
         for (Map.Entry<Enchantment, Integer> e : def.getEnchantments().entrySet()) {
-            cfg.set("enchantments." + e.getKey().getKey().getKey(), e.getValue());
+            // Vanilla enchantments keep the short form ("sharpness"); others keep their namespace,
+            // otherwise they reload as minecraft:<name> and are lost.
+            NamespacedKey k = e.getKey().getKey();
+            String name = NamespacedKey.MINECRAFT.equals(k.getNamespace()) ? k.getKey() : k.toString();
+            cfg.set("enchantments." + name, e.getValue());
         }
 
         AuraDefinition aura = def.getAura();

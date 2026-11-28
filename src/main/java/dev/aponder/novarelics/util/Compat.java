@@ -64,11 +64,38 @@ public final class Compat {
     @SuppressWarnings("deprecation")
     public static PotionEffectType potionEffect(String name) {
         if (name == null || name.isBlank()) return null;
-        String upper = name.trim().toUpperCase(Locale.ROOT);
-        String key = LEGACY_EFFECTS.getOrDefault(upper, name.trim().toLowerCase(Locale.ROOT));
-        NamespacedKey nk = key.contains(":") ? NamespacedKey.fromString(key) : NamespacedKey.minecraft(key);
-        PotionEffectType type = nk == null ? null : PotionEffectType.getByKey(nk);
-        return type != null ? type : PotionEffectType.getByName(upper);
+        // The name as written first: keys may legally contain '-' ("myplugin:frost-bite").
+        PotionEffectType exact = byKey(name.trim().toLowerCase(Locale.ROOT));
+        if (exact != null) return exact;
+        // NR-049: then "Night Vision" / "night-vision" style names; anything still malformed is unknown, not an exception
+        String norm = normalize(name);
+        String upper = norm.toUpperCase(Locale.ROOT);
+        PotionEffectType type = byKey(LEGACY_EFFECTS.getOrDefault(upper, norm));
+        if (type != null) return type;
+        try {
+            return PotionEffectType.getByName(upper);
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    private static PotionEffectType byKey(String key) {
+        NamespacedKey nk = toKey(key);
+        return nk == null ? null : PotionEffectType.getByKey(nk);
+    }
+
+    /** Lower-case, trimmed, with spaces and dashes read as underscores ("Fire Aspect" -> "fire_aspect"). */
+    public static String normalize(String name) {
+        return name.trim().replace(' ', '_').replace('-', '_').toLowerCase(Locale.ROOT);
+    }
+
+    /** A namespaced key from "name" or "ns:name", or null when it is not a valid key. */
+    public static NamespacedKey toKey(String key) {
+        try {
+            return key.contains(":") ? NamespacedKey.fromString(key) : NamespacedKey.minecraft(key);
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
     }
 
     // ---------------------------------------------------------------- sounds
