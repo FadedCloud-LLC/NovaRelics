@@ -58,6 +58,15 @@ public final class MiniMsg {
         return LEGACY_SECTION.serialize(parse(text));
     }
 
+    /**
+     * Legacy (§) text, such as {@code ItemMeta#getDisplayName()}, as MiniMessage source that keeps its
+     * colours. MiniMessage refuses § codes outright, so such text must go through here before parse().
+     */
+    public static String fromLegacy(String legacy) {
+        if (legacy == null || legacy.isEmpty()) return "";
+        return MM.serialize(LEGACY_SECTION.deserialize(legacy));
+    }
+
     public static void send(CommandSender sender, Component component) {
         sender.sendMessage(LEGACY_SECTION.serialize(component));
     }

@@ -72,7 +72,7 @@ Still open:
 | 4 | NR-016 | Registry/key-based lookups with alias tables for particles, effects, enchants, attributes, sounds, entity types | M |
 | 5 | NR-015 | `PlayerProfile` skull textures with deterministic UUID | S |
 | 6 | — | Compile core against `spigot-api 1.20.1`; then raise `api-version` to `1.20` | S |
-| 7 | — | Real-server harness (after EULA approval); run the full matrix; update `MINECRAFT_VERSION_MATRIX.md` with real PASS/FAIL | L |
+| 7 | — | Real-server harness (after EULA approval); run the full matrix; update `MINECRAFT_VERSION_MATRIX.md` with real PASS/FAIL: **done 2026-11-28 (25/25)** | L |
 
 ## Phase 3 — Correctness and reliability ✅ DONE (2026-11-17)
 All 12 listed findings are fixed, plus NR-033. Gate: 320/320 on MockBukkit 1.21 and 26.3. Coverage 64.9 % lines / 46.4 % branches.
@@ -88,10 +88,16 @@ NR-006, NR-011 (async storage + cache), NR-013, NR-014, NR-017, NR-018, NR-019, 
 - **Resolved without code:** NR-034 (won't fix), NR-035 (no defect).
 - **Tests:** 335/335 on both MockBukkit generations.
 
-**Remaining before release:**
-1. The real-server matrix. It needs EULA confirmation, then confirms NR-006, NR-007, NR-015, NR-023.
-2. Coverage from 67.7 % to 90 % (see the gap plan in TEST_COVERAGE_REPORT.md).
-3. PIT mutation testing.
+**Remaining before release (as of Phase 4):**
+1. ~~The real-server matrix.~~ **Done 2026-11-28:** 25 of 25 real servers pass. It confirmed NR-006, NR-007, NR-015 and NR-023, and found and fixed NR-052 and NR-053.
+2. ~~Coverage from 67.7 % to 90 %.~~ Done in Phase 5.
+3. ~~PIT mutation testing.~~ Done in Phase 5.
+
+**Remaining now:**
+- Real-server runs for the other 20 Spigot versions: extend the nightly job's version list.
+- Death and anvil scenarios on 26.2 and 26.3, once mineflayer supports those protocols.
+- Integration runs with WorldGuard, a Vault economy and PlaceholderAPI on real servers.
+- Optional: spark profiling for the open performance items (P5–P8).
 
 ### Original Phase 4 scope
 NR-023 (jar slimming), NR-025, NR-026, NR-027, NR-028, NR-029, NR-032, NR-033.

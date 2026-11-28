@@ -44,6 +44,15 @@ Phase 0 changed no production dependency.
 | me.clip:placeholderapi | 2.11.5 | Compiles and runs `NovaRelicsExpansion` in tests (transitives excluded) |
 | org.pitest:pitest-maven (+ pitest-junit5-plugin) | 1.30.1 (+ 1.2.3) | Mutation testing, `-Ppit` profile and nightly job. 1.30.2 was skipped: released 13 days before it was added |
 
+### Real-server harness tooling (`testing/server-harness/`, never shipped)
+
+| Item | Version | Why |
+|---|---|---|
+| mineflayer (npm, with its transitive dependencies pinned in `package-lock.json`) | 4.39.0 | Headless offline-mode client. It plays the anvil (NR-006) and death (NR-007) scenarios, which need a real client. It runs only against the throwaway local servers |
+| spigot-api (provided, harness plugin only) | 1.20.1-R0.1-SNAPSHOT | Compiles `NovaRelicsTestHarness` at the support floor |
+| Paper server jars | latest build per version, from `fill.papermc.io` | Downloaded at run time and checked against the published SHA-256. Cached in `.cache/`, never committed |
+| Spigot server jars | built locally by BuildTools (`hub.spigotmc.org`) | Spigot cannot be redistributed, so it is built per version and cached |
+
 Testcontainers was not added: the CI service container gives a real MySQL with less machinery, and Docker is not available locally.
 
 ## Proposed test-scope additions (original plan)

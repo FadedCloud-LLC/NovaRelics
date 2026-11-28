@@ -80,9 +80,10 @@
         "ability/impl/FullRepairAbility.java:24",
         "resources/relics/mending_wool.yml"
       ],
-      "status": "needs-real-server",
-      "resolution": "fixed-pending-real-server-confirmation",
-      "fixedIn": "phase3 (commit ceeb200)"
+      "status": "confirmed-real-server",
+      "resolution": "fixed",
+      "fixedIn": "phase3 (commit ceeb200)",
+      "realServer": "confirmed 2026-11-28, see REAL_SERVER_TEST_RESULTS.md; on Spigot only after NR-053"
     },
     {
       "id": "NR-007",
@@ -92,9 +93,10 @@
       "files": [
         "ability/impl/KeepItemAbility.java:12-24"
       ],
-      "status": "needs-real-server",
-      "resolution": "fixed-pending-real-server-confirmation",
-      "fixedIn": "phase1-critical-fixes"
+      "status": "confirmed-real-server",
+      "resolution": "fixed",
+      "fixedIn": "phase1-critical-fixes",
+      "realServer": "confirmed 2026-11-28, see REAL_SERVER_TEST_RESULTS.md"
     },
     {
       "id": "NR-008",
@@ -195,9 +197,10 @@
       "files": [
         "texture/SkullTextureUtil.java"
       ],
-      "status": "needs-real-server",
-      "resolution": "fixed-pending-real-server-confirmation",
-      "fixedIn": "phase2-compatibility"
+      "status": "confirmed-real-server",
+      "resolution": "fixed",
+      "fixedIn": "phase2-compatibility",
+      "realServer": "confirmed 2026-11-28, see REAL_SERVER_TEST_RESULTS.md"
     },
     {
       "id": "NR-016",
@@ -301,9 +304,10 @@
       "files": [
         "pom.xml"
       ],
-      "status": "confirmed-jar-listing",
-      "resolution": "fixed-pending-real-server-confirmation",
-      "fixedIn": "phase4 (commit ceeb200)"
+      "status": "confirmed-real-server",
+      "resolution": "fixed",
+      "fixedIn": "phase4 (commit ceeb200)",
+      "realServer": "confirmed 2026-11-28, see REAL_SERVER_TEST_RESULTS.md"
     },
     {
       "id": "NR-024",
@@ -680,6 +684,35 @@
       "fixedIn": "phase5 (PR #4)",
       "foundIn": "phase5: mutation-testing follow-up (asserting command message text)",
       "regressionTest": "CommandMessageTest.infoRarityColourIsFilledIn"
+    },
+    {
+      "id": "NR-052",
+      "severity": "Medium",
+      "category": "correctness",
+      "summary": "FULL_REPAIR success message threw on real servers: the anvil click runs in a new context, so it named the relic (Mending Wool) and passed its legacy-coloured name to MiniMessage, which rejects legacy codes",
+      "files": [
+        "ability/impl/FullRepairAbility.java",
+        "util/MiniMsg.java"
+      ],
+      "status": "confirmed-real-server",
+      "resolution": "fixed",
+      "fixedIn": "real-server phase (PR #4)",
+      "foundIn": "real-server harness, Paper 1.21.11 (server log warning)",
+      "regressionTest": "BranchEdgeTest.fullRepairClickPhaseNamesTheRepairedItem"
+    },
+    {
+      "id": "NR-053",
+      "severity": "High",
+      "category": "compatibility",
+      "summary": "Mending Wool (FULL_REPAIR) could never be taken in survival on Spigot: for item pairs vanilla cannot combine, CraftBukkit fires PrepareAnvilEvent and then overwrites the cost slot with -1, discarding the plugin's cost (Paper sets the cost before the event). NR-006 was therefore only fixed on Paper.",
+      "files": [
+        "ability/impl/FullRepairAbility.java"
+      ],
+      "status": "confirmed-real-server",
+      "resolution": "fixed",
+      "fixedIn": "real-server phase (PR #4)",
+      "foundIn": "real-server harness, Spigot 1.20.1 (anvil scenario); confirmed in CraftBukkit ContainerAnvil bytecode",
+      "regressionTest": "BranchEdgeTest.repairCostSurvivesSpigotsOverwrite"
     }
   ],
   "phase0": {
