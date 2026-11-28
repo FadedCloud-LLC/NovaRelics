@@ -22,7 +22,7 @@ aura:
   enabled: true
   render-distance: 32           # Max distance (blocks) to show aura to other players
   global-update-ticks: 4        # Default ticks between aura updates
-  max-particles-per-player: 80  # Safety cap per player per update
+  # Each aura style caps its own particles per frame (8-30), so there is no global cap setting.
   chunk-aware: true             # Skip aura rendering for unloaded chunks
 
 cooldown:

@@ -101,12 +101,18 @@ Also:
 - Constructor-inject collaborators incrementally.
 - Remove or implement the unused hooks and config keys (NR-021).
 
-## Phase 5 — Optional features
-See `FEATURE_OPPORTUNITIES.md`.
+## Phase 5 — Coverage and mutation testing ✅ DONE (2026-11-18)
+- **Coverage:** 96.44 % lines / 85.06 % branches on both MockBukkit generations (targets 90 / 85 % met). The JaCoCo check now fails the build.
+- **Tests:** 615 tests; 609 pass and 6 are skipped locally (live MySQL, CI only).
+- **Defects found and fixed:** NR-037 … NR-049.
+- **Mutation testing:** PIT added (`-Ppit`, nightly job); see TEST_COVERAGE_REPORT.md for the score.
+
+## Phase 6 — Optional features
+See `FEATURE_OPPORTUNITIES.md` (charges, rarity effects).
 
 ## Release gate (definition of "release ready")
 - Every declared version row in the matrix is PASS on its real server, with zero NOT TESTED rows.
 - All regression tests pass.
-- Coverage is ≥ 90 % lines and ≥ 85 % branches, or a documented exclusion applies.
+- Coverage is ≥ 90 % lines and ≥ 85 % branches, or a documented exclusion applies. ✅ (Phase 5)
 - There are no unexplained skipped tests.
 - The OWASP scan reports no high CVEs.

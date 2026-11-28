@@ -37,9 +37,17 @@ class CompatTest extends PluginTestBase {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"", "NOT_AN_EFFECT", "minecraft:nope"})
+    @ValueSource(strings = {"", "   ", "NOT_AN_EFFECT", "minecraft:nope", "bad key!", "x:y:z"})
+    @DisplayName("NR-049 unknown or malformed effect names are null, never an exception")
     void unknownPotionEffectIsNull(String name) {
-        assertNull(Compat.potionEffect(name));
+        assertNull(assertDoesNotThrow(() -> Compat.potionEffect(name)));
+        assertNull(Compat.potionEffect(null));
+    }
+
+    @Test
+    void potionEffectNamesWithSpacesOrDashes() {
+        assertEquals("night_vision", Compat.potionEffect("Night Vision").getKey().getKey());
+        assertEquals("night_vision", Compat.potionEffect("night-vision").getKey().getKey());
     }
 
     @Test

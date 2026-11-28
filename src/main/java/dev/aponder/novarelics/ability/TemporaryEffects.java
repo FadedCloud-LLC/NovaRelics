@@ -4,8 +4,15 @@ import dev.aponder.novarelics.NovaRelics;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.world.EntitiesLoadEvent;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.util.*;
@@ -15,9 +22,15 @@ import java.util.*;
  * (NR-020): when it expires, when the same effect is re-applied, and when the plugin is disabled
  * (scheduled tasks are cancelled on disable, so without this the changes would become permanent).
  */
-public class TemporaryEffects {
+public class TemporaryEffects implements Listener {
 
     private final NovaRelics plugin;
+    /**
+     * NR-040: set on entities we made glow. The glowing flag is saved with the entity, so if its
+     * chunk unloads (or the player logs out) before the timer, the revert cannot reach it; the
+     * marker lets us clear it the next time the entity is loaded.
+     */
+    private final NamespacedKey glowMarker;
 
     /** Players whose flight we granted (they did not already have it) → pending revert task. */
     private final Map<UUID, BukkitTask> flight = new HashMap<>();
@@ -29,6 +42,7 @@ public class TemporaryEffects {
 
     public TemporaryEffects(NovaRelics plugin) {
         this.plugin = plugin;
+        this.glowMarker = new NamespacedKey(plugin, "temp_glow");
     }
 
     // ---------------------------------------------------------------- flight
@@ -57,7 +71,6 @@ public class TemporaryEffects {
     }
 
     private void restoreFlight(Player player) {
-        if (!player.isOnline()) return;
         GameMode gm = player.getGameMode();
         if (gm == GameMode.SURVIVAL || gm == GameMode.ADVENTURE) {
             player.setFlying(false);
@@ -82,6 +95,7 @@ public class TemporaryEffects {
             return;
         }
         entity.setGlowing(true);
+        entity.getPersistentDataContainer().set(glowMarker, PersistentDataType.BYTE, (byte) 1);
         glowEntities.put(id, entity);
         glow.put(id, plugin.getServer().getScheduler().runTaskLater(plugin, () -> unglow(id), ticks));
     }
@@ -89,7 +103,53 @@ public class TemporaryEffects {
     private void unglow(UUID id) {
         glow.remove(id);
         Entity e = glowEntities.remove(id);
-        if (e != null && e.isValid()) e.setGlowing(false);
+        // A chunk unload/reload during the timer replaces the entity object; the stored one is then
+        // invalid, so look the entity up again. If it is unloaded now, onEntitiesLoad clears it later.
+        if (e == null || !e.isValid()) e = plugin.getServer().getEntity(id);
+        if (e != null && e.isValid()) clearGlow(e);
+    }
+
+    private void clearGlow(Entity e) {
+        e.setGlowing(false);
+        e.getPersistentDataContainer().remove(glowMarker);
+    }
+
+    /** NR-040: an entity that unloaded while glowing from us is cleared when it loads again. */
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onEntitiesLoad(EntitiesLoadEvent event) {
+        for (Entity e : event.getEntities()) {
+            if (!glow.containsKey(e.getUniqueId()) && e.getPersistentDataContainer().has(glowMarker, PersistentDataType.BYTE)) {
+                clearGlow(e);
+            }
+        }
+    }
+
+    /**
+     * NR-041: undo temporary flight and glow when the player leaves. Otherwise the revert task
+     * later finds them offline and skips them, and both flags are saved with the player.
+     */
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onQuit(PlayerQuitEvent event) {
+        Player p = event.getPlayer();
+        UUID id = p.getUniqueId();
+        BukkitTask f = flight.remove(id);
+        if (f != null) {
+            f.cancel();
+            restoreFlight(p);
+        }
+        BukkitTask g = glow.remove(id);
+        if (g != null) {
+            g.cancel();
+            glowEntities.remove(id);
+            clearGlow(p);
+        }
+    }
+
+    /** NR-040: a player who logged out glowing (e.g. the server crashed) is cleared on join. */
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onJoin(org.bukkit.event.player.PlayerJoinEvent event) {
+        Player p = event.getPlayer();
+        if (p.getPersistentDataContainer().has(glowMarker, PersistentDataType.BYTE)) clearGlow(p);
     }
 
     // ---------------------------------------------------------------- cobwebs

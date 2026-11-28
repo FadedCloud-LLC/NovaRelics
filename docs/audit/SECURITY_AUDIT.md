@@ -15,7 +15,10 @@ Scope: plugin code and bundled defaults. No public servers or external services 
 | NR-014 | Phasing through walls | Phantom Strike destination not validated | Medium | **Fixed (Phase 3)** |
 | NR-030 | Use inside protected regions | `ClickTrigger` ignores denied interactions | Medium | **Fixed (Phase 3)** |
 | NR-031 | Heal without damage | Steal Health in PvP-off zones | Low | **Fixed (Phase 3)** |
-| NR-032 | Admin item loss | Drag into editor GUI | Low | Confirmed (static) |
+| NR-032 | Admin item loss | Drag into editor GUI | Low | **Fixed (Phase 4)** |
+| NR-038 | Protection bypass | `EXPLOSION` with `break-blocks: true` had no source entity, so protection plugins could not attribute it to the player | Medium | **Fixed (Phase 5)** |
+| NR-042 | Economy bypass | `TAKE_MONEY` succeeded even when the economy refused the withdrawal | Medium | **Fixed (Phase 5)** |
+| NR-043 | Information disclosure | Argument tab completion (relic ids, player names) for sub-commands the sender cannot run | Low | **Fixed (Phase 5)** |
 | NR-024 | Credentials in transit | MySQL `useSSL=false` hard-coded | Medium | **Fixed (Phase 3)** |
 | — | SQL injection | All SQL uses `PreparedStatement` with bound parameters; table names constant | None found | Verified |
 | — | Command injection | `COMMAND` ability substitutes `%player%` (charset `[A-Za-z0-9_]`) and `%world%` (admin-controlled). Config authors are trusted admins. | Informational | Note: Geyser/Floodgate prefixes like `.` or `*` are still safe for console dispatch |

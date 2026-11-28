@@ -20,8 +20,7 @@ jobs:
           java-version: '21'
           cache: maven
       - run: mvn -B -ntp package -DskipTests
-      - name: Check production bytecode against every API jar
-        continue-on-error: true   # open findings NR-003 / NR-016; see docs/audit/API_COMPATIBILITY_AUDIT.md
+      - name: Check production bytecode against every API jar (must be clean; NR-003 / NR-016 are fixed)
         run: mvn -B -ntp -f testing/pom.xml test -Papi-matrix -Dtest=ApiCompatibilityTest -Djacoco.skip=true
       - name: Summary
         if: always()
@@ -54,8 +53,8 @@ jobs:
           java-version: ${{ matrix.jdk }}
           cache: maven
       - run: mvn -B -ntp package -DskipTests
-      - name: All tests incl. regression (results recorded, failures expected for open findings)
-        run: mvn -B -ntp -f testing/pom.xml verify -P${{ matrix.profile }} -Dmaven.test.failure.ignore=true
+      - name: All tests (must pass)
+        run: mvn -B -ntp -f testing/pom.xml verify -P${{ matrix.profile }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -63,6 +62,25 @@ jobs:
           path: |
             testing/target/surefire-reports
             testing/target/site/jacoco
+
+  mutation:
+    name: Mutation testing (PIT, core packages)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - run: mvn -B -ntp package -DskipTests
+      - name: PIT (report only; the score is tracked in docs/audit/TEST_COVERAGE_REPORT.md)
+        run: mvn -B -ntp -f testing/pom.xml -Ppit test-compile org.pitest:pitest-maven:mutationCoverage
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pit-report
+          path: testing/target/pit-reports
 
   # Real Spigot/Paper server runs are intentionally not enabled yet: starting a server
   # requires accepting the Minecraft EULA, which the project owner has not yet confirmed.

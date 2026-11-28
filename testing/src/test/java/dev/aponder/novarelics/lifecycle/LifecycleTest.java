@@ -34,10 +34,10 @@ class LifecycleTest extends PluginTestBase {
 
     @Test
     void registersTriggerAndGuiListeners() {
-        // 22 trigger listeners + ChatInputManager + KeptItems (NR-007)
+        // 22 trigger listeners + ChatInputManager + KeptItems (NR-007) + TemporaryEffects (NR-040/041)
         long listenerObjects = HandlerList.getRegisteredListeners(plugin).stream()
                 .map(l -> l.getListener()).distinct().count();
-        assertEquals(24, listenerObjects);
+        assertEquals(25, listenerObjects);
     }
 
     @Test

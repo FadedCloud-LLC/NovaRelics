@@ -3,7 +3,6 @@ package dev.aponder.novarelics.aura.impl;
 import dev.aponder.novarelics.NovaRelics;
 import dev.aponder.novarelics.aura.AuraDefinition;
 import dev.aponder.novarelics.aura.AuraRenderer;
-import dev.aponder.novarelics.util.ColorUtil;
 import dev.aponder.novarelics.util.ParticleUtil;
 import org.bukkit.Location;
 import org.bukkit.Particle;
@@ -34,18 +33,7 @@ public class SpiralAuraRenderer implements AuraRenderer {
 
             Location loc = origin.clone().add(x, y, z);
 
-            if (particle == ParticleUtil.DUST_PARTICLE && aura.getColor() != null) {
-                ParticleUtil.spawnDust(loc, ColorUtil.toBukkitColor(aura.getColor()),
-                        aura.getDustSize(), 1, renderDist);
-            } else if (particle != null && particle.name().contains("DUST_COLOR_TRANSITION")
-                    && aura.getFromColor() != null && aura.getToColor() != null) {
-                ParticleUtil.spawnDustTransition(loc,
-                        ColorUtil.toBukkitColor(aura.getFromColor()),
-                        ColorUtil.toBukkitColor(aura.getToColor()),
-                        aura.getDustSize(), 1, renderDist);
-            } else {
-                ParticleUtil.spawnForNearby(loc, particle, 1, 0, 0, 0, 0, renderDist);
-            }
+            AuraRenderer.spawnConfigured(loc, particle, aura, renderDist);
         }
     }
 }

@@ -5,6 +5,36 @@ All notable changes to NovaRelics are documented here. The format follows
 
 ## [Unreleased]
 
+### Phase 5: test coverage, mutation testing, and the defects the new tests found
+- **Fixed, found while writing the new tests** (each has a regression test named after it):
+  - **NR-037** The Circle, Double Spiral, Ground Ring and Pulse auras ignored `from-color` / `to-color` for `DUST_COLOR_TRANSITION` (only Spiral used them). All five now share one styled-spawn helper.
+  - **NR-038** `EXPLOSION` is attributed to the player (`createExplosion(..., source)`), so protection plugins check that player's build rights when `break-blocks: true`.
+  - **NR-039** `%novarelics_equipped%` returned raw MiniMessage tags (`<gold>Name`); it now returns legacy-formatted text like other placeholders.
+  - **NR-040** Glow could become permanent: the glowing flag is saved with the entity, so a mob whose chunk unloaded before the timer kept glowing forever. Glowing entities are now marked, and the mark is cleared when the entity loads again (and on join for players).
+  - **NR-041** Temporary flight and glow were not reverted when a player logged out mid-effect (the revert task skipped offline players). They are now reverted on quit.
+  - **NR-042** `TAKE_MONEY` reported success even when the economy refused the withdrawal (frozen account, another plugin's rule), so a relic's following abilities ran unpaid.
+  - **NR-043** Tab completion of arguments (player names, relic ids) was offered for sub-commands the sender has no permission to run.
+  - **NR-044** `aura.max-particles-per-player` was never enforced (read from a different path and ignored). Removed; each aura style already caps its own particles per frame (8–30).
+  - **NR-045** A colour outside `000000`–`FFFFFF` (e.g. 8-digit ARGB `#FFFFFFFF`) threw on every aura frame or firework. It now falls back to white.
+  - **NR-046** Every CraftBukkit `ItemMeta` implements `Damageable`, so stone, sticks etc. were treated as repairable tools. Items now need real durability.
+  - **NR-047** Legacy Bukkit enchantment names in relic files (`DURABILITY`, `DAMAGE_ALL`, ...) are mapped to their keys by the plugin, rather than depending on the server still translating them.
+  - **NR-048** A relic file with a YAML syntax error loaded as an empty relic named after the file. It is now reported and skipped; `/nr import` shows the parse error.
+  - **NR-049** An enchantment or effect name with a space (`Fire Aspect`, `Night Vision`) threw out of the parser and dropped the whole relic. Spaces and dashes are now read as underscores, and malformed names are skipped with a warning.
+- **Fixed after code review:**
+  - The NR-040 glow revert now finds an entity whose chunk unloaded and reloaded during the timer (the server replaces the entity object, and the stored one went stale).
+  - Enchantment and effect names are first looked up exactly as written, so another plugin's keys that contain `-` (e.g. `myplugin:life-steal`) still resolve; the space/dash clean-up is only a fallback.
+  - Saving a relic keeps a non-vanilla enchantment's namespace (it was written as `life-steal` and reloaded as the non-existent `minecraft:life-steal`). This bug predates Phase 5.
+- **Removed dead code:** `TriggerContext`, `CooldownEntry`, `StorageManager.savePlayer`, `ConfigManager.save`, `RelicManager.getRelicsByCategory/ByRarity`, `RarityManager.exists`, the unused `isCustomItem`/`has`/`format`/`isHooked` hook methods, and unused `ColorUtil`/`ItemUtil`/`MiniMsg` helpers.
+- **Tests:** new suites for every aura renderer (with a particle data-type check a real server enforces), the remaining abilities, workstation/fishing/projectile/death/jump triggers, the editor's chat-input flows and paging, storage backends, hooks and placeholders, commands' usage and completion paths, and many edge cases.
+  - `StorageProviderContract` runs one contract against SQLite, MySQL-dialect SQL on H2 (local), and a real MySQL server (CI only, via a `mysql:8.4` service; CI fails if that test is skipped).
+  - Item-plugin hooks are tested against small stand-ins for the ItemsAdder, Oraxen, Nexo and HeadDatabase API classes (test sources only).
+- **Test dependencies added** (test scope only, documented in `DEPENDENCY_ANALYSIS.md`): H2 2.3.232, mysql-connector-j 9.1.0, PlaceholderAPI 2.11.5, PIT 1.30.1 with pitest-junit5-plugin 1.2.3 (`-Ppit` profile).
+- **Results:**
+  - 615 tests, 609 passing and 6 skipped locally (live MySQL);
+  - 96.44 % lines / 85.06 % branches on both MockBukkit generations, and the JaCoCo gate now fails the build;
+  - PIT mutation score 78 %.
+- **CI:** removed the obsolete regression-test step (no regression-tagged tests remain); added the MySQL service.
+
 ### Phase 4: performance, cleanup and polish
 - **NR-023 the jar is 1.2 MB instead of 14.5 MB.** SQLite JDBC is no longer bundled: Spigot and Paper ship it, and this was verified in Paper 1.20.1 and 26.3. The bundled native libraries were also a known source of conflicts with the server's copy. Hikari now logs through the server's slf4j instead of an un-relocated private copy. Compile-time annotations are no longer shaded. The jar contains only `dev.aponder.novarelics` classes (including relocated Adventure, Hikari and bStats) plus resources.
 - **NR-025 auras.** `update-ticks` is now measured in server ticks, as documented (it used to be multiplied by `global-update-ticks`, so `update-ticks: 8` rendered every 32 ticks). Removed a per-relic scan over all world players that never skipped anything, because the wearer always counted as a viewer.

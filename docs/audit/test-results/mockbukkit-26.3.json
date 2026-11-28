@@ -1,2361 +1,3686 @@
 {
  "generation": "26.3",
  "date": "2026-11-18",
- "phase": "4",
- "total": 335,
+ "phase": "5",
+ "total": 611,
  "summary": {
-  "behaviour:PASS": 335
+  "PASS": 605,
+  "SKIPPED": 6
  },
  "coveragePercent": {
-  "LINE": 67.7,
-  "BRANCH": 49.1,
-  "METHOD": 77.2,
-  "INSTRUCTION": 67.3
+  "LINE": 96.48,
+  "BRANCH": 85.03,
+  "METHOD": 95.69,
+  "INSTRUCTION": 96.71
  },
- "note": "No regression-tagged tests remain: every finding testable in MockBukkit is fixed.",
+ "skippedClasses": [
+  "MySqlLiveContractTest"
+ ],
+ "note": "Skipped tests are MySqlLiveContractTest: it needs a real MySQL server (NR_MYSQL_HOST) and runs in CI only.",
  "cases": [
   {
    "cls": "AbilityTest",
    "test": "actionBarWorksWithoutPaperApi",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "AbilityTest",
    "test": "consumeRelicFailsWhenMissing",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "AbilityTest",
    "test": "consumeRelicRemovesFromInventory",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "AbilityTest",
    "test": "cureRemovesOnlyNegativeEffectsByDefault",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "AbilityTest",
    "test": "disableRevertsTemporaryFlight",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "AbilityTest",
    "test": "eventSpecificAbilitiesRefuseOtherEvents",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "AbilityTest",
    "test": "exceptionsInsideAbilitiesAreContained",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "AbilityTest",
    "test": "feedRestoresHunger",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "AbilityTest",
    "test": "flightRestoresPreviousState",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "AbilityTest",
    "test": "giveItemAndXp",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "AbilityTest",
    "test": "healFlatPercentAndCapped",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "AbilityTest",
    "test": "invincibilityAndFireNearby",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "AbilityTest",
    "test": "knockbackZeroVector",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "AbilityTest",
    "test": "launchAndChargeSetVelocityAndResetFall",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "AbilityTest",
    "test": "messageAndBroadcast",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "AbilityTest",
    "test": "phantomStrikeTeleportsBehindTarget",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "AbilityTest",
    "test": "phantomStrikeWithoutTargetDoesNothing",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "AbilityTest",
    "test": "potionEffectAppliesAndRejectsUnknown",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "AbilityTest",
    "test": "reduceDamageAppliesMultiplierAndFlatNeverNegative",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "AbilityTest",
    "test": "registryKnowsAllAbilitiesAndRejectsUnknown",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "AbilityTest",
    "test": "teleportToCoordinates",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnMockBukkitApi",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnPaper(String)[10]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnPaper(String)[11]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnPaper(String)[12]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnPaper(String)[13]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnPaper(String)[14]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnPaper(String)[15]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnPaper(String)[16]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnPaper(String)[17]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnPaper(String)[18]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnPaper(String)[19]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnPaper(String)[1]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnPaper(String)[20]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnPaper(String)[2]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnPaper(String)[3]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnPaper(String)[4]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnPaper(String)[5]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnPaper(String)[6]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnPaper(String)[7]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnPaper(String)[8]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnPaper(String)[9]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnSpigot(String)[10]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnSpigot(String)[11]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnSpigot(String)[12]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnSpigot(String)[13]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnSpigot(String)[14]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnSpigot(String)[15]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnSpigot(String)[16]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnSpigot(String)[17]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnSpigot(String)[18]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnSpigot(String)[19]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnSpigot(String)[1]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnSpigot(String)[20]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnSpigot(String)[21]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnSpigot(String)[22]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnSpigot(String)[23]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnSpigot(String)[24]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnSpigot(String)[2]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnSpigot(String)[3]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnSpigot(String)[4]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnSpigot(String)[5]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnSpigot(String)[6]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnSpigot(String)[7]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnSpigot(String)[8]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "allReferencedSymbolsExistOnSpigot(String)[9]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ApiCompatibilityTest",
    "test": "scannerFindsPlatformReferences",
-   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraManagerTest",
+   "test": "disabledWorldsAndGlobalSwitch",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraManagerTest",
+   "test": "heldRelicRendersEveryPass",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraManagerTest",
+   "test": "nothingRendersWithoutAnAuraRelic",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraManagerTest",
+   "test": "onlyWhenHeld",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraManagerTest",
+   "test": "stopCancelsTheTask",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraManagerTest",
+   "test": "unknownAuraTypeFallsBackToCircle",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraManagerTest",
+   "test": "updateTicksAreHonoured",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraRendererTest",
+   "test": "amountIsCapped(AuraType)[1]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraRendererTest",
+   "test": "amountIsCapped(AuraType)[2]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraRendererTest",
+   "test": "amountIsCapped(AuraType)[3]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraRendererTest",
+   "test": "amountIsCapped(AuraType)[4]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraRendererTest",
+   "test": "configuredDustColourIsUsed(AuraType)[1]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraRendererTest",
+   "test": "configuredDustColourIsUsed(AuraType)[2]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraRendererTest",
+   "test": "configuredDustColourIsUsed(AuraType)[3]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraRendererTest",
+   "test": "configuredDustColourIsUsed(AuraType)[4]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraRendererTest",
+   "test": "configuredDustColourIsUsed(AuraType)[5]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraRendererTest",
+   "test": "configuredDustColourIsUsed(AuraType)[6]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraRendererTest",
+   "test": "configuredDustColourIsUsed(AuraType)[7]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraRendererTest",
+   "test": "configuredTransitionIsUsed(AuraType)[1]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraRendererTest",
+   "test": "configuredTransitionIsUsed(AuraType)[2]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraRendererTest",
+   "test": "configuredTransitionIsUsed(AuraType)[3]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraRendererTest",
+   "test": "configuredTransitionIsUsed(AuraType)[4]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraRendererTest",
+   "test": "configuredTransitionIsUsed(AuraType)[5]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraRendererTest",
+   "test": "everyRendererSpawnsValidParticles(String)[1]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraRendererTest",
+   "test": "everyRendererSpawnsValidParticles(String)[2]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraRendererTest",
+   "test": "everyRendererSpawnsValidParticles(String)[3]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraRendererTest",
+   "test": "everyRendererSpawnsValidParticles(String)[4]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraRendererTest",
+   "test": "everyRendererSpawnsValidParticles(String)[5]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraRendererTest",
+   "test": "everyRendererSpawnsValidParticles(String)[6]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraRendererTest",
+   "test": "everyRendererSpawnsValidParticles(String)[7]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "AuraRendererTest",
+   "test": "noWorldNoOp",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "AuraScheduleTest",
    "test": "nonMultipleIntervalsStillAverageOut",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "AuraScheduleTest",
    "test": "smallerThanIntervalRendersEveryPass",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "AuraScheduleTest",
    "test": "updateTicksAreServerTicks",
-   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "BranchEdgeTest",
+   "test": "cascadeStopsOnToolChangeAndDoesNotRecurse",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "BranchEdgeTest",
+   "test": "doubleDropsBlockWhitelist",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "BranchEdgeTest",
+   "test": "doubleDropsRequiresSilkTouchWhenConfigured",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "BranchEdgeTest",
+   "test": "doubleDropsSkipsNullAndAirDrops",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "BranchEdgeTest",
+   "test": "fullRepairPrepareRejectsNothingToRepair",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "BranchEdgeTest",
+   "test": "fullRepairSuccessNamesTheItem",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "BranchEdgeTest",
+   "test": "moveIgnoresRotation",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "BranchEdgeTest",
+   "test": "phantomStrikeRefusesLiquids",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "BranchEdgeTest",
+   "test": "placeIsDeniedWhenAnotherPluginCancels",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CommandEdgeTest",
+   "test": "argumentCompletionRequiresPermission",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CommandEdgeTest",
+   "test": "everySubCommandDescribesItself",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CommandEdgeTest",
+   "test": "exportUnknownAndRoundTripThroughImport",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CommandEdgeTest",
+   "test": "importAcceptsYmlSuffixAndRejectsBadFiles",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CommandEdgeTest",
+   "test": "missingArgumentsPrintUsage(String)[1]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CommandEdgeTest",
+   "test": "missingArgumentsPrintUsage(String)[2]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CommandEdgeTest",
+   "test": "missingArgumentsPrintUsage(String)[3]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CommandEdgeTest",
+   "test": "missingArgumentsPrintUsage(String)[4]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CommandEdgeTest",
+   "test": "missingArgumentsPrintUsage(String)[5]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CommandEdgeTest",
+   "test": "missingArgumentsPrintUsage(String)[6]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CommandEdgeTest",
+   "test": "missingArgumentsPrintUsage(String)[7]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CommandEdgeTest",
+   "test": "missingArgumentsPrintUsage(String)[8]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CommandEdgeTest",
+   "test": "tabCompletionOfArguments",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CommandEdgeTest",
+   "test": "takeLastOne",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CommandEdgeTest",
+   "test": "takeUnknownPlayerAndRelic",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "adminParentPermissionGrantsChildren",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "createRegistersAndSavesFile",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "createRejectsPathTraversal(String)[1]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "createRejectsPathTraversal(String)[2]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "createRejectsPathTraversal(String)[3]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "createRejectsPathTraversal(String)[4]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "deleteRemovesRelicAndFile",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "editorIsPlayerOnly",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "giveClampsZeroAndNegativeToOne",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "giveCreatesTaggedRelicAndMarksDiscovered",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "giveFromConsoleWorks",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "giveOverflowIsNotLost",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "giveRejectsNonNumericAmounts(String)[1]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "giveRejectsNonNumericAmounts(String)[2]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "giveRejectsNonNumericAmounts(String)[3]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "giveUnknownPlayerOrRelic",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "importLoadsFileAndReportsMissing",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "listAndInfoShowRelics",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "permissionRevokedAtRuntimeIsEnforced",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "protectedSubcommandsRequirePermission(String)[1]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "protectedSubcommandsRequirePermission(String)[2]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "protectedSubcommandsRequirePermission(String)[3]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "protectedSubcommandsRequirePermission(String)[4]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "protectedSubcommandsRequirePermission(String)[5]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "protectedSubcommandsRequirePermission(String)[6]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "protectedSubcommandsRequirePermission(String)[7]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "protectedSubcommandsRequirePermission(String)[8]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "publicSubcommandsWorkWithoutPermission(String)[1]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "publicSubcommandsWorkWithoutPermission(String)[2]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "publicSubcommandsWorkWithoutPermission(String)[3]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "reloadPicksUpNewFiles",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "tabCompletionHidesSubcommandsWithoutPermission",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "takeRemovesOne",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "takeReportsWhenMissing",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CommandTest",
    "test": "unknownSubcommandAndNoArgs",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "ampersandCodes(String, String)[1]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "ampersandCodes(String, String)[2]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "ampersandCodes(String, String)[3]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "cureKnowsRenamedEffects",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "hexIsExplicit",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "identicalSkullsAreSimilar",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "invalidTextureStillGivesAHead",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "maxHealthIsReadWithoutRenamedConstant",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "particleAliasesWorkBothWays(String)[10]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "particleAliasesWorkBothWays(String)[11]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "particleAliasesWorkBothWays(String)[1]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "particleAliasesWorkBothWays(String)[2]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "particleAliasesWorkBothWays(String)[3]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "particleAliasesWorkBothWays(String)[4]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "particleAliasesWorkBothWays(String)[5]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "particleAliasesWorkBothWays(String)[6]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "particleAliasesWorkBothWays(String)[7]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "particleAliasesWorkBothWays(String)[8]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "particleAliasesWorkBothWays(String)[9]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "particlesNeedingDataDoNotThrow",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "plainAmpersandUntouched",
-   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "potionEffectNamesWithSpacesOrDashes",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "potionEffectsResolveFromLegacyModernAndKeyNames(String, String)[10]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "potionEffectsResolveFromLegacyModernAndKeyNames(String, String)[11]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "potionEffectsResolveFromLegacyModernAndKeyNames(String, String)[12]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "potionEffectsResolveFromLegacyModernAndKeyNames(String, String)[1]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "potionEffectsResolveFromLegacyModernAndKeyNames(String, String)[2]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "potionEffectsResolveFromLegacyModernAndKeyNames(String, String)[3]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "potionEffectsResolveFromLegacyModernAndKeyNames(String, String)[4]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "potionEffectsResolveFromLegacyModernAndKeyNames(String, String)[5]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "potionEffectsResolveFromLegacyModernAndKeyNames(String, String)[6]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "potionEffectsResolveFromLegacyModernAndKeyNames(String, String)[7]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "potionEffectsResolveFromLegacyModernAndKeyNames(String, String)[8]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "potionEffectsResolveFromLegacyModernAndKeyNames(String, String)[9]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "skullProfileApplied(String)[1]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "skullProfileApplied(String)[2]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "skullProfileApplied(String)[3]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "soundResolvesByNameOrNull",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "unknownPotionEffectIsNull(String)[1]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "unknownPotionEffectIsNull(String)[2]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CompatTest",
    "test": "unknownPotionEffectIsNull(String)[3]",
-   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "unknownPotionEffectIsNull(String)[4]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "unknownPotionEffectIsNull(String)[5]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CompatTest",
+   "test": "unknownPotionEffectIsNull(String)[6]",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "abilityConfigAccessorsHandleBadValues",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "bundledLanguagesLoad(String)[1]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "bundledLanguagesLoad(String)[2]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "bundledRaritiesLoaded",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "corruptConfigStillEnablesWithDefaults",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "defaultConfigValues",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "emptyRaritiesFileUsesDefaults",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "firstRunInstallsAllBundledRelics",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "invalidYamlRelicIsSkippedWithoutBreakingOthers",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "loaderDefaultsForMinimalFile",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "loaderParsesAllSections",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "loaderToleratesWrongTypesAndUnknownMaterial",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "messagesReplacePrefixAndPlaceholders",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "missingMessageKeyFallsBackToKey",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "saveLoadRoundTripPreservesEverything(String)[10]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "saveLoadRoundTripPreservesEverything(String)[11]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "saveLoadRoundTripPreservesEverything(String)[12]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "saveLoadRoundTripPreservesEverything(String)[13]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "saveLoadRoundTripPreservesEverything(String)[14]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "saveLoadRoundTripPreservesEverything(String)[15]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "saveLoadRoundTripPreservesEverything(String)[1]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "saveLoadRoundTripPreservesEverything(String)[2]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "saveLoadRoundTripPreservesEverything(String)[3]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "saveLoadRoundTripPreservesEverything(String)[4]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "saveLoadRoundTripPreservesEverything(String)[5]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "saveLoadRoundTripPreservesEverything(String)[6]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "saveLoadRoundTripPreservesEverything(String)[7]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "saveLoadRoundTripPreservesEverything(String)[8]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "saveLoadRoundTripPreservesEverything(String)[9]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "translationMissingAKeyFallsBackToEnglish",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ConfigurationTest",
    "test": "unknownLanguageFallsBackToEnglish",
-   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CooldownEdgeTest",
+   "test": "loadIgnoresEmptyAndMergesPersisted",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CooldownEdgeTest",
+   "test": "notificationsCanBeDisabled",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CooldownEdgeTest",
+   "test": "pruneDropsExpiredEntriesAndKeepsActiveOnes",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CooldownEdgeTest",
+   "test": "reduceOnlyWhenActiveAndClamped",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CooldownEdgeTest",
+   "test": "sharedKey",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "CooldownEdgeTest",
+   "test": "zeroCooldownIsNeverApplied",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CooldownTest",
    "test": "clearCooldown",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CooldownTest",
    "test": "cooldownBlocksSecondUseAndNotifies",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CooldownTest",
    "test": "cooldownExpires",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CooldownTest",
    "test": "cooldownIsPerPlayerByDefault",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CooldownTest",
    "test": "cooldownNoticeIsThrottled",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CooldownTest",
    "test": "cooldownReductionInMemoryMode",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CooldownTest",
    "test": "cooldownSurvivesReconnect",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CooldownTest",
    "test": "globalCooldownIsShared",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CooldownTest",
    "test": "placeholderStyleRemainingIsZeroWhenReady",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CooldownTest",
    "test": "sharedKeyLinksRelics",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "CooldownTest",
    "test": "zeroCooldownNeverBlocks",
-   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "DispatchBranchTest",
+   "test": "anvilIgnoresRelicsWithoutTheAnvilTriggerAndNonPlayers",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "DispatchBranchTest",
+   "test": "armourSwap",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "DispatchBranchTest",
+   "test": "dispatchForATriggerTheRelicDoesNotHaveDoesNothing",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "DispatchBranchTest",
+   "test": "failedAbilitiesDoNotStartTheCooldown",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "DispatchBranchTest",
+   "test": "hotbarRelicsWithoutEquipTriggersFireNothing",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "DispatchBranchTest",
+   "test": "nonPlayerInventoryActionsScheduleNothing",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "DispatchBranchTest",
+   "test": "relicPermission",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "EditorBranchTest",
+   "test": "closingAnotherInventoryKeepsTheEditorListening",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "EditorBranchTest",
+   "test": "dragRules",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "EditorBranchTest",
+   "test": "eventsForOtherInventoriesOrNonPlayersAreIgnored",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "EditorBranchTest",
+   "test": "fillerSlotsDoNothingButAreCancelled",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "EditorBranchTest",
+   "test": "togglesFlipBothWays",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "EditorBranchTest",
+   "test": "unknownRarityCyclesToFirst",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "EditorFlowTest",
+   "test": "addAndClearLore",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "EditorFlowTest",
+   "test": "backReturnsToList",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "EditorFlowTest",
+   "test": "cancelAborts",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "EditorFlowTest",
+   "test": "deleteRemovesRelicAndFile",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "EditorFlowTest",
+   "test": "duplicateCreatesCopy",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "EditorFlowTest",
+   "test": "editCooldownClampsAndRejectsGarbage",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "EditorFlowTest",
+   "test": "editMaterialValidAndInvalid",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "EditorFlowTest",
+   "test": "editName",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "EditorFlowTest",
+   "test": "quittingDropsPendingInput",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "EditorFlowTest",
+   "test": "rarityWraps",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "EditorFlowTest",
+   "test": "saveButtonConfirms",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "EditorFlowTest",
+   "test": "toggleAuraAndGlow",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "EditorFlowTest",
+   "test": "triggersButtonExplainsYamlEditing",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ExploitRegressionTest",
    "test": "fullRepairChargesWhenAffordable",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ExploitRegressionTest",
    "test": "fullRepairWithoutCostNeedsNoEconomy",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ExploitRegressionTest",
    "test": "fullRepairWithoutEconomyIsDenied",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ExploitRegressionTest",
    "test": "fullRepairWithoutMoneyIsCancelled",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ExploitRegressionTest",
    "test": "oreCharmDoublesNormalDrop",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ExploitRegressionTest",
    "test": "oreCharmPlaceAndBreakLoop",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ExploitRegressionTest",
    "test": "oreCharmRespectsDisabledDropsAndCreative",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ExploitRegressionTest",
    "test": "oreCharmSilkTouchLoop",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ExploitRegressionTest",
    "test": "treeFellerFellsWhenAllowed",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ExploitRegressionTest",
    "test": "treeFellerRespectsProtection",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ExploitRegressionTest",
    "test": "veinMineBreaksVeinWhenAllowed",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ExploitRegressionTest",
    "test": "veinMineRespectsProtection",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "GuiTest",
    "test": "clickingRelicOpensItsEditor",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "GuiTest",
    "test": "clicksInGuiAreCancelled",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "GuiTest",
    "test": "closingUnregistersGuiListener",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "GuiTest",
    "test": "dragIntoGuiIsCancelled",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "GuiTest",
    "test": "editorOpenedForUnknownRelicReportsIt",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "GuiTest",
    "test": "editorOpensRelicList",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "GuiTest",
    "test": "rarityButtonCyclesAndSaves",
-   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "HookIntegrationTest",
+   "test": "allHooksRegisterWhenThePluginsArePresent",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "HookIntegrationTest",
+   "test": "emptyIdsAreIgnored",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "HookIntegrationTest",
+   "test": "giveAndTakeMoney",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "HookIntegrationTest",
+   "test": "hooksStayDisabledWhenThePluginIsNotEnabled",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "HookIntegrationTest",
+   "test": "itemPluginExceptionFallsBack",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "HookIntegrationTest",
+   "test": "takeMoneyRefusedByEconomy",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "HookIntegrationTest",
+   "test": "textureResolutionOrder",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ItemTest",
    "test": "airMaterialFallsBackToPaper",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ItemTest",
    "test": "ampersandCodesTranslated",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ItemTest",
    "test": "builtRelicCarriesPersistentId",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ItemTest",
    "test": "colorUtil",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ItemTest",
    "test": "customModelDataApplied",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ItemTest",
    "test": "forgedLookalikeWithoutTagIsNotARelic",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ItemTest",
    "test": "hexColoursAreNotDownsampled(String)[1]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ItemTest",
    "test": "hexColoursAreNotDownsampled(String)[2]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ItemTest",
    "test": "hexColoursAreNotDownsampled(String)[3]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ItemTest",
    "test": "loreStartsWithRarityPrefixAndGlowHidesEnchant",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ItemTest",
    "test": "miniMessageBasicsToLegacy",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ItemTest",
    "test": "nonRelicsAreRejected",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ItemTest",
    "test": "relicIdSurvivesCloneAndSerialization",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ItemTest",
    "test": "repairHelpers",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "KeepItemTest",
    "test": "keepInventoryLeavesEverythingAlone",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "KeepItemTest",
    "test": "relicReturnedOnJoinAfterLeavingDead",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "KeepItemTest",
    "test": "relicReturnedOnRespawn",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "KeepItemTest",
    "test": "stackAmountPreserved",
-   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "LanguageFallbackTest",
+   "test": "customLanguageWithoutPrefixUsesTheEnglishPrefix",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "LanguageFallbackTest",
+   "test": "missingLanguageFileFallsBackToEnglish",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "LanguageFallbackTest",
+   "test": "partialCustomLanguage",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "LifecycleTest",
    "test": "createsDefaultFiles",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "LifecycleTest",
    "test": "enablesAndWiresAllServices",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "LifecycleTest",
    "test": "loadsBundledRelicsOnFirstRun",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "LifecycleTest",
    "test": "registersCommandWithAliases",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "LifecycleTest",
    "test": "registersTriggerAndGuiListeners",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "LifecycleTest",
    "test": "reloadDoesNotDuplicateListenersOrTasks",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "LifecycleTest",
    "test": "startsAuraTaskAndCancelsItOnDisable",
-   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ListPagingTest",
+   "test": "clickingAnEmptySlotOnTheLastPageDoesNothing",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ListPagingTest",
+   "test": "dragOutsideTheGuiIsAllowed",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ListPagingTest",
+   "test": "firstPageHasOnlyANextButton",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "ListPagingTest",
+   "test": "nextThenPreviousPage",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreAbilityTest",
+   "test": "autoReplantIgnoresUnripeAndFilteredCrops",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreAbilityTest",
+   "test": "autoReplantMatureCrop",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreAbilityTest",
+   "test": "autoSmeltConvertsDrops",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreAbilityTest",
+   "test": "commandAsConsoleDelayed",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreAbilityTest",
+   "test": "commandAsPlayer",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreAbilityTest",
+   "test": "commandWithoutCommandsFails",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreAbilityTest",
+   "test": "customRecipeUnlock",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreAbilityTest",
+   "test": "explosionIsAttributedToThePlayer",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreAbilityTest",
+   "test": "fireballLaunchesConfiguredProjectile",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreAbilityTest",
+   "test": "fireworkPowerClampedAndShapeFallback",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreAbilityTest",
+   "test": "gainHealthOnKillFlatPercentUncapped",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreAbilityTest",
+   "test": "glowRevertsAfterDuration",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreAbilityTest",
+   "test": "lightningAtCursorOrSelf",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreAbilityTest",
+   "test": "lightningRadiusStrikesOthersOnly",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreAbilityTest",
+   "test": "lookTeleportLandsOnTopOfTarget",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreAbilityTest",
+   "test": "lookTeleportRefusesBlockedOrMissingTarget",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreAbilityTest",
+   "test": "moneyWithoutVault",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreAbilityTest",
+   "test": "nearbyHeal",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreAbilityTest",
+   "test": "spawnEntity",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreAbilityTest",
+   "test": "stealHealthFromNearest",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreAbilityTest",
+   "test": "stealHealthWithNobodyNearbyFails",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreAbilityTest",
+   "test": "teleportBedFallsBackToWorldSpawn",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreAbilityTest",
+   "test": "teleportRandomWithinRing",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreAbilityTest",
+   "test": "titleIsSent",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreAbilityTest",
+   "test": "webTrapPlacesAndExpires",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreAbilityTest",
+   "test": "webTrapWithNobodyNearbyFails",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreTriggerTest",
+   "test": "anvilIgnoresOtherSlotsEmptyResultAndNonRelics",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreTriggerTest",
+   "test": "anvilPrepareRepairs",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreTriggerTest",
+   "test": "anvilPrepareWithoutViewerOrRelicDoesNothing",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreTriggerTest",
+   "test": "anvilResultTaken",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreTriggerTest",
+   "test": "entityDamageFiresForPlayerDamagerHoldingTheRelic",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreTriggerTest",
+   "test": "fishOnlyOnCatch(State)[1]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreTriggerTest",
+   "test": "fishOnlyOnCatch(State)[2]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreTriggerTest",
+   "test": "fishOnlyOnCatch(State)[3]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreTriggerTest",
+   "test": "fishOnlyOnCatch(State)[4]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreTriggerTest",
+   "test": "fishOnlyOnCatch(State)[5]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreTriggerTest",
+   "test": "fishOnlyOnCatch(State)[6]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreTriggerTest",
+   "test": "fishOnlyOnCatch(State)[7]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreTriggerTest",
+   "test": "fishOnlyOnCatch(State)[8]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreTriggerTest",
+   "test": "grindstoneFiresForRelicInEitherInputOnResultSlotOnly",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreTriggerTest",
+   "test": "jumpDetection",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreTriggerTest",
+   "test": "playerDeathAndKillPlayer",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreTriggerTest",
+   "test": "projectileHitFiresForPlayerShooterOnly",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MoreTriggerTest",
+   "test": "smithingFiresForRelicInputOnResultSlotOnly",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MySqlDialectContractTest",
+   "test": "chargesDefaultToMinusOneAndUpsert",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MySqlDialectContractTest",
+   "test": "cooldownUpsertRemoveLoadAndPurge",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MySqlDialectContractTest",
+   "test": "failuresAfterDisconnectAreContained",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MySqlDialectContractTest",
+   "test": "hostileStringsAreStoredLiterally",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MySqlDialectContractTest",
+   "test": "playerDataRoundTripsAndUpserts",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MySqlDialectContractTest",
+   "test": "unknownPlayerLoadsEmpty",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "MySqlLiveContractTest",
+   "test": "chargesDefaultToMinusOneAndUpsert",
+   "status": "SKIPPED",
+   "message": "Environment variable [NR_MYSQL_HOST] does not exist"
+  },
+  {
+   "cls": "MySqlLiveContractTest",
+   "test": "cooldownUpsertRemoveLoadAndPurge",
+   "status": "SKIPPED",
+   "message": "Environment variable [NR_MYSQL_HOST] does not exist"
+  },
+  {
+   "cls": "MySqlLiveContractTest",
+   "test": "failuresAfterDisconnectAreContained",
+   "status": "SKIPPED",
+   "message": "Environment variable [NR_MYSQL_HOST] does not exist"
+  },
+  {
+   "cls": "MySqlLiveContractTest",
+   "test": "hostileStringsAreStoredLiterally",
+   "status": "SKIPPED",
+   "message": "Environment variable [NR_MYSQL_HOST] does not exist"
+  },
+  {
+   "cls": "MySqlLiveContractTest",
+   "test": "playerDataRoundTripsAndUpserts",
+   "status": "SKIPPED",
+   "message": "Environment variable [NR_MYSQL_HOST] does not exist"
+  },
+  {
+   "cls": "MySqlLiveContractTest",
+   "test": "unknownPlayerLoadsEmpty",
+   "status": "SKIPPED",
+   "message": "Environment variable [NR_MYSQL_HOST] does not exist"
+  },
+  {
+   "cls": "PlaceholderExpansionTest",
+   "test": "cooldownPlaceholder",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "PlaceholderExpansionTest",
+   "test": "countsAndDiscovery",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "PlaceholderExpansionTest",
+   "test": "equippedAndRarity",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "PlaceholderExpansionTest",
+   "test": "metadata",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "PlaceholderExpansionTest",
+   "test": "unknownAndOfflineRequests",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "PlatformIsolationTest",
    "test": "coreDoesNotDependOnPaperPackages",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "PlatformIsolationTest",
    "test": "coreDoesNotDependOnUnrelocatedAdventure",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "PreventDeathTest",
    "test": "alreadyCancelledDamageIsIgnored",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "PreventDeathTest",
    "test": "failedChanceRollDoesNotSave",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "PreventDeathTest",
    "test": "lethalHitIsPrevented",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "PreventDeathTest",
    "test": "nonLethalHitIsIgnored",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "PreventDeathTest",
    "test": "onlyOncePerCooldown",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "PreventDeathTest",
    "test": "relicPermissionIsRespected",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "PreventDeathTest",
    "test": "totemOfUndyingTakesPrecedence",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "RecipeAndRepairTest",
    "test": "allowedItemsRestrictsRepair",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "RecipeAndRepairTest",
    "test": "recipesDisabledInConfig",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "RecipeAndRepairTest",
    "test": "recipesRegister",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "RecipeAndRepairTest",
    "test": "recipesSurviveSaveAndDuplicate",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "RecipeAndRepairTest",
    "test": "reloadReplacesRecipesWithoutDuplicates",
-   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "RecipeEdgeTest",
+   "test": "furnaceRecipeWithDefaultsAndCustomValues",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "RecipeEdgeTest",
+   "test": "malformedRecipesAreSkippedAndTheRestStillRegister",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "RelicEdgeTest",
+   "test": "emptyRaritiesFileFallsBackToBuiltInRarities",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "RelicEdgeTest",
+   "test": "enchantmentsByKeyLegacyNameAndUnknown",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "RelicEdgeTest",
+   "test": "glowWithoutEnchantmentsUsesAHiddenEnchant",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "RelicEdgeTest",
+   "test": "malformedEnchantmentNameDoesNotDropTheRelic",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "RelicEdgeTest",
+   "test": "managerEdgeCases",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "RelicEdgeTest",
+   "test": "missingIdUsesTheFileNameAndBrokenFilesAreSkipped",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "RelicEdgeTest",
+   "test": "rarityPrefixIsTheFirstLoreLine",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "RelicEdgeTest",
+   "test": "relicTagHelpersHandleEmptyItems",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "RelicEdgeTest",
+   "test": "saveFailureIsReportedNotThrown",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "RelicEdgeTest",
+   "test": "serializeWritesOptionalFieldsOnlyWhenSet",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "RelicEdgeTest",
+   "test": "unknownRarityFallsBackToCommon",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "RelicPersistenceTest",
    "test": "auraTogglePersists",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "RelicPersistenceTest",
    "test": "createRejectsInvalidIdWithMessage",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "RelicPersistenceTest",
    "test": "duplicateIsDeep",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "RelicPersistenceTest",
    "test": "enchantmentsAcceptKeysAndLegacyNames",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "RelicPersistenceTest",
    "test": "exportDoesNotTouchLiveFile",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "RelicPersistenceTest",
    "test": "idRules(String, boolean)[1]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "RelicPersistenceTest",
    "test": "idRules(String, boolean)[2]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "RelicPersistenceTest",
    "test": "idRules(String, boolean)[3]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "RelicPersistenceTest",
    "test": "idRules(String, boolean)[4]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "RelicPersistenceTest",
    "test": "idRules(String, boolean)[5]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "RelicPersistenceTest",
    "test": "idRules(String, boolean)[6]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "RelicPersistenceTest",
    "test": "idRules(String, boolean)[7]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "RelicPersistenceTest",
    "test": "importRejectsPathsOutsideRelics(String)[1]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "RelicPersistenceTest",
    "test": "importRejectsPathsOutsideRelics(String)[2]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "RelicPersistenceTest",
    "test": "importRejectsPathsOutsideRelics(String)[3]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "RelicPersistenceTest",
    "test": "loaderSkipsUnsafeIds",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "RelicPersistenceTest",
    "test": "saveKeepsCommentsAndUnknownKeys",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "SafetyTest",
    "test": "anvilCostIsAtLeastOne",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "SafetyTest",
    "test": "hazardousGroundIsRejected",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "SafetyTest",
    "test": "netherColumnWithoutFloorIsRejected",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "SafetyTest",
    "test": "netherSafeYIsBelowRoof",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "SafetyTest",
    "test": "phantomStrikeDoesNotPhaseIntoWalls",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ShippedJarTest",
    "test": "jarIsSmall",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "ShippedJarTest",
    "test": "onlyPluginAndRelocatedLibraries",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "SkullTextureUtilTest",
    "test": "bareHashBecomesTextureUrl",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "SkullTextureUtilTest",
    "test": "base64TexturesValueIsDecoded",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "SkullTextureUtilTest",
    "test": "garbageGivesNull(String)[1]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "SkullTextureUtilTest",
    "test": "garbageGivesNull(String)[2]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "SkullTextureUtilTest",
    "test": "garbageGivesNull(String)[3]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "SkullTextureUtilTest",
    "test": "garbageGivesNull(String)[4]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "SkullTextureUtilTest",
    "test": "urlPassesThrough",
-   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "SqliteContractTest",
+   "test": "chargesDefaultToMinusOneAndUpsert",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "SqliteContractTest",
+   "test": "cooldownUpsertRemoveLoadAndPurge",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "SqliteContractTest",
+   "test": "failuresAfterDisconnectAreContained",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "SqliteContractTest",
+   "test": "hostileStringsAreStoredLiterally",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "SqliteContractTest",
+   "test": "playerDataRoundTripsAndUpserts",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "SqliteContractTest",
+   "test": "unknownPlayerLoadsEmpty",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "StorageManagerTest",
+   "test": "afterDisconnect",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "StorageManagerTest",
+   "test": "failingTaskDoesNotStopTheWriter",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "StorageManagerTest",
+   "test": "mysqlAndSqliteBothFailingDisablesThePlugin",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "StorageManagerTest",
+   "test": "mysqlFailureFallsBackToSqlite",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "StorageManagerTest",
+   "test": "unloadingAnUnknownPlayerIsANoOp",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "StorageTest",
    "test": "brokenStorageDisablesPlugin",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "StorageTest",
    "test": "chargesRoundTrip",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "StorageTest",
    "test": "concurrentWritesFromManyThreads",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "StorageTest",
    "test": "cooldownRowsUpsertAndClear",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "StorageTest",
    "test": "databaseCooldownsNeverQueryOnMainThread",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "StorageTest",
    "test": "expiredCooldownRowsArePurgedOnStart",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "StorageTest",
    "test": "hostileStringsAreStoredLiterally",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "StorageTest",
    "test": "playerDataPersistsAcrossRestart",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "StorageTest",
    "test": "playerDataPersistsAcrossUnload",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "StorageTest",
    "test": "playerDataSnapshotIsIndependent",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "StorageTest",
    "test": "usesSqliteByDefault",
-   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TeleportEdgeTest",
+   "test": "bedSpawnIsUsedWhenSet",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TeleportEdgeTest",
+   "test": "noLoadedChunksNoTarget",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TeleportEdgeTest",
+   "test": "unsafeGroundEverywhereGivesNoTarget",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TeleportEdgeTest",
+   "test": "unsafeModeUsesTheHighestBlock",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TeleportEdgeTest",
+   "test": "worldBorderIsRespected",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TemporaryEffectsTest",
+   "test": "activeGlowIsNotClearedByAnEntityLoad",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TemporaryEffectsTest",
+   "test": "creativePlayersKeepFlightOnRevert",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TemporaryEffectsTest",
+   "test": "flightExpiresAndReuseExtendsTheWindow",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TemporaryEffectsTest",
+   "test": "flightRevokedOnQuit",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TemporaryEffectsTest",
+   "test": "glowClearedOnEntityLoad",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TemporaryEffectsTest",
+   "test": "glowClearedOnJoin",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TemporaryEffectsTest",
+   "test": "glowReapplyExtendsAndForeignGlowIsLeftAlone",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TemporaryEffectsTest",
+   "test": "playerGlowClearedOnQuit",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TemporaryEffectsTest",
+   "test": "revertAllUndoesEverything",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TemporaryEffectsTest",
+   "test": "websExpireAndAReplacedBlockIsKept",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TextureResolutionTest",
+   "test": "airOrMissingMaterialBecomesPaper",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TextureResolutionTest",
+   "test": "emptyIdsAreTreatedAsAbsent",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TextureResolutionTest",
+   "test": "idsForMissingPluginsFallThroughToTheMaterial",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TextureResolutionTest",
+   "test": "messagePrefixFallsBackWhenTheLanguageFileHasNone",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TextureResolutionTest",
+   "test": "skullTextureFromUrlOrBase64",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TriggerEdgeTest",
+   "test": "commandFromOffHandAndArmour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TriggerEdgeTest",
+   "test": "commandPatternMatching(String, String, boolean)[1]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TriggerEdgeTest",
+   "test": "commandPatternMatching(String, String, boolean)[2]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TriggerEdgeTest",
+   "test": "commandPatternMatching(String, String, boolean)[3]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TriggerEdgeTest",
+   "test": "commandPatternMatching(String, String, boolean)[4]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TriggerEdgeTest",
+   "test": "commandPatternMatching(String, String, boolean)[5]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TriggerEdgeTest",
+   "test": "commandPatternMatching(String, String, boolean)[6]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TriggerEdgeTest",
+   "test": "commandPatternMatching(String, String, boolean)[7]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TriggerEdgeTest",
+   "test": "commandPatternMatching(String, String, boolean)[8]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TriggerEdgeTest",
+   "test": "dispenserEquip",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TriggerEdgeTest",
+   "test": "dragIntoArmourSlot",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TriggerEdgeTest",
+   "test": "hotbarSwitchBetweenNonRelicsFiresNothing",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TriggerEdgeTest",
+   "test": "nullPatternNeverMatches",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TriggerEdgeTest",
+   "test": "preventDeathRespectsRelicPermission",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TriggerEdgeTest",
+   "test": "removingArmourFiresUnequipAndQuittingBeforeTheDiffIsSafe",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "TriggerEdgeTest",
+   "test": "rightClickWithEmptyHandSchedulesNothing",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "TriggerTest",
    "test": "armorClickWithoutRelicChangeFiresNothing",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "TriggerTest",
    "test": "armorEquipFromPlayerInventory",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "TriggerTest",
    "test": "breakAndPlaceBlock",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "TriggerTest",
    "test": "cancelledBreakDoesNotFire",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "TriggerTest",
    "test": "clickIgnoresOffHandEventsPhysicalAndNonRelics",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "TriggerTest",
    "test": "clickMapping(Action, boolean, String)[1]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "TriggerTest",
    "test": "clickMapping(Action, boolean, String)[2]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "TriggerTest",
    "test": "clickMapping(Action, boolean, String)[3]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "TriggerTest",
    "test": "clickMapping(Action, boolean, String)[4]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "TriggerTest",
    "test": "clickMapping(Action, boolean, String)[5]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "TriggerTest",
    "test": "commandTriggerFiresOnce",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "TriggerTest",
    "test": "consumeOnlyForTheConsumedRelic",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "TriggerTest",
    "test": "deniedInteractionDoesNotFire",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "TriggerTest",
    "test": "duplicateArmorRelicFiresOnce",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "TriggerTest",
    "test": "hotbarEquipAndUnequip",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "TriggerTest",
    "test": "killMobFiresForKillerOnly",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "TriggerTest",
    "test": "moveIsThrottledToOncePerSecond",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "TriggerTest",
    "test": "passiveRelicInOffHandAndArmorFires",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "TriggerTest",
    "test": "relicPermissionBlocksDispatch",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "TriggerTest",
    "test": "stressManyEventsManyPlayersNoErrors",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "TriggerTest",
    "test": "triggerEnumParsing",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "TriggerTest",
    "test": "triggerStateReleasedOnQuit",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "TriggerTest",
    "test": "worldChangeAndQuit",
-   "kind": "behaviour",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "colourParsing(String, int)[1]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "colourParsing(String, int)[2]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "colourParsing(String, int)[3]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "colourParsing(String, int)[4]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "damageableDetection",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "fullRepairLeavesTheOriginalUntouched",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "miniMessageHelpers",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "notSmeltable",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "nullColourIsWhite",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "outOfRangeColour(String)[1]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "outOfRangeColour(String)[2]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "outOfRangeColour(String)[3]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "outOfRangeColour(String)[4]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "repairByPercent(double, int)[1]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "repairByPercent(double, int)[2]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "repairByPercent(double, int)[3]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "repairByPercent(double, int)[4]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "repairByPercent(double, int)[5]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "repairByPercentIgnoresNonDamageable",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "smeltResults(Material, Material)[10]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "smeltResults(Material, Material)[11]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "smeltResults(Material, Material)[12]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "smeltResults(Material, Material)[13]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "smeltResults(Material, Material)[14]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "smeltResults(Material, Material)[15]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "smeltResults(Material, Material)[16]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "smeltResults(Material, Material)[17]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "smeltResults(Material, Material)[18]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "smeltResults(Material, Material)[19]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "smeltResults(Material, Material)[1]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "smeltResults(Material, Material)[20]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "smeltResults(Material, Material)[21]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "smeltResults(Material, Material)[2]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "smeltResults(Material, Material)[3]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "smeltResults(Material, Material)[4]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "smeltResults(Material, Material)[5]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "smeltResults(Material, Material)[6]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "smeltResults(Material, Material)[7]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "smeltResults(Material, Material)[8]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "UtilTest",
+   "test": "smeltResults(Material, Material)[9]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "VersionFloorTest",
+   "test": "floor(String, boolean)[10]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "VersionFloorTest",
+   "test": "floor(String, boolean)[1]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "VersionFloorTest",
+   "test": "floor(String, boolean)[2]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "VersionFloorTest",
+   "test": "floor(String, boolean)[3]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "VersionFloorTest",
+   "test": "floor(String, boolean)[4]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "VersionFloorTest",
+   "test": "floor(String, boolean)[5]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "VersionFloorTest",
+   "test": "floor(String, boolean)[6]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "VersionFloorTest",
+   "test": "floor(String, boolean)[7]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "VersionFloorTest",
+   "test": "floor(String, boolean)[8]",
+   "status": "PASS",
+   "message": null
+  },
+  {
+   "cls": "VersionFloorTest",
+   "test": "floor(String, boolean)[9]",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnMockBukkitReportedVersion",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[10]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[11]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[12]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[13]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[14]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[15]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[16]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[17]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[18]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[19]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[1]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[20]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[21]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[22]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[23]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[24]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[2]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[3]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[4]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[5]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[6]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[7]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[8]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   },
   {
    "cls": "VersionGateTest",
    "test": "enablesOnSupportedVersion(String)[9]",
-   "kind": "behaviour",
    "status": "PASS",
    "message": null
   }

@@ -7,6 +7,23 @@ Machine-readable results:
 - [`test-results/mockbukkit-26.3.json`](test-results/mockbukkit-26.3.json)
 - JaCoCo CSVs and per-API link reports in [`test-results/`](test-results/)
 
+## Phase 5 complete (2026-11-18)
+
+| Generation | Total | Pass | Fail | Skipped |
+|---|---|---|---|---|
+| 1.21 / JDK 21 | 615 | **609** | 0 | 6 |
+| 26.3 / JDK 25 | 615 | **609** | 0 | 6 |
+
+- **The 6 skipped tests are `MySqlLiveContractTest`.** They need a real MySQL server and run only in CI (`mysql:8.4` service), where the job fails if they are skipped. They are not counted as passing here.
+- Coverage: 96.44 % lines / 85.06 % branches on both generations. Both targets are met, and the JaCoCo check now fails the build below them.
+- 13 defects found by the new tests (NR-037 … NR-049) are fixed; see CODE_QUALITY_FINDINGS.md.
+
+### MockBukkit limitations met in Phase 5 (worked around, not hidden)
+- `Location` holds its `World` weakly. A test-local Mockito world can be garbage-collected mid-test ("World unloaded"), so tests keep a strong reference.
+- `PlayerMock#getWorld` is declared to return `WorldMock`, so it cannot be stubbed to a Mockito `World`. Those tests use a plain Mockito `Player`.
+- Random teleport needs `world.loadChunk(...)`: MockBukkit chunks start unloaded, and the ability correctly skips unloaded chunks (NR-013).
+- `Enchantment.getByName("DURABILITY")` returns null under MockBukkit 1.21 and 26.3. That is what exposed NR-047.
+
 ## Phase 4 complete (2026-11-18)
 
 | Generation | Total | Pass | Fail | Skipped |

@@ -92,6 +92,7 @@ public class NovaRelics extends JavaPlugin {
         rarityManager = new RarityManager(this);
         abilityRegistry = new AbilityRegistry(this);
         temporaryEffects = new dev.aponder.novarelics.ability.TemporaryEffects(this);
+        getServer().getPluginManager().registerEvents(temporaryEffects, this);
         cooldownManager = new CooldownManager(this);
         textureManager = new TextureManager(this);
 

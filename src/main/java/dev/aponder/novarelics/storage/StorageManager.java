@@ -142,14 +142,6 @@ public class StorageManager {
         return playerCache.computeIfAbsent(uuid, id -> provider == null ? new PlayerData(id) : provider.loadPlayer(id));
     }
 
-    public void savePlayer(UUID uuid) {
-        PlayerData data = playerCache.get(uuid);
-        if (data != null) {
-            PlayerData snapshot = data.snapshot();
-            runAsync(() -> provider.savePlayer(snapshot));
-        }
-    }
-
     public void unloadPlayer(UUID uuid) {
         PlayerData data = playerCache.remove(uuid);
         if (data != null) {
