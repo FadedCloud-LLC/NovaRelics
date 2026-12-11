@@ -4,6 +4,17 @@ All notable changes to NovaRelics are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). `NR-xxx` numbers are audit findings; the details are in
 [docs/audit/CODE_QUALITY_FINDINGS.md](docs/audit/CODE_QUALITY_FINDINGS.md).
 
+## [Unreleased]
+
+### Added
+- **Minecraft 26.4.** The 1.1.0 jar already runs on it unchanged; this adds it to the tested range. Paper 26.4 and
+  Spigot 26.4 pass the real-server server-side checks (the bot can't connect to 26.4 yet), and the plugin links against both 26.4 APIs. Paper's 26.4 builds are still
+  on its alpha channel.
+
+### For developers
+- The API check now covers 46 Spigot and Paper APIs (adds `spigot-api 26.4` and `paper-api 26.4.build.61-alpha`).
+- The nightly real-server matrix runs Spigot 26.4. Paper 26.4 was already picked up automatically.
+
 ## [1.1.0] — 2026-12-11
 
 A full audit of 1.0.1, followed by fixes for every confirmed finding, Spigot support and a test suite that runs on

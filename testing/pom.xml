@@ -443,6 +443,7 @@
                                 <artifactItem><groupId>org.spigotmc</groupId><artifactId>spigot-api</artifactId><version>26.1.2-R0.1-SNAPSHOT</version><destFileName>spigot-api-26.1.2.jar</destFileName></artifactItem>
                                 <artifactItem><groupId>org.spigotmc</groupId><artifactId>spigot-api</artifactId><version>26.2-R0.1-SNAPSHOT</version><destFileName>spigot-api-26.2.jar</destFileName></artifactItem>
                                 <artifactItem><groupId>org.spigotmc</groupId><artifactId>spigot-api</artifactId><version>26.3-R0.1-SNAPSHOT</version><destFileName>spigot-api-26.3.jar</destFileName></artifactItem>
+                                <artifactItem><groupId>org.spigotmc</groupId><artifactId>spigot-api</artifactId><version>26.4-R0.1-SNAPSHOT</version><destFileName>spigot-api-26.4.jar</destFileName></artifactItem>
                                 <artifactItem><groupId>io.papermc.paper</groupId><artifactId>paper-api</artifactId><version>1.20-R0.1-SNAPSHOT</version><destFileName>paper-api-1.20.jar</destFileName></artifactItem>
                                 <artifactItem><groupId>io.papermc.paper</groupId><artifactId>paper-api</artifactId><version>1.20.1-R0.1-SNAPSHOT</version><destFileName>paper-api-1.20.1.jar</destFileName></artifactItem>
                                 <artifactItem><groupId>io.papermc.paper</groupId><artifactId>paper-api</artifactId><version>1.20.2-R0.1-SNAPSHOT</version><destFileName>paper-api-1.20.2.jar</destFileName></artifactItem>
@@ -463,6 +464,8 @@
                                 <artifactItem><groupId>io.papermc.paper</groupId><artifactId>paper-api</artifactId><version>26.1.2.build.74-stable</version><destFileName>paper-api-26.1.2.jar</destFileName></artifactItem>
                                 <artifactItem><groupId>io.papermc.paper</groupId><artifactId>paper-api</artifactId><version>26.2.build.135-stable</version><destFileName>paper-api-26.2.jar</destFileName></artifactItem>
                                 <artifactItem><groupId>io.papermc.paper</groupId><artifactId>paper-api</artifactId><version>26.3.build.249-stable</version><destFileName>paper-api-26.3.jar</destFileName></artifactItem>
+                                <!-- Paper 26.4 has only alpha builds so far; move to the first stable build once it exists. -->
+                                <artifactItem><groupId>io.papermc.paper</groupId><artifactId>paper-api</artifactId><version>26.4.build.61-alpha</version><destFileName>paper-api-26.4.jar</destFileName></artifactItem>
                                     </artifactItems>
                                 </configuration>
                             </execution>

@@ -41,5 +41,18 @@
       "NR-007 keep-item on death",
       "NR-006 anvil full repair"
     ]
+  },
+  "spigot-26.4": {
+    "status": "PASS",
+    "server": "Spigot 4672-Spigot-5ec138d-98dbd90 (MC: 26.4)",
+    "java": 25,
+    "serverJar": "spigot-26.4.jar",
+    "startupSeconds": 11.9,
+    "bot": false,
+    "failed": [],
+    "skipped": [
+      "NR-007 keep-item on death",
+      "NR-006 anvil full repair"
+    ]
   }
 }

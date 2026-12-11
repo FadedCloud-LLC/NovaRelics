@@ -6,7 +6,7 @@
 |---|---|
 | 1.20 – 1.20.4 | 17 |
 | 1.20.5 – 1.21.11 | 21 |
-| 26.1 – 26.3 | 25 |
+| 26.1 – 26.4 | 25 |
 
 Spigot follows the same Mojang requirements: the server jar's own class-file version enforces them.
 
