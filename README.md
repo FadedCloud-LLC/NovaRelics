@@ -109,10 +109,15 @@ Optional integrations: Vault, PlaceholderAPI, ItemsAdder, Oraxen, Nexo and HeadD
 
 ## Getting help
 
-- **Bugs and ideas:** [open an issue](https://github.com/FadedCloud-LLC/NovaRelics/issues/new)
+- **Questions:** [ask a question](https://github.com/FadedCloud-LLC/NovaRelics/issues/new?template=question.yml)
+- **Bugs:** [bug report form](https://github.com/FadedCloud-LLC/NovaRelics/issues/new?template=bug_report.yml)
+- **Version or plugin conflicts:** [compatibility form](https://github.com/FadedCloud-LLC/NovaRelics/issues/new?template=compatibility.yml)
+- **Ideas:** [feature request form](https://github.com/FadedCloud-LLC/NovaRelics/issues/new?template=feature_request.yml)
+- **Exploits:** report privately, see the [security policy](SECURITY.md)
 - **Docs:** [the wiki](https://github.com/FadedCloud-LLC/NovaRelics/wiki)
 
-Everyone is welcome to help: reporting bugs, improving the wiki, translating messages or sending pull requests.
+Everyone is welcome to help: reporting bugs, improving the wiki, translating messages or sending pull requests. See
+[CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Supporting the project
 

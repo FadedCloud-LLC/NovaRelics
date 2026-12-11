@@ -1,0 +1,28 @@
+version: 2
+updates:
+  - package-ecosystem: maven
+    directories:
+      - "/"
+      - "/testing"
+      - "/testing/server-harness/plugin"
+    schedule:
+      interval: weekly
+    labels: ["dependencies"]
+    groups:
+      maven:
+        patterns: ["*"]
+    ignore:
+      # The plugin compiles against the oldest supported API on purpose.
+      - dependency-name: "org.spigotmc:spigot-api"
+
+  - package-ecosystem: npm
+    directory: "/testing/server-harness/bot"
+    schedule:
+      interval: weekly
+    labels: ["dependencies"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    labels: ["dependencies", "ci"]

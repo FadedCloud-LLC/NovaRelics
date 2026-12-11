@@ -1,0 +1,31 @@
+name: Question
+description: Ask how to set something up.
+title: "[Question]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Most answers are in the [wiki](https://github.com/FadedCloud-LLC/NovaRelics/wiki). If yours isn't, ask here.
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What you are trying to build, and what you tried.
+    validations:
+      required: true
+
+  - type: textarea
+    id: relic-file
+    attributes:
+      label: Relic file
+      description: The relic YAML you are working on, if any.
+      render: yaml
+
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: NovaRelics and server version.
+      placeholder: "NovaRelics 1.1.0, Paper 1.21.11"

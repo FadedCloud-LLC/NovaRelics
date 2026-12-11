@@ -1,0 +1,61 @@
+name: Compatibility problem
+description: NovaRelics doesn't load or behaves differently on a server version or alongside another plugin.
+title: "[Compat]: "
+labels: ["compatibility", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        NovaRelics supports Spigot and Paper, Minecraft 1.20 to 26.3. The tested versions are listed in the
+        [README](https://github.com/FadedCloud-LLC/NovaRelics#tested-status).
+
+  - type: input
+    id: plugin-version
+    attributes:
+      label: NovaRelics version
+      placeholder: "1.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: server-version
+    attributes:
+      label: Server software and version
+      description: The output of `/version`.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of problem
+      options:
+        - The plugin doesn't enable
+        - Errors or warnings in the log
+        - A feature behaves differently on this version
+        - Conflict with another plugin
+        - A new Minecraft version isn't supported yet
+    validations:
+      required: true
+
+  - type: input
+    id: other-plugin
+    attributes:
+      label: Other plugin involved
+      description: Name and version, if this is a conflict with another plugin.
+
+  - type: textarea
+    id: details
+    attributes:
+      label: What happens?
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Server log
+      description: Startup log and any errors from `logs/latest.log`.
+      render: text
+    validations:
+      required: true

@@ -1,0 +1,106 @@
+name: Bug report
+description: Something in NovaRelics doesn't work as documented.
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please check the [wiki](https://github.com/FadedCloud-LLC/NovaRelics/wiki) and
+        [existing issues](https://github.com/FadedCloud-LLC/NovaRelics/issues?q=is%3Aissue) first.
+
+        **Security problems** (duplication exploits, permission bypasses, anything players could abuse) should not be
+        posted here. Follow the [security policy](https://github.com/FadedCloud-LLC/NovaRelics/security/policy) instead.
+
+  - type: input
+    id: plugin-version
+    attributes:
+      label: NovaRelics version
+      description: The first line of `/version NovaRelics`.
+      placeholder: "1.1.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: server-software
+    attributes:
+      label: Server software
+      options:
+        - Paper
+        - Spigot
+        - Purpur
+        - Folia
+        - Other (say which below)
+    validations:
+      required: true
+
+  - type: input
+    id: server-version
+    attributes:
+      label: Server version
+      description: The output of `/version`.
+      placeholder: "This server is running Paper version 1.21.11-132 ..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: java-version
+    attributes:
+      label: Java version
+      options:
+        - "17"
+        - "21"
+        - "25"
+        - Other / not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The shortest way to make the bug happen, starting from a fresh server if you can.
+      placeholder: |
+        1. Give yourself the relic: `/nr give Steve mending_wool`
+        2. Put a damaged sword and the wool in an anvil
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: relic-file
+    attributes:
+      label: Relic file
+      description: The relic YAML involved, if any. Remove anything private.
+      render: yaml
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Server log
+      description: Errors or warnings from `logs/latest.log`, from startup to the bug. Use a paste site for long logs.
+      render: text
+
+  - type: textarea
+    id: plugins
+    attributes:
+      label: Other plugins
+      description: The output of `/plugins`. Protection, economy and item plugins are the most useful to know about.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I am on the latest NovaRelics release, or the bug is still there on it.
+          required: true
+        - label: I searched existing issues and this is not a duplicate.
+          required: true

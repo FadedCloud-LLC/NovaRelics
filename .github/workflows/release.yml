@@ -1,0 +1,60 @@
+name: Release
+
+# Push a tag like v1.2.0 to build the jar and publish a GitHub release.
+# The release notes are the matching section of CHANGELOG.md.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Check the tag matches the pom version
+        run: |
+          version=$(mvn -B -q help:evaluate -Dexpression=project.version -DforceStdout)
+          echo "pom=$version tag=${GITHUB_REF_NAME}"
+          test "v$version" = "$GITHUB_REF_NAME"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: mvn -B -ntp package -DskipTests
+
+      - name: Verify bytecode targets Java 17
+        run: |
+          major=$(javap -v -cp target/classes dev.aponder.novarelics.NovaRelics | awk '/major version/ {print $3}')
+          test "$major" = "61"
+
+      - name: Release notes from CHANGELOG.md
+        run: |
+          awk -v v="$VERSION" '
+            $0 ~ "^## \\[" v "\\]" {found=1; next}
+            found && /^## \[/ {exit}
+            found {print}
+          ' CHANGELOG.md > notes.md
+          test -s notes.md || { echo "CHANGELOG.md has no section for $VERSION"; exit 1; }
+          jar="target/NovaRelics-$VERSION.jar"
+          printf '\n**SHA-256** `%s`: `%s`\n' "$(basename "$jar")" "$(sha256sum "$jar" | cut -d' ' -f1)" >> notes.md
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          jar="target/NovaRelics-$VERSION.jar"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "Release exists; uploading the jar only."
+            gh release upload "$GITHUB_REF_NAME" "$jar" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$jar" --title "NovaRelics $VERSION" --notes-file notes.md --verify-tag
+          fi

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://github.com/FadedCloud-LLC/NovaRelics/wiki
+    about: Installation, relic files, triggers, abilities, auras and configuration.
+  - name: Security vulnerability
+    url: https://github.com/FadedCloud-LLC/NovaRelics/security/policy
+    about: Report exploits and other security problems privately.

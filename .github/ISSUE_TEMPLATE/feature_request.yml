@@ -1,0 +1,50 @@
+name: Feature request
+description: Suggest a new ability, trigger, aura, integration or other improvement.
+title: "[Feature]: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are welcome. Check the [wiki](https://github.com/FadedCloud-LLC/NovaRelics/wiki) first: the feature may
+        already exist under another name.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Ability
+        - Trigger
+        - Aura
+        - Rarity
+        - Recipe
+        - Commands or permissions
+        - In-game editor
+        - Storage
+        - PlaceholderAPI
+        - Integration with another plugin
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do?
+      description: The problem or the relic you want to build, not only the solution.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How could it work?
+      description: How you would configure it. A sketch of the relic YAML helps a lot.
+      render: yaml
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Workarounds you use today or other ways it could work.
