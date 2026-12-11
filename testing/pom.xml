@@ -379,13 +379,14 @@
                             </excludedTestClasses>
                             <!-- Each minion is a JVM running a full MockBukkit server. Without a heap cap each one may
                                  grow to 25 % of RAM. With 4 uncapped minions the 16 GB CI runner ran out of memory and was lost.
-                                 3 minions x 2 GB leaves room for Maven and the coverage JVM. -->
+                                 3 minions x 3 GB leaves room for Maven and the coverage JVM. 2 GB was too tight: minions ran out
+                                 of heap on ordinary mutants, which PIT counts as detected and so inflates the score. -->
                             <threads>3</threads>
                             <timeoutConstant>8000</timeoutConstant>
                             <outputFormats><param>HTML</param><param>XML</param><param>CSV</param></outputFormats>
                             <timestampedReports>false</timestampedReports>
                             <jvmArgs>
-                                <value>-Xmx2g</value>
+                                <value>-Xmx3g</value>
                                 <value>-XX:+EnableDynamicAgentLoading</value>
                                 <value>-Dbstats.relocatecheck=false</value>
                                 <value>-Dtest.api.generation=${test.api.generation}</value>
