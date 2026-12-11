@@ -23,7 +23,16 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-          cache: maven
+      # Maven cache with a fallback: after a pom change, start from the last cache and download only
+      # what changed. setup-java's own cache has no fallback, so every pom change made all jobs
+      # download everything from Maven Central at once, which got rate-limited (HTTP 429).
+      - uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ github.job }}-${{ strategy.job-index }}-${{ hashFiles('pom.xml', 'testing/pom.xml', 'testing/server-harness/plugin/pom.xml') }}
+          restore-keys: |
+            maven-${{ runner.os }}-${{ github.job }}-${{ strategy.job-index }}-
+            maven-${{ runner.os }}-
       - name: Package
         run: mvn -B -ntp package -DskipTests
       - name: Verify bytecode targets Java 17 (class major 61) for 1.20.1-1.20.4 servers
@@ -75,7 +84,16 @@ jobs:
         with:
           distribution: temurin
           java-version: ${{ matrix.jdk }}
-          cache: maven
+      # Maven cache with a fallback: after a pom change, start from the last cache and download only
+      # what changed. setup-java's own cache has no fallback, so every pom change made all jobs
+      # download everything from Maven Central at once, which got rate-limited (HTTP 429).
+      - uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ github.job }}-${{ strategy.job-index }}-${{ hashFiles('pom.xml', 'testing/pom.xml', 'testing/server-harness/plugin/pom.xml') }}
+          restore-keys: |
+            maven-${{ runner.os }}-${{ github.job }}-${{ strategy.job-index }}-
+            maven-${{ runner.os }}-
       - name: Compile plugin classes
         run: mvn -B -ntp package -DskipTests
 
