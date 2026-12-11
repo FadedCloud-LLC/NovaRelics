@@ -8,6 +8,18 @@ Discovery date: **2026-11-12**. Every row below comes from live queries of autho
 
 Machine-readable copy: [`compatibility-matrix.json`](compatibility-matrix.json).
 
+## Real-server results (2026-11-28): 25 of 25 pass
+
+The real-server harness ran every published Paper release from 1.20 through 26.3 (21 versions) and Spigot 1.20.1, 1.20.6, 1.21.11 and 26.3. **All 25 pass.** The plugin enables, all 15 bundled relics load, and commands, reload, skull textures and server-provided SQLite all work. The logs contain no linkage errors, no NovaRelics warnings and no stack traces, and every server shuts down cleanly. The bot-driven death (NR-007) and anvil (NR-006) scenarios pass on every version up to 26.1.2. On 26.2 and 26.3 they are SKIPPED, because no client protocol support exists yet.
+
+The run found two defects, both now fixed: NR-052 and NR-053. NR-053 is a Spigot-only anvil problem. Details and evidence are in [`REAL_SERVER_TEST_RESULTS.md`](REAL_SERVER_TEST_RESULTS.md).
+
+- **Validated on a real server:** Paper 1.20, 1.20.1, 1.20.2, 1.20.4, 1.20.5, 1.20.6, 1.21, 1.21.1, 1.21.3 – 1.21.11, 26.1.1, 26.1.2, 26.2 and 26.3, plus Spigot 1.20.1, 1.20.6, 1.21.11 and 26.3.
+- **Not yet run on a real server:** the other 20 Spigot versions. They link cleanly, and the four Spigot versions that were run cover all three Java levels and both sides of the 1.20.5 and 26.x API changes.
+- **Not applicable:** Paper 1.20.3, 1.21.2 and 26.1, which have no Paper build.
+
+The tables below are the historical record of the static phases. Their "Real server" and "Result" columns predate this run.
+
 ## Compatibility manifest (every stable release in range)
 
 | MC version | Released | Paper build available | Spigot BuildTools | Min Java (Paper metadata) | Current plugin version gate | MockBukkit artifact | Real server | Result |
@@ -49,7 +61,22 @@ Machine-readable copy: [`compatibility-matrix.json`](compatibility-matrix.json).
 - **Versions provably broken today:** all Spigot versions, and Paper on 18 of 21 Paper-published versions.
 - **Versions possibly working:** Paper 1.20.6, 1.21.11 and 26.1.2, which are allowed by the gate. NR-016 (renamed constants) and NR-015 (skull textures) still need a real-server run on each.
 
-## Static link check (executed 2026-11-12)
+## Static link check after Phase 2 (2026-11-12, branch `phase2-compatibility`)
+
+**The shipped jar links cleanly against all 44 published APIs: Spigot 1.20 → 26.3 (24) and Paper 1.20 → 26.3 (20 with an artifact), plus the MockBukkit classpaths. There are 0 missing symbols.** Adventure is bundled and relocated, and the core compiles against `spigot-api 1.20.1`.
+
+Every Spigot and Paper row in `compatibility-matrix.json` is now **NOT TESTED**: it links and is expected to load, but no real server has run it yet. The remaining step is the real-server matrix, which is blocked pending EULA confirmation.
+
+## Static link check after Phase 2 part 1 (2026-11-12, branch `phase2-compatibility`)
+
+| API range | Problems | Remaining symbols |
+|---|---|---|
+| **Paper 1.20 - 26.3 (all 21 published APIs)** | **0** | - |
+| Spigot 1.20 - 26.3 (all 24 APIs) | 10 | Adventure classes (5), `Player#sendMessage(Component)`, `ConsoleCommandSender#sendMessage(Component)`, `Player#sendActionBar(String)`, `Player#getTargetEntity`, `PlayerDeathEvent#setCancelled` (all NR-003) |
+
+The version gate (NR-002) is removed. Paper rows are now **NOT TESTED** rather than FAIL: they link cleanly and enable under MockBukkit, but no real server has run them yet. Spigot rows remain a static FAIL until NR-003 is fixed.
+
+## Static link check (Phase 0 baseline, executed 2026-11-12)
 
 `ApiCompatibilityTest -Papi-matrix` reads the production bytecode and resolves every referenced Bukkit/Paper/Adventure class, field and method against each published API jar. Full per-API reports are in [`test-results/api-compat/`](test-results/api-compat/).
 

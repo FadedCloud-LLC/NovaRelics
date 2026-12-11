@@ -2,6 +2,18 @@
 
 **No measurements have been taken yet.** Everything below is static analysis. Tick-time (MSPT), TPS and memory figures can only come from a real server with a profiler (spark), and will be recorded here once the harness runs. No performance gains are claimed.
 
+## Status after Phases 3 and 4 (2026-11-18)
+| # | Status |
+|---|---|
+| P1, P2 (sync SQL) | **Fixed (NR-011):** memory reads, write-behind on a storage thread, pre-login loading |
+| P3 (random-teleport chunk loads) | **Fixed (NR-013):** unloaded chunks are skipped |
+| P4 (aura O(n²)) | **Fixed (NR-025):** the per-relic world-player scan is removed |
+| P9 (unbounded maps) | **Fixed (NR-026):** cleared on quit; cooldown notices are throttled |
+| P10 (jar size) | **Fixed (NR-023):** 1.2 MB |
+| P5, P6, P7, P8 | Open optimisations (no defect). Measure on a real server with spark before changing anything. |
+
+No tick-time measurements exist yet. All of the above are static or functional fixes, not measured gains.
+
 ## Static hotspots (ranked by expected impact)
 
 | # | Hotspot | Where | Why it matters | Expected fix |

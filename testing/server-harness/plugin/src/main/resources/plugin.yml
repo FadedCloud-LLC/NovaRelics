@@ -1,0 +1,7 @@
+name: NovaRelicsTestHarness
+version: 1.0.0
+main: dev.aponder.novarelics.harness.HarnessPlugin
+api-version: "1.20"
+depend: [NovaRelics]
+description: Test-only scenario runner for the NovaRelics real-server harness. Never install on a real server.
+authors: [Anthony Ponder]

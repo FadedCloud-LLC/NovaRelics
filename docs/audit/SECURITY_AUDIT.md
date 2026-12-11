@@ -10,12 +10,16 @@ Scope: plugin code and bundled defaults. No public servers or external services 
 | NR-010 | Cooldown bypass | Disconnect and reconnect | High | **Fixed (Phase 1)** |
 | NR-012 | Arbitrary YAML write/read/delete in the server directory | `/nr create ../../X/config`, `/nr import ../x`, crafted `id:` | High (requires `novarelics.create`/`import`/`delete`) | **Fixed (Phase 1)** |
 | NR-007 | Item destruction | KEEP_ITEM re-adds the item before the server clears the inventory | High | **Fixed (Phase 1); real-server confirmation pending** |
-| NR-013 | Map-boundary escape | Random teleport onto the Nether roof | Medium | Confirmed (static) |
-| NR-014 | Phasing through walls | Phantom Strike destination not validated | Medium | Confirmed (static) |
-| NR-030 | Use inside protected regions | `ClickTrigger` ignores denied interactions | Medium | Confirmed (static) |
-| NR-031 | Heal without damage | Steal Health in PvP-off zones | Low | Confirmed (static) |
-| NR-032 | Admin item loss | Drag into editor GUI | Low | Confirmed (static) |
-| NR-024 | Credentials in transit | MySQL `useSSL=false` hard-coded | Medium | Confirmed (static) |
+| NR-003 | Platform | Plugin failed to load on Spigot | Critical | **Fixed (Phase 2)** |
+| NR-013 | Map-boundary escape | Random teleport onto the Nether roof | Medium | **Fixed (Phase 3)** |
+| NR-014 | Phasing through walls | Phantom Strike destination not validated | Medium | **Fixed (Phase 3)** |
+| NR-030 | Use inside protected regions | `ClickTrigger` ignores denied interactions | Medium | **Fixed (Phase 3)** |
+| NR-031 | Heal without damage | Steal Health in PvP-off zones | Low | **Fixed (Phase 3)** |
+| NR-032 | Admin item loss | Drag into editor GUI | Low | **Fixed (Phase 4)** |
+| NR-038 | Protection bypass | `EXPLOSION` with `break-blocks: true` had no source entity, so protection plugins could not attribute it to the player | Medium | **Fixed (Phase 5)** |
+| NR-042 | Economy bypass | `TAKE_MONEY` succeeded even when the economy refused the withdrawal | Medium | **Fixed (Phase 5)** |
+| NR-043 | Information disclosure | Argument tab completion (relic ids, player names) for sub-commands the sender cannot run | Low | **Fixed (Phase 5)** |
+| NR-024 | Credentials in transit | MySQL `useSSL=false` hard-coded | Medium | **Fixed (Phase 3)** |
 | — | SQL injection | All SQL uses `PreparedStatement` with bound parameters; table names constant | None found | Verified |
 | — | Command injection | `COMMAND` ability substitutes `%player%` (charset `[A-Za-z0-9_]`) and `%world%` (admin-controlled). Config authors are trusted admins. | Informational | Note: Geyser/Floodgate prefixes like `.` or `*` are still safe for console dispatch |
 | — | MiniMessage injection | Player-controlled strings are never parsed as MiniMessage (only player names and admin config) | None found | Verified |

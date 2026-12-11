@@ -1,5 +1,13 @@
 # Dependency Analysis
 
+**Phase 4 update:**
+- `sqlite-jdbc` is now `provided`, supplied by the server (verified in Paper 1.20.1 and 26.3; Spigot has bundled it for years).
+- `slf4j-api` is excluded from Hikari: the server's copy is used.
+- Adventure 4.17.0 is shaded and relocated (Phase 2).
+- `org.jetbrains:annotations` is excluded from the shade.
+- The LuckPerms API dependency is removed.
+- Shipped jar: 1.2 MB.
+
 | Dependency | Declared | Scope | Shaded / relocated | Assessment | Recommendation |
 |---|---|---|---|---|---|
 | paper-api | 1.18.2-R0.1-SNAPSHOT | provided | — | Below the supported floor (1.20) and Paper-only | Core: `spigot-api 1.20.1-R0.1-SNAPSHOT`, the oldest supported, to guarantee binary compatibility at the floor. Paper adapter: `paper-api 1.20.6` optional. CI additionally *compiles* against the latest Paper API to catch removals early. |
@@ -26,7 +34,26 @@
 - maven-dependency-plugin 3.9.0 (API jars)
 - The plugin's runtime libraries mirrored at test scope: bStats 3.2.1, HikariCP 5.0.1, sqlite-jdbc 3.43.0.0, log4j-core 2.24.3, VaultAPI 1.7.1, LuckPerms API 5.4
 
-No production dependency was changed. jqwik, Testcontainers and PIT are not yet added.
+Phase 0 changed no production dependency.
+
+### Added in Phase 5 (test scope only)
+| Artifact | Version | Why |
+|---|---|---|
+| com.h2database:h2 | 2.3.232 | Runs MySQLProvider's MySQL-dialect SQL locally (H2 `MODE=MySQL`), no Docker needed |
+| com.mysql:mysql-connector-j | 9.1.0 | Real-MySQL contract test in CI (`mysql:8.4` service). Servers bundle this driver; the plugin does not ship it |
+| me.clip:placeholderapi | 2.11.5 | Compiles and runs `NovaRelicsExpansion` in tests (transitives excluded) |
+| org.pitest:pitest-maven (+ pitest-junit5-plugin) | 1.30.1 (+ 1.2.3) | Mutation testing, `-Ppit` profile and nightly job. 1.30.2 was skipped: released 13 days before it was added |
+
+### Real-server harness tooling (`testing/server-harness/`, never shipped)
+
+| Item | Version | Why |
+|---|---|---|
+| mineflayer (npm, with its transitive dependencies pinned in `package-lock.json`) | 4.39.0 | Headless offline-mode client. It plays the anvil (NR-006) and death (NR-007) scenarios, which need a real client. It runs only against the throwaway local servers |
+| spigot-api (provided, harness plugin only) | 1.20.1-R0.1-SNAPSHOT | Compiles `NovaRelicsTestHarness` at the support floor |
+| Paper server jars | latest build per version, from `fill.papermc.io` | Downloaded at run time and checked against the published SHA-256. Cached in `.cache/`, never committed |
+| Spigot server jars | built locally by BuildTools (`hub.spigotmc.org`) | Spigot cannot be redistributed, so it is built per version and cached |
+
+Testcontainers was not added: the CI service container gives a real MySQL with less machinery, and Docker is not available locally.
 
 ## Proposed test-scope additions (original plan)
 

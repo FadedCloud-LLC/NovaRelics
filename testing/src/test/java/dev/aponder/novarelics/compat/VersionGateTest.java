@@ -16,7 +16,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * NR-002: the plugin must enable on every stable release in the supported range.
  * The list is the compatibility manifest (docs/audit/MINECRAFT_VERSION_MATRIX.md).
  */
-@Tag("regression")
 class VersionGateTest {
 
     @AfterEach

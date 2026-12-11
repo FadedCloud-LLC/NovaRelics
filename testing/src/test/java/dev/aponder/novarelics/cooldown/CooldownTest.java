@@ -47,9 +47,7 @@ class CooldownTest extends PluginTestBase {
         click("timed");
         var msgs = messages(p);
         assertEquals(1, msgs.stream().filter(m -> m.startsWith("fired")).count());
-        // first message drained above: re-run to see notice
-        click("timed");
-        assertTrue(messages(p).stream().anyMatch(m -> m.contains("cooldown")));
+        assertTrue(msgs.stream().anyMatch(m -> m.contains("cooldown")), "blocked use is explained");
         long remaining = cd.getRemainingSeconds(p, def("timed"));
         assertTrue(remaining > 55 && remaining <= 60, "remaining=" + remaining);
     }
@@ -117,7 +115,6 @@ class CooldownTest extends PluginTestBase {
     }
 
     @Test
-    @Tag("regression")
     @DisplayName("NR-019 COOLDOWN_REDUCTION works with the default MEMORY cooldown storage")
     void cooldownReductionInMemoryMode() {
         installRelic("reducer", """
@@ -136,7 +133,6 @@ class CooldownTest extends PluginTestBase {
     }
 
     @Test
-    @Tag("regression")
     @DisplayName("NR-027 the cooldown notice is not repeated on every passive event")
     void cooldownNoticeIsThrottled() {
         p.getInventory().setItemInOffHand(relic("timed"));

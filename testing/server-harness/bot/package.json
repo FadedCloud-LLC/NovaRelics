@@ -1,0 +1,10 @@
+{
+  "name": "novarelics-harness-bot",
+  "private": true,
+  "description": "Headless offline-mode client for the NovaRelics real-server harness (anvil and death scenarios).",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "mineflayer": "4.39.0"
+  }
+}

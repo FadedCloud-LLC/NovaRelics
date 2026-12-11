@@ -1,6 +1,6 @@
 # NovaRelics
 
-**The most powerful custom relic and survival item framework for Paper Minecraft servers.**
+**The most powerful custom relic and survival item framework for Spigot and Paper Minecraft servers.**
 
 NovaRelics allows server owners to create fully custom relics, charms, artifacts, consumables, keys, and magical equipment — entirely through YAML configuration files. No Java required.
 
@@ -14,7 +14,7 @@ NovaRelics allows server owners to create fully custom relics, charms, artifacts
 - **7 configurable rarities** — Common through Divine, each with unique colors, sounds, and particles
 - **Full skull texture support** — Base64, URL, HeadDatabase, ItemsAdder, Oraxen, Nexo
 - **SQLite & MySQL storage** — with HikariCP connection pooling
-- **10 optional plugin hooks** — Vault, PAPI, LuckPerms, ItemsAdder, Oraxen, Nexo, HeadDatabase, ProtocolLib, MythicMobs, ModelEngine
+- **6 optional plugin integrations** — Vault, PlaceholderAPI, ItemsAdder, Oraxen, Nexo, HeadDatabase
 - **In-game GUI editor** — create and edit relics without touching files
 - **PlaceholderAPI expansion** — 5+ placeholders out of the box
 - **Performance-first aura system** — distance checks, chunk awareness, configurable intervals
@@ -29,7 +29,9 @@ NovaRelics allows server owners to create fully custom relics, charms, artifacts
 3. Restart the server
 4. Edit relics in `plugins/NovaRelics/relics/`
 
-**Requirements:** Paper 1.18.2, 1.19.4, 1.20.6, 1.21.11, or 26.1.2 — Java 17+
+**Requirements:** Spigot or Paper, Minecraft 1.20 – 26.3, with the Java version your server needs (17 for 1.20–1.20.4, 21 for 1.20.5–1.21.11, 25 for 26.x).
+
+> Compatibility status: tested on real servers for every Paper release from 1.20 to 26.3 and for Spigot 1.20.1, 1.20.6, 1.21.11 and 26.3 (25 of 25 pass). The plugin also links against every Spigot and Paper API in that range. See `docs/audit/REAL_SERVER_TEST_RESULTS.md`.
 
 ---
 

@@ -33,14 +33,4 @@ public class ItemsAdderHook {
             return null;
         }
     }
-
-    public boolean isCustomItem(ItemStack item) {
-        if (!enabled || item == null || customStackClass == null) return false;
-        try {
-            Method byItemStack = customStackClass.getMethod("byItemStack", ItemStack.class);
-            return byItemStack.invoke(null, item) != null;
-        } catch (Exception e) {
-            return false;
-        }
-    }
 }

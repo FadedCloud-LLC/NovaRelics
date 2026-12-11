@@ -24,6 +24,4 @@ public class PlaceholderAPIHook {
         }
         return hooked;
     }
-
-    public boolean isHooked() { return hooked; }
 }

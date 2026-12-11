@@ -52,27 +52,39 @@ class ApiCompatibilityTest {
         assertTrue(refs.stream().anyMatch(r -> r.owner().equals("org/bukkit/entity/Player")));
     }
 
-    static Stream<String> apiJars() throws IOException {
+    static Stream<String> apiJars(String prefix) throws IOException {
         if (!Files.isDirectory(JAR_DIR)) return Stream.empty();
         try (Stream<Path> s = Files.list(JAR_DIR)) {
-            return s.map(p -> p.getFileName().toString()).filter(n -> n.endsWith(".jar")).sorted().toList().stream();
+            return s.map(p -> p.getFileName().toString())
+                    .filter(n -> n.endsWith(".jar") && n.startsWith(prefix)).sorted().toList().stream();
         }
     }
 
-    @ParameterizedTest(name = "NR-003/NR-016 links against {0}")
-    @Tag("regression")
-    @MethodSource("apiJars")
-    void allReferencedSymbolsExist(String jarName) throws IOException {
-        String label = jarName.replace(".jar", "");
-        boolean paper = jarName.startsWith("paper-api");
-        try (ApiSurface api = ApiSurface.ofJars(label, List.of(JAR_DIR.resolve(jarName)))) {
-            if (paper) api.withClasspathAdventure();
+    static Stream<String> paperJars() throws IOException { return apiJars("paper-api"); }
+
+    static Stream<String> spigotJars() throws IOException { return apiJars("spigot-api"); }
+
+    /** NR-016 fixed: no renamed/removed constant is referenced, so every Paper API links. */
+    @ParameterizedTest(name = "links against {0}")
+    @MethodSource("paperJars")
+    void allReferencedSymbolsExistOnPaper(String jarName) throws IOException {
+        try (ApiSurface api = ApiSurface.ofJars(jarName.replace(".jar", ""), List.of(JAR_DIR.resolve(jarName)))) {
+            api.withClasspathAdventure().withClasspathBungeeChat();
+            check(api);
+        }
+    }
+
+    /** NR-003 fixed: the shipped jar links on every Spigot API (Adventure bundled, no Paper-only calls). */
+    @ParameterizedTest(name = "links against {0}")
+    @MethodSource("spigotJars")
+    void allReferencedSymbolsExistOnSpigot(String jarName) throws IOException {
+        try (ApiSurface api = ApiSurface.ofJars(jarName.replace(".jar", ""), List.of(JAR_DIR.resolve(jarName)))) {
+            api.withClasspathBungeeChat();
             check(api);
         }
     }
 
     @Test
-    @Tag("regression")
     @DisplayName("NR-016 links against the paper-api MockBukkit runs on")
     void allReferencedSymbolsExistOnMockBukkitApi() throws IOException {
         try (ApiSurface api = ApiSurface.ofClasspath("classpath-paper-api-" + System.getProperty("test.api.generation", "?"))) {

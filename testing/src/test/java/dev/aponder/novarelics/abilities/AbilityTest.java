@@ -199,10 +199,55 @@ class AbilityTest extends PluginTestBase {
         assertDoesNotThrow(() -> run("PARTICLE", null, "particle", "DUST"));
     }
 
+    @Test
+    @DisplayName("NR-003 ACTIONBAR uses the Spigot chat API (works on Spigot and Paper)")
+    void actionBarWorksWithoutPaperApi() {
+        assertTrue(run("ACTIONBAR", null, "message", "<gold>hello %player%"));
+        assertFalse(run("ACTIONBAR", null), "empty message is a no-op");
+    }
+
+    /**
+     * MockBukkit does not implement World#rayTrace (nor rayTraceEntities / hasLineOfSight), so the
+     * world is a Mockito double returning a hit; real targeting must be confirmed on a real server.
+     */
+    @Test
+    @DisplayName("NR-003 PHANTOM_STRIKE uses a Bukkit ray trace and teleports behind the target")
+    void phantomStrikeTeleportsBehindTarget() {
+        // High up so the landing spot behind the target is open air (MockBukkit's flat world is solid near y=5)
+        LivingEntity z = (LivingEntity) world.spawnEntity(new Location(world, 6.5, 100, 0.5, 90, 0), EntityType.ZOMBIE);
+        org.bukkit.World rayWorld = org.mockito.Mockito.mock(org.bukkit.World.class);
+        org.mockito.Mockito.when(rayWorld.rayTrace(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any(),
+                        org.mockito.ArgumentMatchers.anyDouble(), org.mockito.ArgumentMatchers.any(),
+                        org.mockito.ArgumentMatchers.anyBoolean(), org.mockito.ArgumentMatchers.anyDouble(),
+                        org.mockito.ArgumentMatchers.any()))
+                .thenReturn(new org.bukkit.util.RayTraceResult(z.getLocation().toVector(), z));
+        org.bukkit.entity.Player striker = org.mockito.Mockito.mock(org.bukkit.entity.Player.class);
+        org.mockito.Mockito.when(striker.getWorld()).thenReturn(rayWorld);
+        org.mockito.Mockito.when(striker.getEyeLocation()).thenReturn(new Location(world, 0.5, 6.6, 0.5, -90, 0));
+        AbilityContext ctx = new AbilityContext(striker, relicDef, null, TriggerType.SHIFT_RIGHT_CLICK, null);
+
+        assertTrue(plugin.getAbilityRegistry().fire(new AbilityConfig("PHANTOM_STRIKE",
+                Map.of("distance", 20, "offset", 1.5)), ctx));
+        var dest = org.mockito.ArgumentCaptor.forClass(Location.class);
+        org.mockito.Mockito.verify(striker).teleport(dest.capture());
+        assertEquals(1.5, dest.getValue().toVector().setY(0).distance(z.getLocation().toVector().setY(0)), 0.01,
+                "lands offset blocks behind the target");
+    }
+
+    @Test
+    void phantomStrikeWithoutTargetDoesNothing() {
+        org.bukkit.World rayWorld = org.mockito.Mockito.mock(org.bukkit.World.class);
+        org.bukkit.entity.Player striker = org.mockito.Mockito.mock(org.bukkit.entity.Player.class);
+        org.mockito.Mockito.when(striker.getWorld()).thenReturn(rayWorld);
+        org.mockito.Mockito.when(striker.getEyeLocation()).thenReturn(new Location(world, 0.5, 6.6, 0.5));
+        AbilityContext ctx = new AbilityContext(striker, relicDef, null, TriggerType.SHIFT_RIGHT_CLICK, null);
+        assertFalse(plugin.getAbilityRegistry().fire(new AbilityConfig("PHANTOM_STRIKE", Map.of()), ctx));
+        org.mockito.Mockito.verify(striker, org.mockito.Mockito.never()).teleport(org.mockito.ArgumentMatchers.any(Location.class));
+    }
+
     // ---------------------------------------------------------------- regressions
 
     @Test
-    @Tag("regression")
     @DisplayName("NR-020 FLIGHT restores the player's previous flight permission")
     void flightRestoresPreviousState() {
         p.setAllowFlight(true); // e.g. granted by /fly
@@ -212,7 +257,6 @@ class AbilityTest extends PluginTestBase {
     }
 
     @Test
-    @Tag("regression")
     @DisplayName("NR-020 disabling the plugin reverts temporary effects (flight)")
     void disableRevertsTemporaryFlight() {
         assertTrue(run("FLIGHT", null, "duration", 60));
@@ -221,7 +265,6 @@ class AbilityTest extends PluginTestBase {
     }
 
     @Test
-    @Tag("regression")
     @DisplayName("NR-029 knockback-style abilities handle an entity at the exact same position")
     void knockbackZeroVector() {
         LivingEntity z = (LivingEntity) world.spawnEntity(p.getLocation(), EntityType.ZOMBIE);
@@ -232,7 +275,6 @@ class AbilityTest extends PluginTestBase {
     }
 
     @Test
-    @Tag("regression")
     @DisplayName("NR-031 CONSUME_RELIC reports failure when nothing was consumed")
     void consumeRelicFailsWhenMissing() {
         assertFalse(run("CONSUME_RELIC", null, "amount", 1));

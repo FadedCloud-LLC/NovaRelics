@@ -32,7 +32,9 @@ public class MySQLProvider implements StorageProvider {
 
         HikariConfig hcfg = new HikariConfig();
         hcfg.setJdbcUrl("jdbc:mysql://" + host + ":" + port + "/" + database +
-                "?useSSL=false&allowPublicKeyRetrieval=true&useUnicode=true&characterEncoding=utf8");
+                "?useSSL=" + cfg.getBoolean("storage.mysql.use-ssl", false)
+                + "&allowPublicKeyRetrieval=" + cfg.getBoolean("storage.mysql.allow-public-key-retrieval", true)
+                + "&useUnicode=true&characterEncoding=utf8");
         hcfg.setUsername(username);
         hcfg.setPassword(password);
         hcfg.setMaximumPoolSize(poolSize);
@@ -46,7 +48,14 @@ public class MySQLProvider implements StorageProvider {
         hcfg.addDataSourceProperty("useServerPrepStmts", "true");
 
         dataSource = new HikariDataSource(hcfg);
-        createTables();
+        try {
+            createTablesOrThrow();
+        } catch (SQLException e) {
+            // NR-050: fail the connect so StorageManager falls back to SQLite, instead of running
+            // with tables that do not exist (every later query would fail)
+            dataSource.close();
+            throw e;
+        }
     }
 
     @Override
@@ -58,11 +67,20 @@ public class MySQLProvider implements StorageProvider {
 
     @Override
     public void createTables() {
+        try {
+            createTablesOrThrow();
+        } catch (SQLException e) {
+            plugin.getLogger().log(Level.SEVERE, "Failed to create MySQL tables", e);
+        }
+    }
+
+    private void createTablesOrThrow() throws SQLException {
         try (Connection c = dataSource.getConnection(); Statement s = c.createStatement()) {
             s.executeUpdate(
                 "CREATE TABLE IF NOT EXISTS nr_player_data (" +
                 "  uuid VARCHAR(36) PRIMARY KEY," +
-                "  discovered_relics TEXT DEFAULT ''," +
+                // NR-050: MySQL rejects a literal DEFAULT on TEXT columns; NULL is read as "none"
+                "  discovered_relics TEXT," +
                 "  last_seen BIGINT DEFAULT 0" +
                 ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;"
             );
@@ -83,8 +101,6 @@ public class MySQLProvider implements StorageProvider {
                 "  PRIMARY KEY (uuid, item_uuid)" +
                 ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;"
             );
-        } catch (SQLException e) {
-            plugin.getLogger().log(Level.SEVERE, "Failed to create MySQL tables", e);
         }
     }
 
@@ -201,6 +217,34 @@ public class MySQLProvider implements StorageProvider {
             ps.executeUpdate();
         } catch (SQLException e) {
             plugin.getLogger().log(Level.WARNING, "Failed to set charges", e);
+        }
+    }
+
+    @Override
+    public java.util.Map<String, Long> loadCooldowns(UUID uuid, long now) {
+        java.util.Map<String, Long> out = new java.util.HashMap<>();
+        String sql = "SELECT cooldown_key, expires_at FROM nr_cooldowns WHERE uuid = ? AND expires_at > ?";
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, uuid.toString());
+            ps.setLong(2, now);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) out.put(rs.getString("cooldown_key"), rs.getLong("expires_at"));
+            }
+        } catch (SQLException e) {
+            plugin.getLogger().log(Level.WARNING, "Failed to load cooldowns for " + uuid, e);
+        }
+        return out;
+    }
+
+    @Override
+    public void purgeExpiredCooldowns(long now) {
+        try (Connection c = dataSource.getConnection();
+             PreparedStatement ps = c.prepareStatement("DELETE FROM nr_cooldowns WHERE expires_at <= ?")) {
+            ps.setLong(1, now);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            plugin.getLogger().log(Level.WARNING, "Failed to purge expired cooldowns", e);
         }
     }
 }

@@ -137,7 +137,6 @@ class CommandTest extends PluginTestBase {
     }
 
     @Test
-    @Tag("regression")
     @DisplayName("NR-022 give: items that do not fit are dropped, never silently deleted")
     void giveOverflowIsNotLost() {
         PlayerMock admin = op();
@@ -152,7 +151,6 @@ class CommandTest extends PluginTestBase {
     }
 
     @Test
-    @Tag("regression")
     @DisplayName("NR-022 take: removes exactly one relic, not the whole stack")
     void takeRemovesOne() {
         PlayerMock admin = op();

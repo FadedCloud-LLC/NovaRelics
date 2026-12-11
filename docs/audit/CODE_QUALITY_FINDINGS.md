@@ -2,6 +2,14 @@
 
 Audit date: 2026-11-12. Commit audited: `b7fc158` (`main`). All 147 Java source files and all 23 resource files were read.
 
+> **Phase 5 (2026-11-18): 13 more defects found while raising coverage, all fixed with regression tests.**
+> - Medium: NR-038 (explosion attribution), NR-040 (glow can become permanent), NR-041 (flight/glow not reverted on logout), NR-042 (TAKE_MONEY unpaid success), NR-045 (out-of-range colour throws every frame), NR-047 (legacy enchantment names), NR-048 (broken YAML loads as an empty relic), NR-049 (a spaced enchantment name drops the relic).
+> - Low: NR-037 (colour transitions ignored by 4 aura styles), NR-039 (raw MiniMessage in a placeholder), NR-043 (tab completion without permission), NR-044 (unenforced particle cap setting), NR-046 (every item counted as damageable).
+>
+> - **High: NR-050** MySQL storage never created its tables (`TEXT DEFAULT ''` is rejected by MySQL). It was found by the first CI run against a real MySQL 8.4; H2's MySQL mode had accepted it.
+>
+> Details, files and the test for each are in `findings.json`.
+
 **How to read the status labels**
 
 - **Confirmed (static)**: the defect is certain from reading the code, with no runtime ambiguity.
@@ -19,6 +27,27 @@ A machine-readable copy of these findings is in [`findings.json`](findings.json)
 > - **NR-036 was added.** Deleted language keys are shown raw to players.
 >
 > **Phase 1 update (2026-11-12): 8 findings fixed** on branch `phase1-critical-fixes`: NR-001, NR-004, NR-005, NR-007 (still needs real-server confirmation), NR-008, NR-010, NR-012 and NR-036. Each fix has passing regression tests plus positive controls. **28 findings remain open.**
+>
+> **Phase 4 complete (2026-11-18): all 36 findings resolved in code.**
+> - 33 fixed; 4 of these still need real-server confirmation: NR-006, NR-007, NR-015, NR-023.
+>
+> **Real-server update (2026-11-28):**
+> - NR-006, NR-007, NR-015 and NR-023 are **confirmed on real servers** (25 of 25 pass; see `REAL_SERVER_TEST_RESULTS.md`).
+> - The run found two new defects, both fixed with regression tests:
+>   - **NR-052 (Medium):** the Mending Wool success message threw on real servers.
+>   - **NR-053 (High):** on Spigot, the Mending Wool result could not be taken in survival, because CraftBukkit overwrites the anvil cost after the event. NR-006 had only been fixed on Paper.
+> - Total: 53 findings.
+> - NR-021 partially fixed (charges and rarity effects are now feature work).
+> - NR-034 won't fix.
+> - NR-035 no defect.
+>
+> See `findings.json` for each finding's `resolution`.
+>
+> **Phase 3 complete (2026-11-17): 13 more findings fixed:** NR-006 (still needs real-server confirmation), 011, 013, 014, 017, 018, 019, 020, 022, 024, 030, 031, 033. **10 findings remain open** (NR-021, NR-023, NR-025, NR-026, NR-027, NR-028, NR-029, NR-032, NR-034, NR-035). All are Medium/Low maintainability, performance and polish items for Phase 4.
+>
+> **Phase 2 complete (2026-11-12):** NR-003 fixed. Adventure is bundled and relocated, the core compiles against spigot-api 1.20.1, the Paper-only calls are replaced, and PREVENT_DEATH now acts on the lethal hit. **23 findings remain open**, none of them Critical.
+>
+> **Phase 2 part 1 update (2026-11-12): 4 more findings fixed** on branch `phase2-compatibility`: NR-002, NR-009, NR-015 (skin still needs real-server confirmation) and NR-016. **24 findings remain open.** NR-003 (Spigot) is waiting on the owner's platform decision.
 >
 > Totals: **36 findings — 4 Critical, 7 High, 14 Medium, 11 Low.**
 
@@ -227,6 +256,6 @@ Status: Confirmed (static).
 ## Maintainability observations (not defects)
 
 - Every manager reaches into the `NovaRelics` god object (the static `getInstance()` is used in utils). Constructor-injected collaborators would make unit testing much cheaper; this is the main obstacle to MockBukkit-free unit tests.
-- `TriggerContext` duplicates `AbilityContext` and is unused.
+- ~~`TriggerContext` duplicates `AbilityContext` and is unused.~~ Removed in Phase 5.
 - Ability lookups are string-keyed with `getParams()` raw casts (`List<String>` unchecked). A small typed accessor (`getStringList`) would remove the `ClassCastException` risk when a user writes a scalar instead of a list.
 - Classes are generally small and readable. Cyclomatic complexity is low everywhere; the largest class is `RelicEditorGui` at 242 lines. No rewrite is justified. Fix in focused increments.

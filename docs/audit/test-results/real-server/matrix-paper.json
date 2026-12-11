@@ -1,0 +1,218 @@
+{
+  "paper-1.20": {
+    "status": "PASS",
+    "server": "Paper git-Paper-17 (MC: 1.20)",
+    "java": 17,
+    "serverJar": "paper-1.20-17.jar",
+    "startupSeconds": 18.0,
+    "bot": true,
+    "failed": [],
+    "skipped": []
+  },
+  "paper-1.20.1": {
+    "status": "PASS",
+    "server": "Paper git-Paper-196 (MC: 1.20.1)",
+    "java": 17,
+    "serverJar": "paper-1.20.1-196.jar",
+    "startupSeconds": 19.3,
+    "bot": true,
+    "failed": [],
+    "skipped": []
+  },
+  "paper-1.20.2": {
+    "status": "PASS",
+    "server": "Paper git-Paper-318 (MC: 1.20.2)",
+    "java": 17,
+    "serverJar": "paper-1.20.2-318.jar",
+    "startupSeconds": 15.7,
+    "bot": true,
+    "failed": [],
+    "skipped": []
+  },
+  "paper-1.20.4": {
+    "status": "PASS",
+    "server": "Paper git-Paper-499 (MC: 1.20.4)",
+    "java": 17,
+    "serverJar": "paper-1.20.4-499.jar",
+    "startupSeconds": 15.9,
+    "bot": true,
+    "failed": [],
+    "skipped": []
+  },
+  "paper-1.20.5": {
+    "status": "PASS",
+    "server": "Paper git-Paper-22 (MC: 1.20.5)",
+    "java": 21,
+    "serverJar": "paper-1.20.5-22.jar",
+    "startupSeconds": 23.4,
+    "bot": true,
+    "failed": [],
+    "skipped": []
+  },
+  "paper-1.20.6": {
+    "status": "PASS",
+    "server": "Paper 1.20.6-151-a4f0f5c (MC: 1.20.6)",
+    "java": 21,
+    "serverJar": "paper-1.20.6-151.jar",
+    "startupSeconds": 24.7,
+    "bot": true,
+    "failed": [],
+    "skipped": []
+  },
+  "paper-1.21": {
+    "status": "PASS",
+    "server": "Paper 1.21-130-b1b5d4c (MC: 1.21)",
+    "java": 21,
+    "serverJar": "paper-1.21-130.jar",
+    "startupSeconds": 26.1,
+    "bot": true,
+    "failed": [],
+    "skipped": []
+  },
+  "paper-1.21.1": {
+    "status": "PASS",
+    "server": "Paper 1.21.1-133-3cb8529 (MC: 1.21.1)",
+    "java": 21,
+    "serverJar": "paper-1.21.1-133.jar",
+    "startupSeconds": 26.2,
+    "bot": true,
+    "failed": [],
+    "skipped": []
+  },
+  "paper-1.21.10": {
+    "status": "PASS",
+    "server": "Paper 1.21.10-130-8043efd (MC: 1.21.10)",
+    "java": 21,
+    "serverJar": "paper-1.21.10-130.jar",
+    "startupSeconds": 23.2,
+    "bot": true,
+    "failed": [],
+    "skipped": []
+  },
+  "paper-1.21.11": {
+    "status": "PASS",
+    "server": "Paper 1.21.11-132-c5eb079 (MC: 1.21.11)",
+    "java": 21,
+    "serverJar": "paper-1.21.11-132.jar",
+    "startupSeconds": 24.3,
+    "bot": true,
+    "failed": [],
+    "skipped": []
+  },
+  "paper-1.21.3": {
+    "status": "PASS",
+    "server": "Paper 1.21.3-83-d6c81da (MC: 1.21.3)",
+    "java": 21,
+    "serverJar": "paper-1.21.3-83.jar",
+    "startupSeconds": 25.1,
+    "bot": true,
+    "failed": [],
+    "skipped": []
+  },
+  "paper-1.21.4": {
+    "status": "PASS",
+    "server": "Paper 1.21.4-232-12d8fe0 (MC: 1.21.4)",
+    "java": 21,
+    "serverJar": "paper-1.21.4-232.jar",
+    "startupSeconds": 24.0,
+    "bot": true,
+    "failed": [],
+    "skipped": []
+  },
+  "paper-1.21.5": {
+    "status": "PASS",
+    "server": "Paper 1.21.5-114-a1b3058 (MC: 1.21.5)",
+    "java": 21,
+    "serverJar": "paper-1.21.5-114.jar",
+    "startupSeconds": 24.1,
+    "bot": true,
+    "failed": [],
+    "skipped": []
+  },
+  "paper-1.21.6": {
+    "status": "PASS",
+    "server": "Paper 1.21.6-48-4d854e6 (MC: 1.21.6)",
+    "java": 21,
+    "serverJar": "paper-1.21.6-48.jar",
+    "startupSeconds": 26.2,
+    "bot": true,
+    "failed": [],
+    "skipped": []
+  },
+  "paper-1.21.7": {
+    "status": "PASS",
+    "server": "Paper 1.21.7-32-e792779 (MC: 1.21.7)",
+    "java": 21,
+    "serverJar": "paper-1.21.7-32.jar",
+    "startupSeconds": 25.3,
+    "bot": true,
+    "failed": [],
+    "skipped": []
+  },
+  "paper-1.21.8": {
+    "status": "PASS",
+    "server": "Paper 1.21.8-60-29c8822 (MC: 1.21.8)",
+    "java": 21,
+    "serverJar": "paper-1.21.8-60.jar",
+    "startupSeconds": 26.2,
+    "bot": true,
+    "failed": [],
+    "skipped": []
+  },
+  "paper-1.21.9": {
+    "status": "PASS",
+    "server": "Paper 1.21.9-59-0ff899d (MC: 1.21.9)",
+    "java": 21,
+    "serverJar": "paper-1.21.9-59.jar",
+    "startupSeconds": 24.9,
+    "bot": true,
+    "failed": [],
+    "skipped": []
+  },
+  "paper-26.1.1": {
+    "status": "PASS",
+    "server": "Paper 26.1.1-29-77c0866 (MC: 26.1.1)",
+    "java": 25,
+    "serverJar": "paper-26.1.1-29.jar",
+    "startupSeconds": 14.7,
+    "bot": true,
+    "failed": [],
+    "skipped": []
+  },
+  "paper-26.1.2": {
+    "status": "PASS",
+    "server": "Paper 26.1.2-74-e4e17fc (MC: 26.1.2)",
+    "java": 25,
+    "serverJar": "paper-26.1.2-74.jar",
+    "startupSeconds": 14.6,
+    "bot": true,
+    "failed": [],
+    "skipped": []
+  },
+  "paper-26.2": {
+    "status": "PASS",
+    "server": "Paper 26.2-135-e4d6dfd (MC: 26.2)",
+    "java": 25,
+    "serverJar": "paper-26.2-135.jar",
+    "startupSeconds": 15.5,
+    "bot": false,
+    "failed": [],
+    "skipped": [
+      "NR-007 keep-item on death",
+      "NR-006 anvil full repair"
+    ]
+  },
+  "paper-26.3": {
+    "status": "PASS",
+    "server": "Paper 26.3-264-26e0e63 (MC: 26.3)",
+    "java": 25,
+    "serverJar": "paper-26.3-264.jar",
+    "startupSeconds": 14.5,
+    "bot": false,
+    "failed": [],
+    "skipped": [
+      "NR-007 keep-item on death",
+      "NR-006 anvil full repair"
+    ]
+  }
+}

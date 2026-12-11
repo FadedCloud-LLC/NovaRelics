@@ -7,6 +7,68 @@ Machine-readable results:
 - [`test-results/mockbukkit-26.3.json`](test-results/mockbukkit-26.3.json)
 - JaCoCo CSVs and per-API link reports in [`test-results/`](test-results/)
 
+## Phase 5 complete (2026-11-18)
+
+| Generation | Total | Pass | Fail | Skipped |
+|---|---|---|---|---|
+| 1.21 / JDK 21 | 615 | **609** | 0 | 6 |
+| 26.3 / JDK 25 | 615 | **609** | 0 | 6 |
+
+- **The 6 skipped tests are `MySqlLiveContractTest`.** They need a real MySQL server and run only in CI (`mysql:8.4` service), where the job fails if they are skipped. They are not counted as passing here.
+- Coverage: 96.44 % lines / 85.06 % branches on both generations. Both targets are met, and the JaCoCo check now fails the build below them.
+- 13 defects found by the new tests (NR-037 … NR-049) are fixed; see CODE_QUALITY_FINDINGS.md.
+
+### MockBukkit limitations met in Phase 5 (worked around, not hidden)
+- `Location` holds its `World` weakly. A test-local Mockito world can be garbage-collected mid-test ("World unloaded"), so tests keep a strong reference.
+- `PlayerMock#getWorld` is declared to return `WorldMock`, so it cannot be stubbed to a Mockito `World`. Those tests use a plain Mockito `Player`.
+- Random teleport needs `world.loadChunk(...)`: MockBukkit chunks start unloaded, and the ability correctly skips unloaded chunks (NR-013).
+- `Enchantment.getByName("DURABILITY")` returns null under MockBukkit 1.21 and 26.3. That is what exposed NR-047.
+
+## Phase 4 complete (2026-11-18)
+
+| Generation | Total | Pass | Fail | Skipped |
+|---|---|---|---|---|
+| 1.21 / JDK 21 (+44-API matrix) | 335 | **335** | 0 | 0 |
+| 26.3 / JDK 25 (+44-API matrix) | 335 | **335** | 0 | 0 |
+
+- No `regression`-tagged tests remain: every finding that MockBukkit can exercise is fixed and part of the gate.
+- No "Not implemented" warnings in any test log.
+- Coverage: 67.7 % lines / 49.1 % branches.
+
+## Phase 3 complete (2026-11-17)
+
+| Generation | Total | Gate | Regression tests for open findings |
+|---|---|---|---|
+| 1.21 / JDK 21 (with 44-jar API matrix) | 325 | **320 pass, 0 fail** | 5 fail (expected; Phase 4) |
+| 26.3 / JDK 25 (default 3 API jars) | 284 | **279 pass, 0 fail** | 5 fail (expected; Phase 4) |
+
+- Coverage: 64.9 % lines / 46.4 % branches.
+- New MockBukkit limitation: `Block#isPassable` and `Block#isLiquid` throw "Not implemented". This briefly let a Phantom Strike test pass for the wrong reason. The check now uses `Material#isSolid`, and the test logs were confirmed free of "Not implemented" warnings.
+
+## Phase 2 complete (2026-11-12, branch `phase2-compatibility`)
+
+| Generation | Total | Gate | Regression tests for open findings |
+|---|---|---|---|
+| 1.21 / JDK 21 (with 44-jar API matrix) | 316 | **300 pass, 0 fail** | 16 fail (expected) |
+| 26.3 / JDK 25 (default 3 API jars) | 275 | **259 pass, 0 fail** | 16 fail (expected) |
+
+- The API link check reads the **shipped jar** (relocation happens at packaging): 46/46 surfaces have 0 problems.
+- New: `PreventDeathTest` (lethal hit, totem precedence, cooldown, chance, permission, already-cancelled damage), plus Phantom Strike and action-bar tests.
+- Coverage: 64.3 % lines / 44.4 % branches.
+- New MockBukkit limitation: `World#rayTrace`, `rayTraceEntities` and `LivingEntity#hasLineOfSight` throw `UnimplementedOperationException`. Phantom Strike is therefore tested with a Mockito world, and real targeting needs a real server.
+
+## Phase 2 part 1 update (2026-11-12, branch `phase2-compatibility`)
+
+| Generation | Total | Gate | Regression tests for open findings |
+|---|---|---|---|
+| 1.21 / JDK 21 | 265 | **245 / 245 pass** | 20 run: 19 fail (expected), 1 pass |
+| 26.3 / JDK 25 | 265 | **245 / 245 pass** | 20 run: 19 fail (expected), 1 pass |
+
+- The `LegacyRenameAgent` test double is **no longer used** (off by default). The production classes link and enable on the 1.21.11 and 26.3 APIs as built.
+- Coverage: 63.2 % lines / 42.9 % branches.
+- New: `CompatTest` (potion effects, sounds, particles, max health, skull profiles, `&` codes) and `SkullTextureUtilTest`.
+- New MockBukkit limitation: `SkullMeta#setOwnerProfile` discards `PlayerTextures`, so the applied skin URL can only be confirmed on a real server.
+
 ## Phase 1 update (2026-11-12, branch `phase1-critical-fixes`)
 
 | Generation | Total | Gate (behaviour + fixed findings) | Regression tests for open findings |

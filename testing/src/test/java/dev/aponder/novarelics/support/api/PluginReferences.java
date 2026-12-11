@@ -41,12 +41,34 @@ public final class PluginReferences {
         }
     }
 
+    /**
+     * The jar that ships (shaded, with Adventure relocated). Relocation only happens at
+     * packaging time, so link checks must read this jar, not target/classes.
+     */
+    public static Path shippedJar() {
+        Path target = productionClasses().getParent();
+        try (Stream<Path> s = Files.list(target)) {
+            return s.filter(p -> {
+                        String n = p.getFileName().toString();
+                        return n.startsWith("NovaRelics-") && n.endsWith(".jar");
+                    })
+                    .findFirst()
+                    .orElseThrow(() -> new IllegalStateException(
+                            "Shaded jar not found in " + target + " — run `mvn package` in the repository root first"));
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    /** Every platform reference made by the classes in the shipped jar (plugin + bundled libraries). */
     public static List<Ref> scan() {
-        Path root = productionClasses().resolve("dev/aponder/novarelics");
         List<Ref> refs = new ArrayList<>();
-        try (Stream<Path> files = Files.walk(root)) {
-            for (Path p : (Iterable<Path>) files.filter(f -> f.toString().endsWith(".class"))::iterator) {
-                try (InputStream in = Files.newInputStream(p)) {
+        try (java.util.zip.ZipFile zip = new java.util.zip.ZipFile(shippedJar().toFile())) {
+            var entries = zip.entries();
+            while (entries.hasMoreElements()) {
+                var e = entries.nextElement();
+                if (!e.getName().startsWith("dev/aponder/novarelics/") || !e.getName().endsWith(".class")) continue;
+                try (InputStream in = zip.getInputStream(e)) {
                     ClassNode cn = new ClassNode();
                     new ClassReader(in).accept(cn, 0);
                     collect(cn, refs);

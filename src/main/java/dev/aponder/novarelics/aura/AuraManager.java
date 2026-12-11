@@ -22,8 +22,9 @@ public class AuraManager {
     private final Map<AuraType, AuraRenderer> renderers = new EnumMap<>(AuraType.class);
     private BukkitTask task;
 
-    // Phase accumulator for smooth animation (ticks since start)
+    // Number of passes since start (one pass every `interval` server ticks); drives animation phase
     private long tick = 0;
+    private int interval = 4;
 
     public AuraManager(NovaRelics plugin) {
         this.plugin = plugin;
@@ -53,8 +54,9 @@ public class AuraManager {
     public void start() {
         if (!plugin.getConfigManager().getMainConfig().getBoolean("aura.enabled", true)) return;
 
-        int defaultInterval = plugin.getConfigManager().getMainConfig()
-                .getInt("aura.global-update-ticks", 4);
+        int defaultInterval = Math.max(1, plugin.getConfigManager().getMainConfig()
+                .getInt("aura.global-update-ticks", 4));
+        interval = defaultInterval;
 
         task = new BukkitRunnable() {
             @Override
@@ -75,11 +77,8 @@ public class AuraManager {
     private void processAuras() {
         if (!plugin.getConfigManager().getMainConfig().getBoolean("aura.enabled", true)) return;
 
-        double renderDistSq = getConfiguredRenderDistanceSq();
         List<String> disabledWorlds = plugin.getConfigManager().getMainConfig()
                 .getStringList("performance.aura-disabled-worlds");
-        int maxParticles = plugin.getConfigManager().getMainConfig()
-                .getInt("performance.max-particles-per-player", 80);
         boolean chunkAware = plugin.getConfigManager().getMainConfig()
                 .getBoolean("aura.chunk-aware", true);
 
@@ -97,13 +96,11 @@ public class AuraManager {
                 AuraDefinition aura = relic.getAura();
                 if (!aura.isEnabled()) continue;
 
-                // Skip if not matching update interval
-                if (aura.getUpdateTicks() > 0 && tick % aura.getUpdateTicks() != 0) continue;
+                // NR-025: update-ticks is measured in server ticks
+                if (!isDue(aura.getUpdateTicks(), tick, interval)) continue;
 
-                // Only render if nearby players exist within render distance
-                boolean hasNearbyViewer = player.getWorld().getPlayers().stream()
-                        .anyMatch(p -> p.getLocation().distanceSquared(playerLoc) <= renderDistSq);
-                if (!hasNearbyViewer) continue;
+                // (The previous "any viewer nearby" scan always matched the wearer itself, so it
+                // never skipped anything; particles are already sent only to players in range.)
 
                 AuraRenderer renderer = renderers.getOrDefault(aura.getType(),
                         renderers.get(AuraType.CIRCLE_EFFECT));
@@ -135,10 +132,16 @@ public class AuraManager {
         result.add(relic);
     }
 
-    private double getConfiguredRenderDistanceSq() {
-        double dist = plugin.getConfigManager().getMainConfig()
-                .getDouble("aura.render-distance", 32);
-        return dist * dist;
+    /**
+     * Whether an aura with {@code updateTicks} should render on pass {@code pass}, when passes run
+     * every {@code interval} server ticks: true if a multiple of updateTicks falls inside this
+     * pass's window. update-ticks smaller than the interval render on every pass.
+     */
+    static boolean isDue(int updateTicks, long pass, int interval) {
+        if (updateTicks <= interval) return true;
+        long end = pass * (long) interval;          // server tick at this pass
+        long start = end - interval;                 // exclusive
+        return Math.floorDiv(end, updateTicks) != Math.floorDiv(start, updateTicks);
     }
 
     public long getTick() { return tick; }

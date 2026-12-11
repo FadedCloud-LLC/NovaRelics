@@ -37,4 +37,10 @@ public class MoveTrigger implements Listener {
 
         plugin.getTriggerManager().dispatchFromAllSlots(player, TriggerType.MOVE, event);
     }
+
+    /** NR-026: drop per-player state when the player leaves (otherwise the map only grows). */
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onQuit(org.bukkit.event.player.PlayerQuitEvent event) {
+        lastFire.remove(event.getPlayer().getUniqueId());
+    }
 }

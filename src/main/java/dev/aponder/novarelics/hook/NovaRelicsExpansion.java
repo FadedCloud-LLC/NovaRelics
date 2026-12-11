@@ -37,7 +37,8 @@ public class NovaRelicsExpansion extends PlaceholderExpansion {
             case "equipped" -> {
                 ItemStack main = player.getInventory().getItemInMainHand();
                 RelicDefinition relic = plugin.getRelicManager().getRelicFromItem(main);
-                yield relic != null ? relic.getDisplayName() : "None";
+                // NR-039: placeholders are consumed as legacy text, not MiniMessage
+                yield relic != null ? dev.aponder.novarelics.util.MiniMsg.toLegacy(relic.getDisplayName()) : "None";
             }
 
             case "rarity" -> {

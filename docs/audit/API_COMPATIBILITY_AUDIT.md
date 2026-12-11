@@ -15,6 +15,15 @@ Many old field references (for example `Particle.SPELL_WITCH`) only *link* becau
 
 Every row marked *runtime-verify* must be confirmed on a real server. MockBukkit runs the plugin against a single API version without Commodore, so it cannot prove these.
 
+## Phase 2 complete (2026-11-12)
+All rows are fixed, including NR-003. The shipped jar links on every Spigot and Paper API from 1.20 to 26.3.
+- No separate Paper adapter was needed: each Paper-only call had a Bukkit/Spigot equivalent.
+- The BungeeCord chat API used for action bars is still shipped by Paper 26.3 (`bungeecord-chat` dependency, `Player.Spigot#sendMessage(ChatMessageType, ...)`). It is marked deprecated on Paper, so keep an eye on future Paper releases.
+
+## Phase 2 part 1 (2026-11-12)
+- **Fixed** (via `util/Compat`, `ParticleUtil` aliases, the `PlayerProfile` skull API and an explicit hex serializer): every `runtime-verify` row below except NR-003. The bytecode links against all 21 Paper APIs.
+- **Still open:** the Adventure, `sendActionBar`, `getTargetEntity` and `PlayerDeathEvent#setCancelled` rows (Spigot, NR-003).
+
 ## Executed evidence (Phase 0)
 - **Static link check** (`testing/.../compat/ApiCompatibilityTest`) against all 44 API jars from 1.20 to 26.3. Its results are summarised in `MINECRAFT_VERSION_MATRIX.md` and confirm every *runtime-verify* row below, along with the exact version where each one appears:
   - the potion-effect and particle renames: 1.20.5;

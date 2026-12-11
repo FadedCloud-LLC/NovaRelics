@@ -30,7 +30,8 @@ public class ExplosionAbility extends Ability {
             loc = player.getLocation();
         }
 
-        player.getWorld().createExplosion(loc, power, fire, breakBlocks);
+        // NR-038: the player is the source so protection plugins check their build rights
+        player.getWorld().createExplosion(loc, power, fire, breakBlocks, player);
         return true;
     }
 

@@ -1,0 +1,45 @@
+{
+  "spigot-1.20.1": {
+    "status": "PASS",
+    "server": "CraftBukkit 3871-Spigot-d2eba2c-3f9263b (MC: 1.20.1)",
+    "java": 17,
+    "serverJar": "spigot-1.20.1.jar",
+    "startupSeconds": 41.2,
+    "bot": true,
+    "failed": [],
+    "skipped": []
+  },
+  "spigot-1.20.6": {
+    "status": "PASS",
+    "server": "CraftBukkit 4195-b-Spigot-f6a4805-6524758 (MC: 1.20.6)",
+    "java": 21,
+    "serverJar": "spigot-1.20.6.jar",
+    "startupSeconds": 25.9,
+    "bot": true,
+    "failed": [],
+    "skipped": []
+  },
+  "spigot-1.21.11": {
+    "status": "PASS",
+    "server": "CraftBukkit 4598-Spigot-56165ca-d74c5d8 (MC: 1.21.11 Unobfuscated)",
+    "java": 21,
+    "serverJar": "spigot-1.21.11.jar",
+    "startupSeconds": 28.3,
+    "bot": true,
+    "failed": [],
+    "skipped": []
+  },
+  "spigot-26.3": {
+    "status": "PASS",
+    "server": "Spigot 4665-Spigot-bed90fc-227878d (MC: 26.3)",
+    "java": 25,
+    "serverJar": "spigot-26.3.jar",
+    "startupSeconds": 12.2,
+    "bot": false,
+    "failed": [],
+    "skipped": [
+      "NR-007 keep-item on death",
+      "NR-006 anvil full repair"
+    ]
+  }
+}

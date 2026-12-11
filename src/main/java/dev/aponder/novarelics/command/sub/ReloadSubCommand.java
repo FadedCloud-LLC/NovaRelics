@@ -20,11 +20,10 @@ public class ReloadSubCommand implements SubCommand {
     @Override public String getDescription() { return "Reloads all configs and relics."; }
 
     @Override
-    public boolean execute(CommandSender sender, String[] args) {
+    public void execute(CommandSender sender, String[] args) {
         plugin.reload();
         MiniMsg.send(sender, MiniMsg.parse(
                 plugin.getConfigManager().getMessage("reload-success")));
-        return true;
     }
 
     @Override

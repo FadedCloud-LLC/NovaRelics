@@ -13,6 +13,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
+import java.util.Map;
 
 public class TriggerManager {
 
@@ -59,7 +60,13 @@ public class TriggerManager {
      */
     public void dispatch(Player player, ItemStack relicItem, RelicDefinition relic,
                          TriggerType triggerType, Event event) {
-        if (!relic.hasTrigger(triggerType)) return;
+        dispatch(player, relicItem, relic, triggerType, event, relic.getAbilitiesForTrigger(triggerType));
+    }
+
+    /** Dispatch only {@code abilities} (a subset of the relic's abilities for {@code triggerType}). */
+    public void dispatch(Player player, ItemStack relicItem, RelicDefinition relic,
+                         TriggerType triggerType, Event event, List<AbilityConfig> abilities) {
+        if (abilities == null || abilities.isEmpty()) return;
 
         // Permission check
         String perm = relic.getPermission();
@@ -75,8 +82,7 @@ public class TriggerManager {
         // Build ability context
         AbilityContext ctx = new AbilityContext(player, relic, relicItem, triggerType, event);
 
-        // Fire all abilities for this trigger
-        List<AbilityConfig> abilities = relic.getAbilitiesForTrigger(triggerType);
+        // Fire the abilities for this trigger
         boolean anySucceeded = false;
         for (AbilityConfig abilityConfig : abilities) {
             boolean ok = plugin.getAbilityRegistry().fire(abilityConfig, ctx);
@@ -108,6 +114,47 @@ public class TriggerManager {
     }
 
     /**
+     * Lethal damage is about to kill {@code player}: give relics whose PLAYER_DEATH trigger contains
+     * PREVENT_DEATH a chance to save them. If one succeeds, the hit is cancelled, the rest of that
+     * relic's PLAYER_DEATH abilities run (heal, launch, effects...) and its cooldown starts.
+     * Works on Spigot and Paper (NR-003).
+     *
+     * @return true if a relic prevented the death
+     */
+    public boolean dispatchLethalDamage(Player player, org.bukkit.event.entity.EntityDamageEvent event) {
+        RelicManager rm = plugin.getRelicManager();
+        java.util.List<ItemStack> slots = new java.util.ArrayList<>();
+        slots.add(player.getInventory().getItemInMainHand());
+        slots.add(player.getInventory().getItemInOffHand());
+        slots.addAll(java.util.Arrays.asList(player.getInventory().getArmorContents()));
+        for (ItemStack item : slots) {
+            RelicDefinition relic = rm.getRelicFromItem(item);
+            if (relic == null || !relic.hasTrigger(TriggerType.PLAYER_DEATH)) continue;
+            List<AbilityConfig> abilities = relic.getAbilitiesForTrigger(TriggerType.PLAYER_DEATH);
+            if (abilities.stream().noneMatch(a -> "PREVENT_DEATH".equals(a.getType()))) continue;
+            String perm = relic.getPermission();
+            if (perm != null && !perm.isEmpty() && !player.hasPermission(perm)) continue;
+            if (plugin.getCooldownManager().isOnCooldown(player, relic)) continue;
+
+            AbilityContext ctx = new AbilityContext(player, relic, item, TriggerType.PLAYER_DEATH, event);
+            boolean saved = false;
+            for (AbilityConfig cfg : abilities) {
+                if ("PREVENT_DEATH".equals(cfg.getType()) && plugin.getAbilityRegistry().fire(cfg, ctx)) {
+                    saved = true;
+                    break;
+                }
+            }
+            if (!saved) continue;
+            for (AbilityConfig cfg : abilities) {
+                if (!"PREVENT_DEATH".equals(cfg.getType())) plugin.getAbilityRegistry().fire(cfg, ctx);
+            }
+            if (relic.getCooldownSeconds() > 0) plugin.getCooldownManager().applyCooldown(player, relic);
+            return true;
+        }
+        return false;
+    }
+
+    /**
      * Convenience: find all relics in the player's hand and dispatch.
      */
     public void dispatchFromHand(Player player, TriggerType type, Event event) {
@@ -120,22 +167,28 @@ public class TriggerManager {
      * Dispatch checking all held + armor slots for passive relics.
      */
     public void dispatchFromAllSlots(Player player, TriggerType type, Event event) {
+        for (Map.Entry<ItemStack, RelicDefinition> e : equippedRelics(player).entrySet()) {
+            dispatch(player, e.getKey(), e.getValue(), type, event);
+        }
+    }
+
+    /**
+     * Relics in main hand, off hand and armor, each relic definition at most once (NR-033):
+     * wearing the same relic in two slots does not fire its abilities twice.
+     */
+    public Map<ItemStack, RelicDefinition> equippedRelics(Player player) {
         RelicManager rm = plugin.getRelicManager();
-
-        ItemStack main = player.getInventory().getItemInMainHand();
-        RelicDefinition mainRelic = rm.getRelicFromItem(main);
-        if (mainRelic != null) dispatch(player, main, mainRelic, type, event);
-
-        ItemStack off = player.getInventory().getItemInOffHand();
-        RelicDefinition offRelic = rm.getRelicFromItem(off);
-        if (offRelic != null && !offRelic.equals(mainRelic)) {
-            dispatch(player, off, offRelic, type, event);
+        Map<ItemStack, RelicDefinition> result = new java.util.IdentityHashMap<>();
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        java.util.List<ItemStack> slots = new java.util.ArrayList<>();
+        slots.add(player.getInventory().getItemInMainHand());
+        slots.add(player.getInventory().getItemInOffHand());
+        slots.addAll(java.util.Arrays.asList(player.getInventory().getArmorContents()));
+        for (ItemStack item : slots) {
+            if (item == null) continue;
+            RelicDefinition relic = rm.getRelicFromItem(item);
+            if (relic != null && seen.add(relic.getId())) result.put(item, relic);
         }
-
-        for (ItemStack armor : player.getInventory().getArmorContents()) {
-            if (armor == null) continue;
-            RelicDefinition armorRelic = rm.getRelicFromItem(armor);
-            if (armorRelic != null) dispatch(player, armor, armorRelic, type, event);
-        }
+        return result;
     }
 }

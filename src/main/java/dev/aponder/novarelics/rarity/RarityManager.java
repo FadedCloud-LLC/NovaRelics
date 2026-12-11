@@ -87,8 +87,6 @@ public class RarityManager {
 
     public Collection<RarityDefinition> getRarities() { return rarities.values(); }
 
-    public boolean exists(String id) { return id != null && rarities.containsKey(id.toLowerCase()); }
-
     private String capitalize(String s) {
         if (s == null || s.isEmpty()) return s;
         return Character.toUpperCase(s.charAt(0)) + s.substring(1);

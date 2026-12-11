@@ -16,6 +16,9 @@ public final class ItemUtil {
 
     public static boolean isDamageable(ItemStack item) {
         if (item == null || item.getType().isAir()) return false;
+        // NR-046: CraftBukkit's ItemMeta implements Damageable for every item, so the instanceof
+        // check alone treats stone, sticks... as tools. Require real durability as well.
+        if (item.getType().getMaxDurability() <= 0) return false;
         ItemMeta meta = item.getItemMeta();
         return meta instanceof Damageable;
     }
@@ -75,15 +78,5 @@ public final class ItemUtil {
             case RABBIT -> Material.COOKED_RABBIT;
             default -> null;
         };
-    }
-
-    public static boolean isAirOrNull(ItemStack item) {
-        return item == null || item.getType().isAir();
-    }
-
-    public static ItemStack ensureAmount(ItemStack item, int amount) {
-        ItemStack copy = item.clone();
-        copy.setAmount(amount);
-        return copy;
     }
 }

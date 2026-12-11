@@ -18,6 +18,74 @@ NovaRelics is small, readable and well structured: a registry of 50 stateless ab
 - **Two silent data-quality failures.** Saving a relic from the editor or export erases its aura, enchantments and flags. Every hex/gradient colour is reduced to the 16 legacy colours (reproduced by execution).
 - **No tests or CI exist.** Coverage is 0 %.
 
+## Real-server matrix (2026-11-28): 25 of 25 real servers pass
+- **Ran on real servers:** every published Paper release from 1.20 to 26.3 (21 versions), and Spigot 1.20.1, 1.20.6, 1.21.11 and 26.3, on Java 17, 21 and 25.
+- **Checked on each server:** the plugin enables, relics load, commands and reload work, skull textures and the server's SQLite work, the logs are clean and the server shuts down cleanly.
+- **Bot-driven checks:** a headless client played the death (NR-007) and anvil (NR-006) scenarios on every version up to 26.1.2. On 26.2 and 26.3 they were skipped, because the client has no protocol support for those versions yet.
+- **Confirmed:** NR-006, NR-007, NR-015, NR-023 and NR-016 (Commodore).
+- **Two new defects found and fixed:**
+  - **NR-052:** the Mending Wool message threw.
+  - **NR-053 (High):** the Mending Wool result could not be taken on Spigot. CraftBukkit overwrites the anvil cost after the event.
+- **Still open:** 20 Spigot versions have not been run (they link cleanly), and nothing has been tested with other plugins such as protection plugins or Vault economies.
+
+## Phase 5 complete (2026-11-18): coverage and mutation targets met
+- **Coverage:** 96.44 % lines / 85.06 % branches on MockBukkit 1.21 and 26.3 (targets 90 / 85 %). The JaCoCo check now fails the build.
+- **Tests:** 615 run; 609 pass; 6 skipped locally. The skipped tests are the live-MySQL contract, which runs in CI against a MySQL container.
+- **Mutation testing (PIT):** 81 % killed (target 70 %); every package is above 70 %.
+- **13 more defects found and fixed:** NR-037 … NR-049. The most important:
+  - temporary glow could become permanent (NR-040);
+  - flight and glow were not reverted on logout (NR-041);
+  - `TAKE_MONEY` succeeded unpaid (NR-042);
+  - explosions were not attributed to the player for protection plugins (NR-038);
+  - one malformed enchantment name dropped a whole relic (NR-049).
+- **Still the release gate:** no version has run on a real Spigot or Paper server, pending EULA confirmation.
+
+## Phase 4 complete (2026-11-18): every audit finding resolved in code
+- **All 36 findings are resolved in code:**
+  - **33 fixed**, of which **4 still need real-server confirmation** (NR-006, NR-007, NR-015, NR-023);
+  - **NR-021 partially fixed:** recipes and `allowed-items` work; charges and rarity effects moved to the feature backlog;
+  - **NR-034 won't fix**, by design for Spigot;
+  - **NR-035 no defect.**
+- **Tests:** 335/335 pass on MockBukkit 1.21 (JDK 21) and 26.3 (JDK 25), with the full 44-API link matrix clean. No regression tests remain.
+- **Jar:** 1.2 MB (was 14.5 MB). It contains only plugin classes and relocated libraries.
+- **Coverage:** 67.7 % lines / 49.1 % branches. Still below the 90 / 85 % targets.
+- **Not release-ready yet:** no version has run on a real Spigot or Paper server. That is blocked pending EULA confirmation, and it is the remaining release gate.
+
+## Phase 3 complete (2026-11-17): correctness and reliability
+- **13 findings fixed:**
+  - no database queries on the main thread;
+  - storage failures disable the plugin cleanly, and queued writes are drained on shutdown;
+  - armor equip detection works in all views;
+  - the COMMAND trigger fires once, on whole-command matches;
+  - cooldown reduction works;
+  - temporary flight, glow and cobwebs are reverted correctly;
+  - `/nr give` and `/nr take` behave correctly;
+  - Steal Health and Consume Relic report honestly;
+  - anvil cost is at least 1;
+  - Nether-roof teleport, wall phasing, denied-interaction use and duplicate armor dispatch are prevented.
+- **Tests:** gate 320/320 on MockBukkit 1.21 and 26.3. The shipped jar still links on all 44 Spigot and Paper APIs.
+- **10 findings remain open,** all Medium/Low, for Phase 4: NR-021, NR-023, NR-025, NR-026, NR-027, NR-028, NR-029, NR-032, NR-034, NR-035.
+- **Still unverified:** behaviour on real servers. Blocked pending EULA confirmation.
+
+## Phase 2 complete (2026-11-12): Spigot + Paper compatibility
+- **NR-003 fixed:**
+  - Adventure is bundled and relocated.
+  - The core compiles against spigot-api 1.20.1.
+  - The action bar uses the Spigot chat API.
+  - Phantom Strike targets with `World#rayTrace`.
+  - PREVENT_DEATH cancels the lethal `EntityDamageEvent` (cancelling `PlayerDeathEvent` is Paper-only).
+- **The shipped jar links on all 44 Spigot and Paper APIs (1.20 → 26.3)** with 0 missing symbols.
+- **Tests:** the gate is 300/300 on MockBukkit 1.21 and 26.3. 16 regression tests remain, all for Phase 3/4 findings.
+- **All 4 Critical findings are fixed. 23 findings remain open** (High: NR-006, NR-011; the rest Medium/Low).
+- **Still unverified:** behaviour on real servers. Blocked pending EULA confirmation.
+
+## Phase 2 part 1 update (2026-11-12): version compatibility
+- **4 findings fixed:** NR-002 (version gate removed), NR-016 (no renamed/removed constants: links on all 21 Paper APIs), NR-015 (skull textures via PlayerProfile), NR-009 (`&` codes; explicit hex).
+- **Tests:** 265. The gate is 245/245 on MockBukkit 1.21 and 26.3. The plugin now enables under MockBukkit without the legacy-rename test double.
+- **Waiting on the owner:**
+  - NR-003, the Spigot platform decision;
+  - EULA confirmation for real-server runs.
+
 ## Phase 1 update (2026-11-12): critical exploits and data loss fixed
 - **8 findings fixed:** NR-001 (duplication), NR-004 (protection bypass), NR-005 (free repairs), NR-007 (KEEP_ITEM; needs real-server confirmation), NR-008 (config loss), NR-010 (cooldown reset), NR-012 (path traversal), NR-036 (raw message keys).
 - **Tests:** 218. The gate is 170/170 on MockBukkit 1.21 and 26.3, with 48 regression tests left for open findings.
