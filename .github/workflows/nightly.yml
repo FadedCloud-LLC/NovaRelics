@@ -66,6 +66,8 @@ jobs:
   mutation:
     name: Mutation testing (PIT, core packages)
     runs-on: ubuntu-latest
+    # A normal run takes 40-50 minutes; fail cleanly instead of hanging until the 6-hour default.
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
