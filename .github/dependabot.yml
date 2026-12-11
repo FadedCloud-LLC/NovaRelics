@@ -33,6 +33,9 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "org.bstats:*"
         update-types: ["version-update:semver-major"]
+      # 3.11+ breaks the API matrix copy (see the comment in testing/pom.xml).
+      - dependency-name: "org.apache.maven.plugins:maven-dependency-plugin"
+        versions: [">= 3.11.0"]
 
   - package-ecosystem: npm
     directory: "/testing/server-harness/bot"

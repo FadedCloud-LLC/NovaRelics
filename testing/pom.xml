@@ -238,7 +238,10 @@
                      -Papi-matrix: every stable Spigot and Paper API in the supported range. -->
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-dependency-plugin</artifactId>
-                <version>3.11.0</version>
+                <version>3.10.0</version>
+                <!-- Pinned: 3.11+ resolves each copied artifact's POM and its imported BOMs. paper-api
+                     1.20.5-R0.1-SNAPSHOT imports adventure-bom 4.17.0-SNAPSHOT, which is no longer published,
+                     so the API matrix copy fails on a clean Maven repository. 3.10.0 copies the jars directly. -->
                 <executions>
                     <execution>
                         <id>copy-api-jars</id>
