@@ -18,7 +18,16 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-          cache: maven
+      # Maven cache with a fallback: after a pom change, start from the last cache and download only
+      # what changed. setup-java's own cache has no fallback, so every pom change made all jobs
+      # download everything from Maven Central at once, which got rate-limited (HTTP 429).
+      - uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ github.job }}-${{ strategy.job-index }}-${{ hashFiles('pom.xml', 'testing/pom.xml', 'testing/server-harness/plugin/pom.xml') }}
+          restore-keys: |
+            maven-${{ runner.os }}-${{ github.job }}-${{ strategy.job-index }}-
+            maven-${{ runner.os }}-
       - run: mvn -B -ntp package -DskipTests
       - name: Check production bytecode against every API jar (must be clean; NR-003 / NR-016 are fixed)
         run: mvn -B -ntp -f testing/pom.xml test -Papi-matrix -Dtest=ApiCompatibilityTest -Djacoco.skip=true
@@ -51,7 +60,16 @@ jobs:
         with:
           distribution: temurin
           java-version: ${{ matrix.jdk }}
-          cache: maven
+      # Maven cache with a fallback: after a pom change, start from the last cache and download only
+      # what changed. setup-java's own cache has no fallback, so every pom change made all jobs
+      # download everything from Maven Central at once, which got rate-limited (HTTP 429).
+      - uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ github.job }}-${{ strategy.job-index }}-${{ hashFiles('pom.xml', 'testing/pom.xml', 'testing/server-harness/plugin/pom.xml') }}
+          restore-keys: |
+            maven-${{ runner.os }}-${{ github.job }}-${{ strategy.job-index }}-
+            maven-${{ runner.os }}-
       - run: mvn -B -ntp package -DskipTests
       - name: All tests (must pass)
         run: mvn -B -ntp -f testing/pom.xml verify -P${{ matrix.profile }}
@@ -74,7 +92,16 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-          cache: maven
+      # Maven cache with a fallback: after a pom change, start from the last cache and download only
+      # what changed. setup-java's own cache has no fallback, so every pom change made all jobs
+      # download everything from Maven Central at once, which got rate-limited (HTTP 429).
+      - uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ github.job }}-${{ strategy.job-index }}-${{ hashFiles('pom.xml', 'testing/pom.xml', 'testing/server-harness/plugin/pom.xml') }}
+          restore-keys: |
+            maven-${{ runner.os }}-${{ github.job }}-${{ strategy.job-index }}-
+            maven-${{ runner.os }}-
       - run: mvn -B -ntp package -DskipTests
       - name: PIT (report only; the score is tracked in docs/audit/TEST_COVERAGE_REPORT.md)
         run: mvn -B -ntp -f testing/pom.xml -Ppit test-compile org.pitest:pitest-maven:mutationCoverage
@@ -105,7 +132,16 @@ jobs:
             17
             25
             21
-          cache: maven
+      # Maven cache with a fallback: after a pom change, start from the last cache and download only
+      # what changed. setup-java's own cache has no fallback, so every pom change made all jobs
+      # download everything from Maven Central at once, which got rate-limited (HTTP 429).
+      - uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ github.job }}-${{ strategy.job-index }}-${{ hashFiles('pom.xml', 'testing/pom.xml', 'testing/server-harness/plugin/pom.xml') }}
+          restore-keys: |
+            maven-${{ runner.os }}-${{ github.job }}-${{ strategy.job-index }}-
+            maven-${{ runner.os }}-
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
