@@ -12,8 +12,27 @@ updates:
       maven:
         patterns: ["*"]
     ignore:
-      # The plugin compiles against the oldest supported API on purpose.
+      # Server APIs are pinned on purpose: the plugin compiles against the oldest supported
+      # Spigot API, and testing/pom.xml checks the jar against one API jar per Minecraft
+      # version. Updating them would hide incompatibilities. Add new versions by hand.
       - dependency-name: "org.spigotmc:spigot-api"
+      - dependency-name: "io.papermc.paper:paper-api"
+      # Each MockBukkit artifact matches the Paper API generation of its test profile.
+      - dependency-name: "org.mockbukkit.mockbukkit:*"
+      # Provided by the server at runtime; the pinned versions match what servers ship.
+      - dependency-name: "org.xerial:sqlite-jdbc"
+      - dependency-name: "org.apache.logging.log4j:log4j-core"
+      # Optional plugin APIs: compile against the oldest version the hooks support.
+      - dependency-name: "me.clip:placeholderapi"
+      - dependency-name: "com.github.MilkBowl:VaultAPI"
+      # Bundled into the jar: a major version can need a newer Java or change behaviour.
+      # Update these by hand and test on a real server.
+      - dependency-name: "net.kyori:*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "com.zaxxer:HikariCP"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "org.bstats:*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: npm
     directory: "/testing/server-harness/bot"
