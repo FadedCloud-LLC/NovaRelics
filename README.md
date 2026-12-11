@@ -1,6 +1,6 @@
 # NovaRelics
 
-[![Version](https://img.shields.io/badge/version-1.0.1-green.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.1.0-green.svg)](CHANGELOG.md)
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.20%20%E2%80%93%2026.3-orange.svg)](docs/audit/REAL_SERVER_TEST_RESULTS.md)
 [![Java](https://img.shields.io/badge/Java-17%2B-blue.svg)](#which-jar-do-i-need)
 [![CI](https://github.com/FadedCloud-LLC/NovaRelics/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/FadedCloud-LLC/NovaRelics/actions/workflows/ci.yml)
@@ -19,12 +19,10 @@ It ships with 50 abilities, 28 triggers, 14 aura styles, 7 rarities and 15 ready
 
 ## Which jar do I need?
 
-There is one jar for every supported version. It runs on Spigot and Paper from Minecraft 1.20 to 26.3, on the Java
-your server already uses: 17 for 1.20–1.20.4, 21 for 1.20.5–1.21.11, 25 for 26.x.
-
-> **Note:** the Spigot support and the 1.20–26.3 range are on `main` and ship in the next release. The current
-> release, [1.0.1](https://github.com/FadedCloud-LLC/NovaRelics/releases/tag/v1.0.1), runs only on Paper 1.18.2,
-> 1.19.4, 1.20.6, 1.21.11 and 26.1.2. To use the new version now, [build it from source](#building-from-source).
+There is one jar for every supported version: `NovaRelics-1.1.0.jar` from the
+[latest release](https://github.com/FadedCloud-LLC/NovaRelics/releases/latest). It runs on Spigot and Paper from
+Minecraft 1.20 to 26.3, on the Java your server already uses: 17 for 1.20–1.20.4, 21 for 1.20.5–1.21.11, 25 for
+26.x.
 
 ### Tested status
 
@@ -42,7 +40,7 @@ All 25 real-server runs pass. Details and known gaps:
 
 ---
 
-## What changed since 1.0.1
+## What changed in 1.1.0
 
 Highlights. The full list is in [CHANGELOG.md](CHANGELOG.md).
 

@@ -4,7 +4,7 @@ All notable changes to NovaRelics are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). `NR-xxx` numbers are audit findings; the details are in
 [docs/audit/CODE_QUALITY_FINDINGS.md](docs/audit/CODE_QUALITY_FINDINGS.md).
 
-## [Unreleased]
+## [1.1.0] — 2026-12-11
 
 A full audit of 1.0.1, followed by fixes for every confirmed finding, Spigot support and a test suite that runs on
 real servers.
@@ -95,7 +95,7 @@ real servers.
 
 ### For developers
 - `testing/`: a MockBukkit test suite run against the unchanged plugin classes, on MockBukkit 1.21 (JDK 21) and
-  26.3 (JDK 25). 615 tests, 96 % line and 85 % branch coverage, enforced by the build. PIT mutation testing with
+  26.3 (JDK 25). 633 tests (592 on 26.3), 96 % line and 85 % branch coverage, enforced by the build. PIT mutation testing with
   the `-Ppit` profile.
 - `testing/server-harness/`: runs the plugin on real Paper and Spigot servers with a headless bot player. All 25
   servers pass; see [REAL_SERVER_TEST_RESULTS.md](docs/audit/REAL_SERVER_TEST_RESULTS.md).
