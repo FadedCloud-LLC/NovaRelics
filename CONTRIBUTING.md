@@ -1,12 +1,14 @@
 # Contributing to NovaRelics
 
-Thanks for helping. Bug reports, ideas, wiki fixes, translations and pull requests are all welcome.
+Thanks for helping. Answering questions in [Discussions](https://github.com/FadedCloud-LLC/NovaRelics/discussions), bug reports, ideas, wiki fixes, translations and
+pull requests are all welcome.
 
 ## Reporting bugs and asking for features
 
 Use the [issue forms](https://github.com/FadedCloud-LLC/NovaRelics/issues/new/choose). They ask for the details
 needed to reproduce a problem: NovaRelics version, server software and version, Java version, the relic file and the
-log. Check the [wiki](https://github.com/FadedCloud-LLC/NovaRelics/wiki) and existing issues first.
+log. Check the [wiki](https://github.com/FadedCloud-LLC/NovaRelics/wiki) and existing issues first. Questions go in
+[Discussions Q&A](https://github.com/FadedCloud-LLC/NovaRelics/discussions/categories/q-a).
 
 Exploits (item duplication, permission or protection bypasses) go through the [security policy](SECURITY.md), not
 public issues.

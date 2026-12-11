@@ -109,14 +109,15 @@ Optional integrations: Vault, PlaceholderAPI, ItemsAdder, Oraxen, Nexo and HeadD
 
 ## Getting help
 
-- **Questions:** [ask a question](https://github.com/FadedCloud-LLC/NovaRelics/issues/new?template=question.yml)
+- **Questions:** [Discussions Q&A](https://github.com/FadedCloud-LLC/NovaRelics/discussions/categories/q-a)
 - **Bugs:** [bug report form](https://github.com/FadedCloud-LLC/NovaRelics/issues/new?template=bug_report.yml)
 - **Version or plugin conflicts:** [compatibility form](https://github.com/FadedCloud-LLC/NovaRelics/issues/new?template=compatibility.yml)
-- **Ideas:** [feature request form](https://github.com/FadedCloud-LLC/NovaRelics/issues/new?template=feature_request.yml)
-- **Exploits:** report privately, see the [security policy](SECURITY.md)
+- **Ideas:** [Discussions Ideas](https://github.com/FadedCloud-LLC/NovaRelics/discussions/categories/ideas), or a [feature request](https://github.com/FadedCloud-LLC/NovaRelics/issues/new?template=feature_request.yml) when it's ready to build
+- **Show your relics:** [Discussions Show and tell](https://github.com/FadedCloud-LLC/NovaRelics/discussions/categories/show-and-tell)
+- **Exploits:** [report privately](https://github.com/FadedCloud-LLC/NovaRelics/security/advisories/new); see the [security policy](SECURITY.md)
 - **Docs:** [the wiki](https://github.com/FadedCloud-LLC/NovaRelics/wiki)
 
-Everyone is welcome to help: reporting bugs, improving the wiki, translating messages or sending pull requests. See
+Everyone is welcome to help: answering questions, reporting bugs, improving the wiki, translating messages or sending pull requests. See
 [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Supporting the project
