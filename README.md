@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/icon.png" width="160" alt="NovaRelics icon">
+</p>
+
 # NovaRelics
 
 [![Version](https://img.shields.io/badge/version-1.1.0-green.svg)](CHANGELOG.md)
