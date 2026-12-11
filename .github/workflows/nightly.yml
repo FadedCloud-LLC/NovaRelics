@@ -30,7 +30,7 @@ jobs:
           for f in $(ls testing/target/api-compat/*.txt | sort -V); do
             echo "| $(basename "$f" .txt) | $(grep -m1 '^Problems:' "$f" | awk '{print $2}') |" >> "$GITHUB_STEP_SUMMARY"
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: api-compat-reports
@@ -55,7 +55,7 @@ jobs:
       - run: mvn -B -ntp package -DskipTests
       - name: All tests (must pass)
         run: mvn -B -ntp -f testing/pom.xml verify -P${{ matrix.profile }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: full-suite-${{ matrix.profile }}
@@ -76,7 +76,7 @@ jobs:
       - run: mvn -B -ntp package -DskipTests
       - name: PIT (report only; the score is tracked in docs/audit/TEST_COVERAGE_REPORT.md)
         run: mvn -B -ntp -f testing/pom.xml -Ppit test-compile org.pitest:pitest-maven:mutationCoverage
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: pit-report
@@ -130,7 +130,7 @@ jobs:
           for k, v in d.items():
               print(f"| {k} | {v['status']} | {v.get('java')} | {', '.join(v.get('failed', []))} | {', '.join(v.get('skipped', []))} |")
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: real-server-${{ matrix.platform }}
