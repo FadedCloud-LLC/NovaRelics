@@ -214,5 +214,18 @@
       "NR-007 keep-item on death",
       "NR-006 anvil full repair"
     ]
+  },
+  "paper-26.4": {
+    "status": "PASS",
+    "server": "Paper 26.4-61-3aa4df6 (MC: 26.4)",
+    "java": 25,
+    "serverJar": "paper-26.4-61.jar",
+    "startupSeconds": 15.0,
+    "bot": false,
+    "failed": [],
+    "skipped": [
+      "NR-007 keep-item on death",
+      "NR-006 anvil full repair"
+    ]
   }
 }

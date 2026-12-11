@@ -1,8 +1,14 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Ask a question
+    url: https://github.com/FadedCloud-LLC/NovaRelics/discussions/categories/q-a
+    about: How to set something up, or whether NovaRelics can do something. Ask in Discussions.
+  - name: Share a relic
+    url: https://github.com/FadedCloud-LLC/NovaRelics/discussions/categories/show-and-tell
+    about: Show off relics you built and share their YAML.
   - name: Documentation
     url: https://github.com/FadedCloud-LLC/NovaRelics/wiki
     about: Installation, relic files, triggers, abilities, auras and configuration.
   - name: Security vulnerability
-    url: https://github.com/FadedCloud-LLC/NovaRelics/security/policy
+    url: https://github.com/FadedCloud-LLC/NovaRelics/security/advisories/new
     about: Report exploits and other security problems privately.

@@ -1,13 +1,13 @@
 # NovaRelics
 
 [![Version](https://img.shields.io/badge/version-1.1.0-green.svg)](CHANGELOG.md)
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.20%20%E2%80%93%2026.3-orange.svg)](docs/audit/REAL_SERVER_TEST_RESULTS.md)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.20%20%E2%80%93%2026.4-orange.svg)](docs/audit/REAL_SERVER_TEST_RESULTS.md)
 [![Java](https://img.shields.io/badge/Java-17%2B-blue.svg)](#which-jar-do-i-need)
 [![CI](https://github.com/FadedCloud-LLC/NovaRelics/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/FadedCloud-LLC/NovaRelics/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub-ea4aaa.svg?logo=githubsponsors)](https://github.com/sponsors/APonder-Dev)
 
-A relic and custom item plugin for Spigot and Paper servers, Minecraft 1.20 to 26.3. Relics are items with
+A relic and custom item plugin for Spigot and Paper servers, Minecraft 1.20 to 26.4. Relics are items with
 triggers (right-click, kill a mob, break a block, die, use an anvil…) that run abilities (heal, teleport, vein mine,
 prevent death, lightning…), with particle auras, cooldowns, rarities and crafting recipes. Everything is set up in
 YAML files or the in-game editor; no Java needed.
@@ -21,7 +21,7 @@ It ships with 50 abilities, 28 triggers, 14 aura styles, 7 rarities and 15 ready
 
 There is one jar for every supported version: `NovaRelics-1.1.0.jar` from the
 [latest release](https://github.com/FadedCloud-LLC/NovaRelics/releases/latest). It runs on Spigot and Paper from
-Minecraft 1.20 to 26.3, on the Java your server already uses: 17 for 1.20–1.20.4, 21 for 1.20.5–1.21.11, 25 for
+Minecraft 1.20 to 26.4, on the Java your server already uses: 17 for 1.20–1.20.4, 21 for 1.20.5–1.21.11, 25 for
 26.x.
 
 ### Tested status
@@ -29,13 +29,13 @@ Minecraft 1.20 to 26.3, on the Java your server already uses: 17 for 1.20–1.20
 | Version | Status |
 |---|---|
 | Paper 1.20 – 26.1.2 (19 versions) | Real server: starts, loads all 15 bundled relics, reloads, builds skull textures, connects storage, and stops cleanly. A bot player repairs a sword with Mending Wool in a real anvil and keeps a `KEEP_ITEM` relic through death |
-| Paper 26.2, 26.3 | Same server checks; the bot can't connect to these versions yet, so the anvil and death tests are skipped |
+| Paper 26.2, 26.3, 26.4 | Same server checks; the bot can't connect to these versions yet, so the anvil and death tests are skipped. Paper 26.4 was tested on build 61, from Paper's alpha channel (no stable build yet) |
 | Spigot 1.20.1, 1.20.6, 1.21.11 | Same as Paper 1.20 – 26.1.2 |
-| Spigot 26.3 | Same as Paper 26.3 |
+| Spigot 26.3, 26.4 | Same as Paper 26.3 |
 | Other Spigot versions from 1.20 to 26.2 | Not yet run on a real server; the jar is checked in CI against every Spigot and Paper API in the range |
 | Older than 1.20 | Not supported; the server refuses to load the plugin (`api-version: 1.20`) |
 
-All 25 real-server runs pass. Details and known gaps:
+All 27 real-server runs pass. Details and known gaps:
 [REAL_SERVER_TEST_RESULTS.md](docs/audit/REAL_SERVER_TEST_RESULTS.md).
 
 ---
@@ -109,14 +109,15 @@ Optional integrations: Vault, PlaceholderAPI, ItemsAdder, Oraxen, Nexo and HeadD
 
 ## Getting help
 
-- **Questions:** [ask a question](https://github.com/FadedCloud-LLC/NovaRelics/issues/new?template=question.yml)
+- **Questions:** [Discussions Q&A](https://github.com/FadedCloud-LLC/NovaRelics/discussions/categories/q-a)
 - **Bugs:** [bug report form](https://github.com/FadedCloud-LLC/NovaRelics/issues/new?template=bug_report.yml)
 - **Version or plugin conflicts:** [compatibility form](https://github.com/FadedCloud-LLC/NovaRelics/issues/new?template=compatibility.yml)
-- **Ideas:** [feature request form](https://github.com/FadedCloud-LLC/NovaRelics/issues/new?template=feature_request.yml)
-- **Exploits:** report privately, see the [security policy](SECURITY.md)
+- **Ideas:** [Discussions Ideas](https://github.com/FadedCloud-LLC/NovaRelics/discussions/categories/ideas), or a [feature request](https://github.com/FadedCloud-LLC/NovaRelics/issues/new?template=feature_request.yml) when it's ready to build
+- **Show your relics:** [Discussions Show and tell](https://github.com/FadedCloud-LLC/NovaRelics/discussions/categories/show-and-tell)
+- **Exploits:** [report privately](https://github.com/FadedCloud-LLC/NovaRelics/security/advisories/new); see the [security policy](SECURITY.md)
 - **Docs:** [the wiki](https://github.com/FadedCloud-LLC/NovaRelics/wiki)
 
-Everyone is welcome to help: reporting bugs, improving the wiki, translating messages or sending pull requests. See
+Everyone is welcome to help: answering questions, reporting bugs, improving the wiki, translating messages or sending pull requests. See
 [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Supporting the project
