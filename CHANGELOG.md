@@ -20,7 +20,9 @@ All notable changes to NovaRelics are documented here. The format follows
 - The API check now covers 46 Spigot and Paper APIs (adds `spigot-api 26.4` and `paper-api 26.4.build.61-alpha`).
 - The nightly real-server matrix runs Spigot 26.4. Paper 26.4 was already picked up automatically.
 - Test and build tooling updated: JUnit 6.1.3, Mockito 5.25.0, H2 2.5.252, MySQL Connector/J 26.10.0, PIT 1.30.2,
-  and the Maven compiler, shade, jar, clean, dependency and build-helper plugins. GitHub Actions moved to the current
+  and the Maven compiler, shade, jar, clean and build-helper plugins. `maven-dependency-plugin` stays on 3.10.0:
+  3.11+ can no longer copy `paper-api 1.20.5` for the API check, because that POM imports an Adventure BOM snapshot
+  that is no longer published. GitHub Actions moved to the current
   major versions of checkout, cache, upload-artifact, setup-java and setup-node.
 - Dependabot no longer updates the pinned server APIs, MockBukkit, server-provided libraries (`sqlite-jdbc`,
   `log4j-core`) or the Vault and PlaceholderAPI APIs, and leaves major versions of the bundled libraries to manual
