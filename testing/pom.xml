@@ -377,11 +377,16 @@
                                 <param>dev.aponder.novarelics.compat.PlatformIsolationTest</param>
                                 <param>dev.aponder.novarelics.compat.ShippedJarTest</param>
                             </excludedTestClasses>
-                            <threads>4</threads>
+                            <!-- Each minion is a JVM running a full MockBukkit server. Uncapped, each may grow to 25 % of RAM
+                                 (4 GB on the 16 GB CI runner), and 4 of them ran the runner out of memory. Some mutants in
+                                 RelicLoader and SQLiteProvider need about 4 GB: with a smaller cap they end in MEMORY_ERROR,
+                                 which PIT counts as detected, inflating the score. So: 2 minions x 4 GB. -->
+                            <threads>2</threads>
                             <timeoutConstant>8000</timeoutConstant>
                             <outputFormats><param>HTML</param><param>XML</param><param>CSV</param></outputFormats>
                             <timestampedReports>false</timestampedReports>
                             <jvmArgs>
+                                <value>-Xmx4g</value>
                                 <value>-XX:+EnableDynamicAgentLoading</value>
                                 <value>-Dbstats.relocatecheck=false</value>
                                 <value>-Dtest.api.generation=${test.api.generation}</value>
