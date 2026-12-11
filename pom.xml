@@ -16,7 +16,7 @@
         <!-- release (not source/target) also restricts the JDK API to Java 17,
              so nothing newer can slip in for 1.20.1–1.20.4 servers (Java 17). -->
         <maven.compiler.release>17</maven.compiler.release>
-        <adventure.version>4.17.0</adventure.version>
+        <adventure.version>4.26.1</adventure.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
@@ -116,7 +116,7 @@
         <dependency>
             <groupId>com.zaxxer</groupId>
             <artifactId>HikariCP</artifactId>
-            <version>5.0.1</version>
+            <version>5.1.0</version>
             <scope>compile</scope>
             <exclusions>
                 <!-- slf4j-api ships with every server (vanilla since 1.17, verified in Paper 1.20.1/26.3);
@@ -153,7 +153,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.11.0</version>
+                <version>3.16.0</version>
                 <configuration>
                     <release>17</release>
                     <encoding>UTF-8</encoding>
@@ -162,7 +162,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>
-                <version>3.5.1</version>
+                <version>3.6.2</version>
                 <executions>
                     <execution>
                         <phase>package</phase>
