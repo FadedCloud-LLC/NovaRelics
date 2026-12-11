@@ -8,12 +8,23 @@ All notable changes to NovaRelics are documented here. The format follows
 
 ### Added
 - **Minecraft 26.4.** The 1.1.0 jar already runs on it unchanged; this adds it to the tested range. Paper 26.4 and
-  Spigot 26.4 pass the real-server server-side checks (the bot can't connect to 26.4 yet), and the plugin links against both 26.4 APIs. Paper's 26.4 builds are still
-  on its alpha channel.
+  Spigot 26.4 pass the real-server server-side checks (the bot can't connect to 26.4 yet), and the plugin links
+  against both 26.4 APIs. Paper's 26.4 builds are still on its alpha channel.
+
+### Changed
+- **Bundled libraries updated:** Adventure (MiniMessage) 4.17.0 → 4.26.1 and HikariCP 5.0.1 → 5.1.0. Both stay
+  relocated inside the jar and remain Java 17 compatible. The jar is about 1.3 MB (was 1.2 MB). Checked on real
+  Paper 1.20.1 and Spigot 1.20.1 servers on Java 17, including the anvil and death scenarios.
 
 ### For developers
 - The API check now covers 46 Spigot and Paper APIs (adds `spigot-api 26.4` and `paper-api 26.4.build.61-alpha`).
 - The nightly real-server matrix runs Spigot 26.4. Paper 26.4 was already picked up automatically.
+- Test and build tooling updated: JUnit 6.1.3, Mockito 5.25.0, H2 2.5.252, MySQL Connector/J 26.10.0, PIT 1.30.2,
+  and the Maven compiler, shade, jar, clean, dependency and build-helper plugins. GitHub Actions moved to the current
+  major versions of checkout, cache, upload-artifact, setup-java and setup-node.
+- Dependabot no longer updates the pinned server APIs, MockBukkit, server-provided libraries (`sqlite-jdbc`,
+  `log4j-core`) or the Vault and PlaceholderAPI APIs, and leaves major versions of the bundled libraries to manual
+  updates.
 
 ## [1.1.0] — 2026-12-11
 
