@@ -1,20 +1,43 @@
 # NovaRelics
 
-**The most powerful custom relic and survival item framework for Spigot and Paper Minecraft servers.**
+[![CI](https://github.com/FadedCloud-LLC/NovaRelics/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/FadedCloud-LLC/NovaRelics/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/FadedCloud-LLC/NovaRelics)](https://github.com/FadedCloud-LLC/NovaRelics/releases/latest)
+[![Spigot/Paper 1.20 – 26.3](https://img.shields.io/badge/Spigot%2FPaper-1.20%20%E2%80%93%2026.3-blue)](docs/audit/REAL_SERVER_TEST_RESULTS.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-db61a2?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/APonder-Dev)
+
+**A custom relic and survival item framework for Spigot and Paper Minecraft servers.**
 
 NovaRelics allows server owners to create fully custom relics, charms, artifacts, consumables, keys, and magical equipment — entirely through YAML configuration files. No Java required.
+
+**📖 Full documentation: [the NovaRelics wiki](https://github.com/FadedCloud-LLC/NovaRelics/wiki)**
+
+---
+
+## Sponsor
+
+NovaRelics is built and maintained by [APonder.dev](https://github.com/APonder-Dev). If it helps your
+server, you can support its development on **GitHub Sponsors**:
+
+<p align="center">
+  <a href="https://github.com/sponsors/APonder-Dev">
+    <img src="https://img.shields.io/badge/Sponsor%20APonder--Dev-%E2%9D%A4-db61a2?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor APonder-Dev on GitHub Sponsors">
+  </a>
+</p>
 
 ---
 
 ## Features
 
-- **50+ built-in abilities** — from healing to vein mining to teleportation
+- **50 built-in abilities** — from healing to vein mining to teleportation
 - **28 trigger types** — right-click, anvil, mob kill, block break, movement, and more
-- **21 premium aura effects** — spiral, double spiral, pulse, fire, ice, void, celestial, and more
+- **14 aura styles** — spiral, double spiral, circle, ground ring, pulse, magic, fire, ice, nature, shadow, lightning, celestial, void, and totem
 - **7 configurable rarities** — Common through Divine, each with unique colors, sounds, and particles
 - **Full skull texture support** — Base64, URL, HeadDatabase, ItemsAdder, Oraxen, Nexo
 - **SQLite & MySQL storage** — with HikariCP connection pooling
 - **6 optional plugin integrations** — Vault, PlaceholderAPI, ItemsAdder, Oraxen, Nexo, HeadDatabase
+- **Custom crafting recipes** — shaped, shapeless and furnace recipes declared in the relic file
+- **3 languages** — English, Spanish and Russian message files
 - **In-game GUI editor** — create and edit relics without touching files
 - **PlaceholderAPI expansion** — 5+ placeholders out of the box
 - **Performance-first aura system** — distance checks, chunk awareness, configurable intervals
@@ -24,7 +47,7 @@ NovaRelics allows server owners to create fully custom relics, charms, artifacts
 
 ## Installation
 
-1. Download `NovaRelics-1.0.1.jar`
+1. Download `NovaRelics-1.0.1.jar` from the [latest release](https://github.com/FadedCloud-LLC/NovaRelics/releases/latest)
 2. Drop it into your `plugins/` folder
 3. Restart the server
 4. Edit relics in `plugins/NovaRelics/relics/`
@@ -128,3 +151,20 @@ Reload with `/nr reload` and give with `/nr give <player> my_relic`.
 | `%novarelics_cooldown_<id>%` | Remaining cooldown seconds |
 | `%novarelics_relic_count%` | Total loaded relics |
 | `%novarelics_discovered%` | Player's discovered relics |
+
+---
+
+## Building from source
+
+```bash
+mvn -B package          # plugin jar in target/
+```
+
+The test suite is a separate Maven project; see [`testing/README.md`](testing/README.md). Real-server
+tests live in [`testing/server-harness/`](testing/server-harness/README.md).
+
+---
+
+## License
+
+NovaRelics is released under the [MIT License](LICENSE).

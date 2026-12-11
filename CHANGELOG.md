@@ -5,6 +5,11 @@ All notable changes to NovaRelics are documented here. The format follows
 
 ## [Unreleased]
 
+### Documentation
+- New [wiki](https://github.com/FadedCloud-LLC/NovaRelics/wiki) with pages for installation, commands, relic files, triggers, abilities, auras, rarities, configuration, placeholders, integrations and building from source.
+- README: CI, release, compatibility, licence and GitHub Sponsors badges, a Sponsor section, a link to the wiki, and corrected feature counts (50 abilities, 14 aura styles).
+- Added `.github/FUNDING.yml`, which shows a Sponsor button on the repository page.
+
 ### Real-server testing
 - **New real-server harness** (`testing/server-harness/`). It starts throwaway Paper and Spigot servers and loads NovaRelics with a test-only plugin, `NovaRelicsTestHarness`. A headless offline-mode client (mineflayer 4.39.0, test tooling only, never shipped) plays the death and anvil scenarios. Paper jars are checked against their published SHA-256, and Spigot is built with BuildTools. The Minecraft EULA is accepted only inside the throwaway server directories, with the owner's approval (2026-11-28). A nightly CI job runs the matrix.
 - **Result: 25 of 25 real servers pass.** That covers every Paper release from 1.20 to 26.3 (21 versions) and Spigot 1.20.1, 1.20.6, 1.21.11 and 26.3, on Java 17, 21 and 25. NR-006, NR-007, NR-015 and NR-023 are confirmed on real servers. The bot scenarios are skipped on 26.2 and 26.3, because the client has no protocol support there yet. See `docs/audit/REAL_SERVER_TEST_RESULTS.md`.
