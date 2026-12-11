@@ -42,7 +42,7 @@ UA = "NovaRelics-test-harness/1.0 (+https://github.com/)"
 FILL = "https://fill.papermc.io/v3/projects/paper"
 BUILDTOOLS = "https://hub.spigotmc.org/jenkins/job/BuildTools/lastSuccessfulBuild/artifact/target/BuildTools.jar"
 
-# Declared support range (plugin README): 1.20 through 26.3, release versions only.
+# Declared support range (plugin README): 1.20 through 26.4, release versions only.
 PAPER_RANGE = re.compile(r"^(1\.20(\.\d+)?|1\.21(\.\d+)?|26\.\d+(\.\d+)?)$")
 
 LINKAGE = re.compile(r"(ClassNotFoundException|NoClassDefFoundError|NoSuchMethodError|NoSuchFieldError|"

@@ -42,7 +42,7 @@ mutation testing, is in [testing/README.md](testing/README.md). Real-server test
 ### Rules the code follows
 
 - **Spigot and Paper.** The plugin compiles against `spigot-api 1.20.1`. Paper-only API is a compile error, and the
-  bytecode is checked against every Spigot and Paper API from 1.20 to 26.3.
+  bytecode is checked against every Spigot and Paper API from 1.20 to 26.4.
 - **Java 17.** `maven.compiler.release=17` keeps out Java 18+ APIs, which would break 1.20–1.20.4 servers.
 - **Version differences** go through `dev.aponder.novarelics.util.Compat` (sounds, potion effects, particles,
   attributes resolved by key), never through constants that were renamed between versions.

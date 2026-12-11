@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   api-matrix:
-    name: Static API link check (all Spigot + Paper APIs 1.20 → 26.3)
+    name: Static API link check (all Spigot + Paper APIs 1.20 → 26.4)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -93,7 +93,7 @@ jobs:
       matrix:
         include:
           - { platform: paper, versions: all }
-          - { platform: spigot, versions: '1.20.1,1.20.6,1.21.11,26.3' }
+          - { platform: spigot, versions: '1.20.1,1.20.6,1.21.11,26.3,26.4' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4

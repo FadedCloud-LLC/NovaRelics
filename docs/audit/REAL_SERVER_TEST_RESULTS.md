@@ -1,10 +1,13 @@
 # Real Server Test Results
 
-## Status: 25 of 25 real servers pass (2026-11-28)
+## Status: 27 of 27 real servers pass (2026-12-11)
 
 The harness in `testing/server-harness/` ran NovaRelics 1.0.1 on throwaway servers:
-- **Paper:** every published release from 1.20 through 26.3 (21 versions), each on the latest Paper build.
-- **Spigot:** 1.20.1, 1.20.6, 1.21.11 and 26.3, built with BuildTools.
+- **Paper:** every published release from 1.20 through 26.4 (22 versions), each on the latest Paper build. Paper 26.4
+  has only alpha builds so far; build 61 (alpha) was tested.
+- **Spigot:** 1.20.1, 1.20.6, 1.21.11, 26.3 and 26.4, built with BuildTools.
+
+Paper 26.4 and Spigot 26.4 were added on 2026-12-11, with the 1.1.0 jar; the other rows date from 2026-11-28.
 
 The project owner accepted the Minecraft EULA for these disposable servers on 2026-11-28. `eula.txt` was written only inside each server's throwaway directory, and each directory was deleted after its run.
 
@@ -33,14 +36,16 @@ Per-server evidence is in `docs/audit/test-results/real-server/<platform>-<versi
 | paper 26.1.2 | paper-26.1.2-74 | 25 | **PASS** | pass | pass | pass | pass | pass | pass | pass | pass | pass |
 | paper 26.2 | paper-26.2-135 | 25 | **PASS** | pass | pass | pass | pass | pass | skipped | skipped | pass | pass |
 | paper 26.3 | paper-26.3-264 | 25 | **PASS** | pass | pass | pass | pass | pass | skipped | skipped | pass | pass |
+| paper 26.4 | paper-26.4-61 (alpha) | 25 | **PASS** | pass | pass | pass | pass | pass | skipped | skipped | pass | pass |
 | spigot 1.20.1 | spigot-1.20.1 | 17 | **PASS** | pass | pass | pass | pass | pass | pass | pass | pass | pass |
 | spigot 1.20.6 | spigot-1.20.6 | 21 | **PASS** | pass | pass | pass | pass | pass | pass | pass | pass | pass |
 | spigot 1.21.11 | spigot-1.21.11 | 21 | **PASS** | pass | pass | pass | pass | pass | pass | pass | pass | pass |
 | spigot 26.3 | spigot-26.3 | 25 | **PASS** | pass | pass | pass | pass | pass | skipped | skipped | pass | pass |
+| spigot 26.4 | spigot-26.4 | 25 | **PASS** | pass | pass | pass | pass | pass | skipped | skipped | pass | pass |
 
-25 of 25 servers passed.
+27 of 27 servers passed.
 
-**skipped** means the headless client has no protocol support for that version. As of mineflayer 4.39.0 / minecraft-data 3.119.0 that is 26.2 and 26.3. The server-side scenarios still ran there. The death and anvil behaviour on 26.2 and 26.3 is covered only by MockBukkit 26.3 and the same code passing on 26.1.2.
+**skipped** means the headless client has no protocol support for that version. As of mineflayer 4.39.0 / minecraft-data 3.119.0 that is 26.2, 26.3 and 26.4. The server-side scenarios still ran there. The death and anvil behaviour on 26.2 – 26.4 is covered only by MockBukkit 26.3 and the same code passing on 26.1.2.
 
 ## What this confirms
 
@@ -71,7 +76,7 @@ Every row in the table above was produced by the final plugin jar (both fixes) a
 
 ## Not covered
 
-- **The other 20 Spigot versions.** 1.20, 1.20.2 – 1.20.5, 1.21 – 1.21.10, 26.1, 26.1.1, 26.1.2 and 26.2 have not been run on a real server. The nightly CI job builds the same four versions and can be extended. They link cleanly against their APIs.
-- **Death and anvil scenarios on 26.2 and 26.3.** There is no client protocol support yet, as described above.
+- **The other 20 Spigot versions.** 1.20, 1.20.2 – 1.20.5, 1.21 – 1.21.10, 26.1, 26.1.1, 26.1.2 and 26.2 have not been run on a real server. The nightly CI job builds the same five versions and can be extended. They link cleanly against their APIs.
+- **Death and anvil scenarios on 26.2 – 26.4.** There is no client protocol support yet, as described above.
 - **Behaviour that needs other plugins** (WorldGuard and other protection plugins, Vault economies, PlaceholderAPI on a real server) and **real players' clients.** The bot is a protocol client, not the vanilla game client.
 - **Performance.** Startup times appear in `summary.json`. They come from one run on a desktop machine, are not benchmarks, and no performance claim is made.
