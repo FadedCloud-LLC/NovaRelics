@@ -41,7 +41,7 @@
         <mockito.version>5.25.0</mockito.version>
         <archunit.version>1.5.1</archunit.version>
         <jacoco.version>0.8.16</jacoco.version>
-        <surefire.version>3.6.1</surefire.version>
+        <surefire.version>3.7.0</surefire.version>
 
         <!-- Coverage gate (90 % lines / 85 % branches) fails the build since Phase 5.
              -Djacoco.haltOnFailure=false turns it back into a warning for local experiments. -->
@@ -352,7 +352,7 @@
                     <plugin>
                         <groupId>org.pitest</groupId>
                         <artifactId>pitest-maven</artifactId>
-                        <version>1.30.2</version>
+                        <version>1.31.0</version>
                         <dependencies>
                             <dependency>
                                 <groupId>org.pitest</groupId>
