@@ -6,10 +6,16 @@ All notable changes to NovaRelics are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.1] — 2026-12-23
+
+Minecraft 26.4 joins the tested range, and two bundled libraries are updated. The plugin's own code is unchanged
+since 1.1.0, so configs, relic files and stored data need no changes.
+
 ### Added
-- **Minecraft 26.4.** The 1.1.0 jar already runs on it unchanged; this adds it to the tested range. Paper 26.4 and
-  Spigot 26.4 pass the real-server server-side checks (the bot can't connect to 26.4 yet), and the plugin links
-  against both 26.4 APIs. Paper's 26.4 builds are still on its alpha channel.
+- **Minecraft 26.4.** Paper 26.4, Paper 26.4.1 and Spigot 26.4 pass the real-server checks for startup, relic loading,
+  reload, storage and clean shutdown, and the plugin links against the Paper and Spigot 26.4 APIs. The anvil and
+  keep-on-death tests are skipped there, because the test bot can't connect to 26.2 or newer yet. Paper's 26.4 builds
+  are still on its alpha channel. The 1.1.0 jar also runs on 26.4.
 
 ### Changed
 - **Bundled libraries updated:** Adventure (MiniMessage) 4.17.0 → 4.26.1 and HikariCP 5.0.1 → 5.1.0. Both stay
@@ -19,8 +25,8 @@ All notable changes to NovaRelics are documented here. The format follows
 ### For developers
 - The API check now covers 46 Spigot and Paper APIs (adds `spigot-api 26.4` and `paper-api 26.4.build.61-alpha`).
 - The nightly real-server matrix runs Spigot 26.4. Paper 26.4 was already picked up automatically.
-- Test and build tooling updated: JUnit 6.1.3, Mockito 5.25.0, H2 2.5.252, MySQL Connector/J 26.10.0, PIT 1.30.2,
-  and the Maven compiler, shade, jar, clean and build-helper plugins. `maven-dependency-plugin` stays on 3.10.0:
+- Test and build tooling updated: JUnit 6.1.3, Mockito 5.25.0, H2 2.5.252, MySQL Connector/J 26.10.0, PIT 1.31.0,
+  Surefire 3.7.0, mineflayer 4.39.1, and the Maven compiler, shade, jar, clean and build-helper plugins. `maven-dependency-plugin` stays on 3.10.0:
   3.11+ can no longer copy `paper-api 1.20.5` for the API check, because that POM imports an Adventure BOM snapshot
   that is no longer published. GitHub Actions moved to the current
   major versions of checkout, cache, upload-artifact, setup-java and setup-node.

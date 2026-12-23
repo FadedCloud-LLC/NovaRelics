@@ -4,7 +4,7 @@
 
 # NovaRelics
 
-[![Version](https://img.shields.io/badge/version-1.1.0-green.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.1.1-green.svg)](CHANGELOG.md)
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.20%20%E2%80%93%2026.4-orange.svg)](docs/audit/REAL_SERVER_TEST_RESULTS.md)
 [![Java](https://img.shields.io/badge/Java-17%2B-blue.svg)](#which-jar-do-i-need)
 [![CI](https://github.com/FadedCloud-LLC/NovaRelics/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/FadedCloud-LLC/NovaRelics/actions/workflows/ci.yml)
@@ -23,7 +23,7 @@ It ships with 50 abilities, 28 triggers, 14 aura styles, 7 rarities and 15 ready
 
 ## Which jar do I need?
 
-There is one jar for every supported version: `NovaRelics-1.1.0.jar` from the
+There is one jar for every supported version: `NovaRelics-1.1.1.jar` from the
 [latest release](https://github.com/FadedCloud-LLC/NovaRelics/releases/latest). It runs on Spigot and Paper from
 Minecraft 1.20 to 26.4, on the Java your server already uses: 17 for 1.20–1.20.4, 21 for 1.20.5–1.21.11, 25 for
 26.x.
@@ -33,7 +33,7 @@ Minecraft 1.20 to 26.4, on the Java your server already uses: 17 for 1.20–1.20
 | Version | Status |
 |---|---|
 | Paper 1.20 – 26.1.2 (19 versions) | Real server: starts, loads all 15 bundled relics, reloads, builds skull textures, connects storage, and stops cleanly. A bot player repairs a sword with Mending Wool in a real anvil and keeps a `KEEP_ITEM` relic through death |
-| Paper 26.2, 26.3, 26.4 | Same server checks; the bot can't connect to these versions yet, so the anvil and death tests are skipped. Paper 26.4 was tested on build 61, from Paper's alpha channel (no stable build yet) |
+| Paper 26.2, 26.3, 26.4 | Same server checks; the bot can't connect to these versions yet, so the anvil and death tests are skipped. Paper 26.4 was tested on build 61, from Paper's alpha channel (no stable build yet). Paper 26.4.1 passes the same checks in the nightly run |
 | Spigot 1.20.1, 1.20.6, 1.21.11 | Same as Paper 1.20 – 26.1.2 |
 | Spigot 26.3, 26.4 | Same as Paper 26.3 |
 | Other Spigot versions from 1.20 to 26.2 | Not yet run on a real server; the jar is checked in CI against every Spigot and Paper API in the range |
@@ -43,6 +43,11 @@ All 27 real-server runs pass. Details and known gaps:
 [REAL_SERVER_TEST_RESULTS.md](docs/audit/REAL_SERVER_TEST_RESULTS.md).
 
 ---
+
+## What changed in 1.1.1
+
+- **Minecraft 26.4 is in the tested range**, on Paper and Spigot.
+- **Bundled Adventure (MiniMessage) and HikariCP updated.** Nothing to change when upgrading from 1.1.0.
 
 ## What changed in 1.1.0
 
