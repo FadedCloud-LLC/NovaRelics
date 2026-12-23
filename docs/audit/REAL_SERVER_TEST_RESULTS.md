@@ -8,6 +8,8 @@ The harness in `testing/server-harness/` ran NovaRelics 1.0.1 on throwaway serve
 - **Spigot:** 1.20.1, 1.20.6, 1.21.11, 26.3 and 26.4, built with BuildTools.
 
 Paper 26.4 and Spigot 26.4 were added on 2026-12-11, with the 1.1.0 jar; the other rows date from 2026-11-28.
+Paper 26.4.1 came out later and is not in the table. The nightly run covers it: on 2026-12-23 all 28 servers passed,
+including Paper 26.4.1 build 85 (alpha).
 
 The project owner accepted the Minecraft EULA for these disposable servers on 2026-11-28. `eula.txt` was written only inside each server's throwaway directory, and each directory was deleted after its run.
 
